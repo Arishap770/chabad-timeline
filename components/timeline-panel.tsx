@@ -1,0 +1,103 @@
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { Share2, ChevronDown } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import type { TimelineEvent } from "@/lib/timeline-data"
+
+interface TimelinePanelProps {
+  event: TimelineEvent
+  index: number
+  isDarkMode: boolean
+}
+
+export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) {
+  const [isVisible, setIsVisible] = useState(false)
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.3 },
+    )
+
+    if (panelRef.current) {
+      observer.observe(panelRef.current)
+    }
+
+    return () => observer.disconnect()
+  }, [])
+
+  const handleShare = () => {
+    const url = `${window.location.origin}#event-${index}`
+    navigator.clipboard.writeText(url)
+    alert("Link copied to clipboard!")
+  }
+
+  return (
+    <div
+      id={`panel-${index}`}
+      data-index={index}
+      ref={panelRef}
+      className="timeline-panel relative h-screen w-full snap-start snap-always flex items-center justify-center overflow-hidden"
+    >
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src={event.image || "/placeholder.svg"}
+          alt={event.title}
+          className={`w-full h-full object-cover transition-all duration-1000 ${
+            isVisible ? "scale-100 opacity-100" : "scale-110 opacity-0"
+          }`}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-transparent" />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 container mx-auto px-6 lg:px-12 max-w-7xl">
+        <div className="grid lg:grid-cols-5 gap-8 items-center">
+          {/* Text Content - 40% */}
+          <div
+            className={`lg:col-span-2 space-y-6 transition-all duration-1000 delay-300 ${
+              isVisible ? "translate-x-0 opacity-100" : "-translate-x-12 opacity-0"
+            }`}
+          >
+            {/* Dates */}
+            <div className="space-y-2">
+              <div className="text-accent font-bold text-lg tracking-wide">{event.hebrewDate}</div>
+              <div className="text-primary font-serif text-5xl lg:text-6xl font-bold leading-tight">{event.year}</div>
+            </div>
+
+            {/* Title */}
+            <h2 className="font-serif text-3xl lg:text-4xl font-bold text-foreground leading-tight text-balance">
+              {event.title}
+            </h2>
+
+            {/* Description */}
+            <p className="text-lg text-muted-foreground leading-relaxed text-pretty">{event.description}</p>
+
+            {/* Share Button */}
+            <Button onClick={handleShare} variant="outline" className="gap-2 bg-transparent">
+              <Share2 className="w-4 h-4" />
+              Share This Moment
+            </Button>
+          </div>
+
+          {/* Image Space - 60% */}
+          <div className="lg:col-span-3 hidden lg:block" />
+        </div>
+      </div>
+
+      {/* Scroll Indicator */}
+      {index === 0 && (
+        <div className="absolute bottom-24 left-1/2 -translate-x-1/2 animate-bounce">
+          <ChevronDown className="w-8 h-8 text-accent" />
+        </div>
+      )}
+    </div>
+  )
+}
