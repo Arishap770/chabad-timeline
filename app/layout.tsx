@@ -10,7 +10,10 @@ export const metadata: Metadata = {
   title: "Chabad Timeline - A Journey Through History",
   description:
     "Explore the rich history of Chabad-Lubavitch from 1745 to today through an immersive, interactive timeline experience.",
-    generator: 'v0.app'
+  icons: {
+    icon: "/favicon.ico",
+  },
+  generator: "v0.app",
 }
 
 export default function RootLayout({
@@ -19,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="h-full">
+    <html lang="en" className="h-full dark">
       <body className={`${inter.className} h-full antialiased`}>{children}</body>
     </html>
   )
