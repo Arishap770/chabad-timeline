@@ -6,7 +6,7 @@ import { notFound } from "next/navigation"
 
 export function generateStaticParams() {
   return rebbeNames.map((name) => ({
-    name: name.toLowerCase().replace(/\s+/g, "-"),
+ name: (name || '').toLowerCase().replace(/\s+/g, "-"),
   }))
 }
 
