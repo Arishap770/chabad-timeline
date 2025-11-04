@@ -5,10 +5,12 @@ import { Button } from "@/components/ui/button"
 import { notFound } from "next/navigation"
 
 export function generateStaticParams() {
-  return rebbeNames.map((name) => ({
-    name: name.toLowerCase().replace(/\s+/g, "-"),
-  }))
-}
+  return rebbeNames
+    .filter((name) => name && name.trim())
+    .map((name) => ({
+      name: name.toLowerCase().replace(/\s+/g, "-"),
+    }))
+} 
 
 export default function RebbePage({ params }: { params: { name: string } }) {
   const rebbeName = params.name.replace(/-/g, " ")
