@@ -71,7 +71,7 @@ export const timelineEvents: TimelineEvent[] = [
   {
     year: "1812",
     hebrewDate: "12 Tevet 5573",
-    title: "Mitteler Rebbe's Nesius Begins",
+    title: "Mitteler Rebbe's Nesiut Begins",
     description: "Description to be added later.",
     image: "/jewish-leadership-ceremony-1800s-historical.jpg",
     location: "Lubavitch, Russia",
@@ -100,7 +100,7 @@ export const timelineEvents: TimelineEvent[] = [
   {
     year: "1831",
     hebrewDate: "22 Iyar 5591",
-    title: "Tzemach Tzedek's Nesius Begins",
+    title: "Nesiut of Tzemach Tzedek Begins",
     description: "Description to be added later.",
     image: "/jewish-leadership-ceremony-1800s.jpg",
     location: "Lubavitch, Russia",
@@ -138,7 +138,7 @@ export const timelineEvents: TimelineEvent[] = [
   {
     year: "1866",
     hebrewDate: "1 Nisan 5626",
-    title: "Rebbe Maharash's Nesius Begins",
+    title: "Rebbe Maharash's Nesiut Begins",
     description: "Description to be added later.",
     image: "/jewish-leadership-ceremony-1866.jpg",
     location: "Lubavitch, Russia",
@@ -147,7 +147,7 @@ export const timelineEvents: TimelineEvent[] = [
   {
     year: "1880",
     hebrewDate: "12 Tamuz 5640",
-    title: "Frierdiker Rebbe Born",
+    title: "Fridiker Rebbe Born",
     description: "Description to be added later.",
     image: "/jewish-birth-celebration-1880s.jpg",
     location: "Lubavitch, Russia",
@@ -206,7 +206,7 @@ export const timelineEvents: TimelineEvent[] = [
   {
     year: "1920",
     hebrewDate: "2 Nisan 5680",
-    title: "Frierdiker Rebbe's Nesius Begins",
+    title: "Fridiker Rebbe's Nesiut Begins",
     description: "Description to be added later.",
     image: "/jewish-leadership-ceremony-1920s.jpg",
     location: "Rostov, Russia",
@@ -215,7 +215,7 @@ export const timelineEvents: TimelineEvent[] = [
   {
     year: "1927",
     hebrewDate: "14 Sivan 5687",
-    title: "Friediker Rebbe is Arrested",
+    title: "Fridiker Rebbe is Arrested",
     description: "Description to be added later.",
     image: "/prison-arrest-1920s-soviet.jpg",
     location: "Leningrad, Soviet Union",
