@@ -257,7 +257,7 @@ export const timelineEvents: TimelineEvent[] = [
     hebrewDate: "28 Iyar 5727",
     title: "The Rebbe Starts Mivtza Tefillin",
     description: "Description to be added later.",
-image: "/mivtza.jpeg",
+image: "/mivtza.jpg",
     location: "Brooklyn, New York",
     tags: ["Lubavitcher Rebbe"],
   },
