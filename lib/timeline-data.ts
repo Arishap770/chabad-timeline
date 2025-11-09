@@ -315,7 +315,6 @@ export const quotes = [
   "Every person has the ability to change the world.",
   "Think good, and it will be good.",
   "We are all one body, one soul.",
-  "
 ]
 
 export const rebbeNames = [
