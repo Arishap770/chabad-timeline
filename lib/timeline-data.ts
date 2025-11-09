@@ -314,7 +314,7 @@ export const quotes = [
   "The purpose of creation is to make a dwelling place for G-d in the lower worlds.",
   "Every person has the ability to change the world.",
   "Think good, and it will be good.",
-  "We are all one body, one soul.",
+  "We are all one body, one soul."
 ]
 
 export const rebbeNames = [
