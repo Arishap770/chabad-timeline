@@ -11,7 +11,7 @@ export function generateStaticParams() {
 }
 
 export default function RebbePage({ params }: { params: { name: string } }) {
-  const rebbeName = params.name.replace(/-/g, " ")
+const rebbeName = (params?.name || "").replace(/-/g, " ");
   const displayName = rebbeNames.find((name) => name.toLowerCase() === rebbeName.toLowerCase())
 
   if (!displayName) {
