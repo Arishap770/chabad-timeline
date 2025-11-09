@@ -25,7 +25,7 @@ export const timelineEvents: TimelineEvent[] = [
     title: "Birth of the Mitteler Rebbe",
     description:
       "Birth of Rabbi DovBer Schneuri, the Mitteler Rebbe, second Rebbe of Chabad and son of Rabbi Shneur Zalman of Liadi, the Alter Rebbe. He was known for his deep, detailed Chassidic teachings that expanded on his father's works and emphasized understanding G-dliness with clarity and depth.",
-  image: "/mittler-rebbe-9-kislev-pic.jpg",
+    image: "/historic-jewish-scholar-portrait-1700s.jpg",
     location: "Liozna, Russia",
     tags: ["Mitteler Rebbe"],
   },
