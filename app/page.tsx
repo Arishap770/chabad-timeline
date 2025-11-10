@@ -113,8 +113,9 @@ export default function Home() {
               <TimelinePanel event={event} index={index} isDarkMode={isDarkMode} />
               {/* Quote Interlude between events */}
               {index < timelineEvents.length - 1 && index % 2 === 1 && (
-                <QuoteInterlude quote={quotes[Math.floor(index / 2) % quotes.length]} />
-             ))}
+    <QuoteInterlude quote={quotes[Math.floor(index / 2) % quotes.length]} />
+  )} 
+
      </div>
     ))}
     </div>
