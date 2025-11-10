@@ -5,81 +5,76 @@ import Link from "next/link"
 import { timelineEvents } from "@/lib/timeline-data"
 import { ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
-
-// Hebrew month names
-const hebrewMonths = [
-  "Tishrei",
-  "Cheshvan",
-  "Kislev",
-  "Teves",
-  "Shevat",
-  "Adar",
-  "Nisan",
-  "Iyar",
-  "Sivan",
-  "Tamuz",
-  "Av",
-  "Elul",
-]
+import { HDate, months } from "@hebcal/core"
 
 function parseHebrewDate(hebrewDate: string) {
-  // Extract day and month from Hebrew date string
+  // Extract day and month from Hebrew date string (e.g., "18 Elul 5505")
   const parts = hebrewDate.split(" ")
-  const day = Number.parseInt(parts[0])
-  const month = parts[1]
-
-  const monthIndex = hebrewMonths.findIndex((m) => month.includes(m))
-
-  return { day, monthIndex }
-}
-
-function getCurrentHebrewMonth() {
-  // Approximate Hebrew month based on Gregorian date
-  const now = new Date()
-  const month = now.getMonth() // 0-11
-
-  // Rough approximation (Hebrew calendar is lunar, this is simplified)
-  const hebrewMonthMap = [3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2]
-
-  return hebrewMonthMap[month]
+  const day = parseInt(parts[0])
+  const monthName = parts[1]
+  
+  return { day, monthName }
 }
 
 export default function UpcomingPage() {
   const [upcomingEvent, setUpcomingEvent] = useState<(typeof timelineEvents)[0] | null>(null)
+  const [daysUntil, setDaysUntil] = useState<number | null>(null)
 
   useEffect(() => {
-    const currentMonth = getCurrentHebrewMonth()
-    const today = new Date().getDate()
+    try {
+      const today = new HDate()
+      const todayMonth = today.getMonth()
+      const todayDay = today.getDate()
+      
+      // Find the next upcoming event
+      const eventsWithDates = timelineEvents
+        .map((event) => {
+          const parsed = parseHebrewDate(event.hebrewDate)
+          // Get month number from month name using hebcal
+          const monthNum = months.monthNum(parsed.monthName)
+          return {
+            ...event,
+            hebrewDay: parsed.day,
+            hebrewMonth: monthNum,
+          }
+        })
+        .filter((event) => event.hebrewMonth > 0) // Valid month
 
-    // Find the next upcoming event
-    const eventsWithDates = timelineEvents
-      .map((event) => ({
-        ...event,
-        parsed: parseHebrewDate(event.hebrewDate),
-      }))
-      .filter((event) => !isNaN(event.parsed.day) && event.parsed.monthIndex !== -1)
+      // Find next event
+      let nextEvent = null
+      let minDays = Infinity
 
-    // Sort by month, then by day
-    const sortedEvents = eventsWithDates.sort((a, b) => {
-      if (a.parsed.monthIndex !== b.parsed.monthIndex) {
-        return a.parsed.monthIndex - b.parsed.monthIndex
-      }
-      return a.parsed.day - b.parsed.day
-    })
+      eventsWithDates.forEach((event) => {
+        // Calculate days until this event
+        let daysUntil = 0
+        
+        if (event.hebrewMonth > todayMonth) {
+          // Event is later this year
+          daysUntil = (event.hebrewMonth - todayMonth) * 30 + (event.hebrewDay - todayDay)
+        } else if (event.hebrewMonth === todayMonth) {
+          if (event.hebrewDay >= todayDay) {
+            // Event is later this month
+            daysUntil = event.hebrewDay - todayDay
+          } else {
+            // Event passed, next year
+            daysUntil = 365 + (event.hebrewDay - todayDay)
+          }
+        } else {
+          // Event is next year
+          daysUntil = (12 - todayMonth + event.hebrewMonth) * 30 + (event.hebrewDay - todayDay)
+        }
 
-    // Find next event after current date
-    let nextEvent = sortedEvents.find((event) => {
-      if (event.parsed.monthIndex > currentMonth) return true
-      if (event.parsed.monthIndex === currentMonth && event.parsed.day >= today) return true
-      return false
-    })
+        if (daysUntil >= 0 && daysUntil < minDays) {
+          minDays = daysUntil
+          nextEvent = event
+        }
+      })
 
-    // If no event found after current date, wrap around to first event of year
-    if (!nextEvent) {
-      nextEvent = sortedEvents[0]
+      setUpcomingEvent(nextEvent)
+      setDaysUntil(minDays === Infinity ? null : minDays)
+    } catch (error) {
+      console.error("Error calculating upcoming event:", error)
     }
-
-    setUpcomingEvent(nextEvent || null)
   }, [])
 
   return (
@@ -92,10 +87,16 @@ export default function UpcomingPage() {
           </Button>
         </Link>
 
-        <h1 className="text-4xl font-bold mb-8 text-center">Upcoming Event</h1>
+        <h1 className="text-4xl font-bold mb-8 text-center">Next Upcoming Event</h1>
 
         {upcomingEvent ? (
           <div className="bg-card rounded-lg p-8 shadow-lg">
+            {daysUntil !== null && daysUntil > 0 && (
+              <div className="text-center mb-6 text-accent font-bold text-xl">
+                {daysUntil} days until this event
+              </div>
+            )}
+            
             <div className="aspect-video relative mb-6 rounded-lg overflow-hidden">
               <img
                 src={upcomingEvent.image || "/placeholder.svg"}
