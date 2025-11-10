@@ -119,7 +119,7 @@ export const timelineEvents: TimelineEvent[] = [
   },
   {
     year: "1866",
-    hebrewDate: "1 Nisan 5626",
+    hebrewDate: "13 Nisan 5626",
     title: "Passing of the Tzemach Tzedek",
     description: "Rabbi Menachem Mendel Schneersohn, the third Chabad Rebbe, passed away after expanding Chabad's influence and authoring thousands of responsa and Chassidic discourses.",
     image: "/Tzemach-Tzedek.jpg",
@@ -130,7 +130,7 @@ export const timelineEvents: TimelineEvent[] = [
     year: "1866",
     hebrewDate: "1 Nisan 5626",
     title: "Rebbe Maharash's Nesiut Begins",
-    description: "Description to be added later.",
+    description: "Rabbi Shmuel Schneersohn, the Rebbe Maharash, officially assumes leadership of Chabad-Lubavitch following the passing of his father, the Tzemach Tzedek. His nesius (leadership) was marked by deep Torah scholarship, guidance of the Chassidim, and emphasis on confronting challenges directly, exemplified by his famous teaching “L’chatchila ariber” — to face obstacles head-on",
     image: "/maharash.jpg",
     location: "Lubavitch, Russia",
     tags: ["Rebbe Maharash"],
