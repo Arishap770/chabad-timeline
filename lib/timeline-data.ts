@@ -94,7 +94,7 @@ export const timelineEvents: TimelineEvent[] = [
     year: "1831",
     hebrewDate: "22 Iyar 5591",
     title: "Nesiut of Tzemach Tzedek Begins",
-    description: "Description to be added later.",
+    description: "Rabbi Menachem Mendel Schneersohn, the Tzemach Tzedek, formally assumed leadership of Chabad-Lubavitch following the passing of his father-in-law and uncle, Rabbi DovBer Schneuri, the Mitteler Rebbe. His leadership was marked by immense Torah scholarship, prolific halachic writings, and efforts to strengthen Jewish communities throughout Russia.",
     image: "/Tzemach-Tzedek.jpg",
     location: "Lubavitch, Russia",
     tags: ["Tzemach Tzedek"],
