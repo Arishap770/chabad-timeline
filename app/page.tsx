@@ -115,10 +115,9 @@ export default function Home() {
               {index < timelineEvents.length - 1 && index % 2 === 1 && (
                 <QuoteInterlude quote={quotes[Math.floor(index / 2) % quotes.length]} />
               )}
-            </div>
-          ))}
         </div>
-      </div>
-    </div>
+ ))} 
+  </div> //
   )
+ }
 }
