@@ -78,46 +78,41 @@ export default function Home() {
   return (
     <div className={isDarkMode ? "dark" : ""}>
       <div className="relative bg-background text-foreground">
-     <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-6">
-  <h1 className="font-serif text-2xl font-bold text-primary">Chabad Timeline</h1>
-    <div className="flex items-center gap-4">
-     {/* --- Upcoming Events Link --- */}
- <Link 
-        href="/upcoming"
-        className="px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 bg-blue-600 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-      >
-        Upcoming Events
-      </Link>
-      {/* ---------------------------- */}
-     <SearchBar onSearch={handleSearch} />
-     <DarkModeToggle isDark={isDarkMode} onToggle={setIsDarkMode} />
-   </div>
-</div>
+        <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-6">
+          <h1 className="font-serif text-2xl font-bold text-primary">Chabad Timeline</h1>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/upcoming"
+              className="px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 bg-blue-600 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            >
+              Upcoming Events
+            </Link>
+            <SearchBar onSearch={handleSearch} />
+            <DarkModeToggle isDark={isDarkMode} onToggle={setIsDarkMode} />
+          </div>
         </div>
+      </div>
 
-        {/* Progress Indicator */}
-        <ProgressIndicator events={timelineEvents} currentIndex={currentIndex} />
+      <ProgressIndicator events={timelineEvents} currentIndex={currentIndex} />
 
-        <YearTimeline events={timelineEvents} currentIndex={currentIndex} />
+      <YearTimeline events={timelineEvents} currentIndex={currentIndex} />
 
-        {/* Navigation Dots */}
-        <NavigationDots total={timelineEvents.length} current={currentIndex} />
+      <NavigationDots total={timelineEvents.length} current={currentIndex} />
 
-        <ScrollQuote />
+      <ScrollQuote />
 
-        <div
-          className={`h-screen ${isMobile ? "snap-y snap-mandatory overflow-y-scroll" : "snap-x snap-mandatory overflow-x-scroll flex"}`}
-        >
-          {timelineEvents.map((event, index) => (
-            <div key={index} className={`snap-start ${isMobile ? "" : "shrink-0 w-screen"}`}>
-              <TimelinePanel event={event} index={index} isDarkMode={isDarkMode} />
-              {/* Quote Interlude between events */}
-           {index < timelineEvents.length - 1 && index % 2 === 1 && (
-    <QuoteInterlude quote={quotes[Math.floor(index / 2) % quotes.length]} />
-
-        )} 
+      <div
+        className={`h-screen ${isMobile ? "snap-y snap-mandatory overflow-y-scroll" : "snap-x snap-mandatory overflow-x-scroll flex"}`}
+      >
+        {timelineEvents.map((event, index) => (
+          <div key={index} className={`snap-start ${isMobile ? "" : "shrink-0 w-screen"}`}>
+            <TimelinePanel event={event} index={index} isDarkMode={isDarkMode} />
+            {index < timelineEvents.length - 1 && index % 2 === 1 && (
+              <QuoteInterlude quote={quotes[Math.floor(index / 2) % quotes.length]} />
+            )}
+          </div>
+        ))}
+      </div>
     </div>
-   ))} 
-  </div> 
-  ) 
-      }
+  )
+}
