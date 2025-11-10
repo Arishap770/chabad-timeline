@@ -5,65 +5,67 @@ import Link from "next/link"
 import { timelineEvents } from "@/lib/timeline-data"
 import { ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { HDate, months } from "@hebcal/core"
+import { HDate } from "@hebcal/core"
 
-function parseHebrewDate(hebrewDate: string) {
-  // Extract day and month from Hebrew date string (e.g., "18 Elul 5505")
+const HEBREW_MONTH_MAP = {
+  'Tishrei': 1,
+  'Cheshvan': 2,
+  'Kislev': 3,
+  'Tevet': 4,
+  'Shevat': 5,
+  'Adar': 6,
+  'Adar I': 6, 
+  'Adar II': 7, 
+  'Nisan': 8,
+  'Iyar': 9,
+  'Sivan': 10,
+  'Tamuz': 11,
+  'Av': 12,
+  'Elul': 13,
+};
+
+function parseHebrewDate(hebrewDate) {
   const parts = hebrewDate.split(" ")
   const day = parseInt(parts[0])
   const monthName = parts[1]
   
-  return { day, monthName }
+  const monthNum = HEBREW_MONTH_MAP[monthName] || 0; 
+
+  return { day, monthName, monthNum }
 }
 
 export default function UpcomingPage() {
-  const [upcomingEvent, setUpcomingEvent] = useState<(typeof timelineEvents)[0] | null>(null)
-  const [daysUntil, setDaysUntil] = useState<number | null>(null)
+  const [upcomingEvent, setUpcomingEvent] = useState(null)
+  const [daysUntil, setDaysUntil] = useState(null)
 
   useEffect(() => {
     try {
       const today = new HDate()
-      const todayMonth = today.getMonth()
-      const todayDay = today.getDate()
+      const currentHebrewYear = today.getFullYear()
       
-      // Find the next upcoming event
-      const eventsWithDates = timelineEvents
-        .map((event) => {
-          const parsed = parseHebrewDate(event.hebrewDate)
-          // Get month number from month name using hebcal
-          const monthNum = months.monthNum(parsed.monthName)
-          return {
-            ...event,
-            hebrewDay: parsed.day,
-            hebrewMonth: monthNum,
-          }
-        })
-        .filter((event) => event.hebrewMonth > 0) // Valid month
-
-      // Find next event
       let nextEvent = null
       let minDays = Infinity
 
-      eventsWithDates.forEach((event) => {
-        // Calculate days until this event
-        let daysUntil = 0
-        
-        if (event.hebrewMonth > todayMonth) {
-          // Event is later this year
-          daysUntil = (event.hebrewMonth - todayMonth) * 30 + (event.hebrewDay - todayDay)
-        } else if (event.hebrewMonth === todayMonth) {
-          if (event.hebrewDay >= todayDay) {
-            // Event is later this month
-            daysUntil = event.hebrewDay - todayDay
-          } else {
-            // Event passed, next year
-            daysUntil = 365 + (event.hebrewDay - todayDay)
+      const eventsWithDates = timelineEvents
+        .map((event) => {
+          const parsed = parseHebrewDate(event.hebrewDate)
+          return {
+            ...event,
+            hebrewDay: parsed.day,
+            hebrewMonth: parsed.monthNum,
           }
-        } else {
-          // Event is next year
-          daysUntil = (12 - todayMonth + event.hebrewMonth) * 30 + (event.hebrewDay - todayDay)
+        })
+        .filter((event) => event.hebrewMonth > 0)
+
+      eventsWithDates.forEach((event) => {
+        let dateObj = new HDate(event.hebrewDay, event.hebrewMonth, currentHebrewYear);
+        
+        if (dateObj.diffDays(today) < -1) { 
+            dateObj = new HDate(event.hebrewDay, event.hebrewMonth, currentHebrewYear + 1);
         }
 
+        const daysUntil = Math.ceil(dateObj.diffDays(today));
+        
         if (daysUntil >= 0 && daysUntil < minDays) {
           minDays = daysUntil
           nextEvent = event
@@ -91,9 +93,11 @@ export default function UpcomingPage() {
 
         {upcomingEvent ? (
           <div className="bg-card rounded-lg p-8 shadow-lg">
-            {daysUntil !== null && daysUntil > 0 && (
+            {daysUntil !== null && (
               <div className="text-center mb-6 text-accent font-bold text-xl">
-                {daysUntil} days until this event
+                {daysUntil === 0 
+                    ? "Today!" 
+                    : `${daysUntil} days until this event`}
               </div>
             )}
             
@@ -128,7 +132,7 @@ export default function UpcomingPage() {
             </div>
           </div>
         ) : (
-          <p className="text-center text-muted-foreground">Loading upcoming event...</p>
+          <p className="text-center text-muted-foreground">No upcoming events found with valid Hebrew dates.</p>
         )}
       </div>
     </div>
