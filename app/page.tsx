@@ -10,6 +10,7 @@ import { DarkModeToggle } from "@/components/dark-mode-toggle"
 import { YearTimeline } from "@/components/year-timeline"
 import { ScrollQuote } from "@/components/scroll-quote"
 import { timelineEvents, quotes } from "@/lib/timeline-data"
+import Link from 'next/link';
 
 export default function Home() {
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -77,13 +78,21 @@ export default function Home() {
   return (
     <div className={isDarkMode ? "dark" : ""}>
       <div className="relative bg-background text-foreground">
-        {/* Header Controls */}
-        <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-6">
-          <h1 className="font-serif text-2xl font-bold text-primary">Chabad Timeline</h1>
-          <div className="flex items-center gap-4">
-            <SearchBar onSearch={handleSearch} />
-            <DarkModeToggle isDark={isDarkMode} onToggle={setIsDarkMode} />
-          </div>
+     <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-6">
+  <h1 className="font-serif text-2xl font-bold text-primary">Chabad Timeline</h1>
+83    <div className="flex items-center gap-4">
+84      {/* --- Upcoming Events Link --- */}
+85      <Link 
+86        href="/upcoming"
+87        className="px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 bg-blue-600 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+88      >
+89        Upcoming Events
+90      </Link>
+91      {/* ---------------------------- */}
+92      <SearchBar onSearch={handleSearch} />
+93      <DarkModeToggle isDark={isDarkMode} onToggle={setIsDarkMode} />
+94    </div>
+</div>
         </div>
 
         {/* Progress Indicator */}
