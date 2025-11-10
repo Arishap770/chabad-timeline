@@ -112,9 +112,10 @@ export default function Home() {
             <div key={index} className={`snap-start ${isMobile ? "" : "shrink-0 w-screen"}`}>
               <TimelinePanel event={event} index={index} isDarkMode={isDarkMode} />
               {/* Quote Interlude between events */}
-              {index < timelineEvents.length - 1 && index % 2 === 1 && (
+           {index < timelineEvents.length - 1 && index % 2 === 1 && (
     <QuoteInterlude quote={quotes[Math.floor(index / 2) % quotes.length]} />
   )} 
+
 
      </div>
     ))}
