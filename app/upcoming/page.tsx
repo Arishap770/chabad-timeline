@@ -25,25 +25,27 @@ const HEBREW_MONTH_MAP = {
 };
 
 function parseHebrewDate(hebrewDate) {
-  // 1. Aggressively clean the string: remove commas, dots, and multiple spaces
   const cleanedDate = hebrewDate.replace(/[,.]/g, '').replace(/\s+/g, ' ').trim(); 
-  
   const parts = cleanedDate.split(" ")
   
-  // Need at least Day and Month
   if (parts.length < 2) {
       return { day: 0, monthName: '', monthNum: 0 };
   }
   
   const day = parseInt(parts[0])
+  
+  // FAILSAFE: If the day is not a valid number (e.g., if the string starts with a non-digit)
+  if (isNaN(day) || day === 0) { 
+      return { day: 0, monthName: '', monthNum: 0 };
+  }
+  
   const monthName = parts[1]
   
-  // Standardize common misspellings to match the map keys
   const standardizedMonth = monthName.toUpperCase()
     .replace('TEVES', 'TEVET')
     .replace('TAMMUZ', 'TAMUZ')
-    .replace('TISHRI', 'TISHREI') // Catch 'Tishri' spelling
-    .replace('NISSAN', 'NISAN');  // Catch 'Nissan' spelling
+    .replace('TISHRI', 'TISHREI') 
+    .replace('NISSAN', 'NISAN');  
     
   let monthNum = 0;
   for (const key in HEBREW_MONTH_MAP) {
@@ -76,13 +78,16 @@ export default function UpcomingPage() {
             hebrewMonth: parsed.monthNum,
           }
         })
-        .filter((event) => event.hebrewMonth > 0)
+        // CRITICAL FIX: Ensure both month and day parsed successfully
+        .filter((event) => event.hebrewMonth > 0 && event.hebrewDay > 0) 
 
       eventsWithDates.forEach((event) => {
         let currentYear = today.getFullYear();
+        
+        // Attempt to create HDate for current Hebrew year
         let dateObj = new HDate(event.hebrewDay, event.hebrewMonth, currentYear);
         
-        // If the date is 2 or more days in the past this Hebrew year, jump to the next year
+        // If event date is in the past (-1 day or more), check next year
         if (dateObj.diffDays(today) < -1) { 
             currentYear += 1;
             dateObj = new HDate(event.hebrewDay, event.hebrewMonth, currentYear);
