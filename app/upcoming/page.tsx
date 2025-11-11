@@ -25,11 +25,12 @@ const HEBREW_MONTH_MAP = {
 };
 
 function parseHebrewDate(hebrewDate) {
-  // 1. Clean the string by removing commas
-  const cleanedDate = hebrewDate.replace(/,/g, ''); 
+  // 1. Aggressively clean the string: remove commas, dots, and multiple spaces
+  const cleanedDate = hebrewDate.replace(/[,.]/g, '').replace(/\s+/g, ' ').trim(); 
+  
   const parts = cleanedDate.split(" ")
   
-  // We only care about Day and Month for annual recurrence
+  // Need at least Day and Month
   if (parts.length < 2) {
       return { day: 0, monthName: '', monthNum: 0 };
   }
@@ -37,9 +38,12 @@ function parseHebrewDate(hebrewDate) {
   const day = parseInt(parts[0])
   const monthName = parts[1]
   
+  // Standardize common misspellings to match the map keys
   const standardizedMonth = monthName.toUpperCase()
     .replace('TEVES', 'TEVET')
-    .replace('TAMMUZ', 'TAMUZ');
+    .replace('TAMMUZ', 'TAMUZ')
+    .replace('TISHRI', 'TISHREI') // Catch 'Tishri' spelling
+    .replace('NISSAN', 'NISAN');  // Catch 'Nissan' spelling
     
   let monthNum = 0;
   for (const key in HEBREW_MONTH_MAP) {
@@ -62,7 +66,7 @@ export default function UpcomingPage() {
       
       let nextEvent = null
       let minDays = Infinity
-      
+
       const eventsWithDates = timelineEvents
         .map((event) => {
           const parsed = parseHebrewDate(event.hebrewDate)
@@ -72,7 +76,7 @@ export default function UpcomingPage() {
             hebrewMonth: parsed.monthNum,
           }
         })
-        .filter((event) => event.hebrewMonth > 0) // Filter out events with unreadable dates
+        .filter((event) => event.hebrewMonth > 0)
 
       eventsWithDates.forEach((event) => {
         let currentYear = today.getFullYear();
@@ -84,7 +88,6 @@ export default function UpcomingPage() {
             dateObj = new HDate(event.hebrewDay, event.hebrewMonth, currentYear);
         }
 
-        // Calculate days until, rounded up to the next full day.
         const daysUntil = Math.ceil(dateObj.diffDays(today));
         
         if (daysUntil >= 0 && daysUntil < minDays) {
