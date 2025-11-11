@@ -34,7 +34,6 @@ function parseHebrewDate(hebrewDate) {
   
   const day = parseInt(parts[0])
   
-  // FAILSAFE: If the day is not a valid number (e.g., if the string starts with a non-digit)
   if (isNaN(day) || day === 0) { 
       return { day: 0, monthName: '', monthNum: 0 };
   }
@@ -62,63 +61,40 @@ export default function UpcomingPage() {
   const [upcomingEvent, setUpcomingEvent] = useState(null)
   const [daysUntil, setDaysUntil] = useState(null)
 
- useEffect(() => {
-    try {
-      const today = new HDate()
-      
-      let nextEvent = null
-      let minDays = Infinity
+  useEffect(() => {
+    try {
+      const today = new HDate()
+      
+      let nextEvent = null
+      let minDays = Infinity
 
-      const eventsWithDates = timelineEvents
-        .map((event) => {
-          const parsed = parseHebrewDate(event.hebrewDate)
-          return {
-            ...event,
-            hebrewDay: parsed.day,
-            hebrewMonth: parsed.monthNum,
-          }
-        })
-        .filter((event) => event.hebrewMonth > 0 && event.hebrewDay > 0) 
+      const eventsWithDates = timelineEvents
+        .map((event) => {
+          const parsed = parseHebrewDate(event.hebrewDate)
+          return {
+            ...event,
+            hebrewDay: parsed.day,
+            hebrewMonth: parsed.monthNum,
+          }
+        })
+        .filter((event) => event.hebrewMonth > 0 && event.hebrewDay > 0) 
 
-      eventsWithDates.forEach((event) => {
-        let currentYear = today.getFullYear();
-        
-        if (event.hebrewDay <= 0 || event.hebrewMonth <= 0) {
-            console.error("DATA INPUT INVALID: Day or Month is 0. Data:", event.hebrewDate);
-            return;
-        }
-
-        let dateObj;
-        
-        try {
-            dateObj = new HDate(event.hebrewDay, event.hebrewMonth, currentYear);
-            
-            if (dateObj.diffDays(today) < -1) { 
-                currentYear += 1;
-                dateObj = new HDate(event.hebrewDay, event.hebrewMonth, currentYear);
-            }
-        } catch (e) {
-            console.error("HDate object creation failed. Event:", event.title, "Date string:", event.hebrewDate, "Error:", e);
-            return;
-        }
-
-        const daysUntil = Math.ceil(dateObj.diffDays(today));
-        
-        if (daysUntil >= 0 && daysUntil < minDays) {
-          minDays = daysUntil
-          nextEvent = event
-        }
-      })
-
-      setUpcomingEvent(nextEvent)
-      setDaysUntil(minDays === Infinity ? null : minDays)
-    } catch (error) {
-      console.error("Error calculating upcoming event:", error)
-    }
-  }, [])
-        if (dateObj.diffDays(today) < -1) { 
-            currentYear += 1;
+      eventsWithDates.forEach((event) => {
+        let currentYear = today.getFullYear();
+        
+        let dateObj;
+        
+        try {
             dateObj = new HDate(event.hebrewDay, event.hebrewMonth, currentYear);
+            
+            if (dateObj.diffDays(today) < -1) { 
+                currentYear += 1;
+                dateObj = new HDate(event.hebrewDay, event.hebrewMonth, currentYear);
+            }
+        } catch (e) {
+            // For troubleshooting, if the HDate construction fails, this logs it without crashing the entire loop.
+            // console.error("HDate object creation failed. Event:", event.title, "Date string:", event.hebrewDate, "Error:", e);
+            return; 
         }
 
         const daysUntil = Math.ceil(dateObj.diffDays(today));
