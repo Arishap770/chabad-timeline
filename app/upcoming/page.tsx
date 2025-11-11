@@ -29,7 +29,17 @@ function parseHebrewDate(hebrewDate) {
   const day = parseInt(parts[0])
   const monthName = parts[1]
   
-  const monthNum = HEBREW_MONTH_MAP[monthName] || 0; 
+  const standardizedMonth = monthName.toUpperCase()
+    .replace('TEVES', 'TEVET')
+    .replace('TAMMUZ', 'TAMUZ');
+    
+  let monthNum = 0;
+  for (const key in HEBREW_MONTH_MAP) {
+      if (key.toUpperCase() === standardizedMonth) {
+          monthNum = HEBREW_MONTH_MAP[key];
+          break;
+      }
+  }
 
   return { day, monthName, monthNum }
 }
