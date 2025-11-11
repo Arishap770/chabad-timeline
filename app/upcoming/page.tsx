@@ -25,7 +25,13 @@ const HEBREW_MONTH_MAP = {
 };
 
 function parseHebrewDate(hebrewDate) {
-  const parts = hebrewDate.split(" ")
+  const cleanedDate = hebrewDate.replace(/,/g, ''); 
+  const parts = cleanedDate.split(" ")
+  
+  if (parts.length < 3) {
+      return { day: 0, monthName: '', monthNum: 0 };
+  }
+  
   const day = parseInt(parts[0])
   const monthName = parts[1]
   
