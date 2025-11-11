@@ -25,10 +25,12 @@ const HEBREW_MONTH_MAP = {
 };
 
 function parseHebrewDate(hebrewDate) {
+  // 1. Clean the string by removing commas
   const cleanedDate = hebrewDate.replace(/,/g, ''); 
   const parts = cleanedDate.split(" ")
   
-  if (parts.length < 3) {
+  // We only care about Day and Month for annual recurrence
+  if (parts.length < 2) {
       return { day: 0, monthName: '', monthNum: 0 };
   }
   
@@ -57,11 +59,10 @@ export default function UpcomingPage() {
   useEffect(() => {
     try {
       const today = new HDate()
-      const currentHebrewYear = today.getFullYear()
       
       let nextEvent = null
       let minDays = Infinity
-
+      
       const eventsWithDates = timelineEvents
         .map((event) => {
           const parsed = parseHebrewDate(event.hebrewDate)
@@ -71,15 +72,19 @@ export default function UpcomingPage() {
             hebrewMonth: parsed.monthNum,
           }
         })
-        .filter((event) => event.hebrewMonth > 0)
+        .filter((event) => event.hebrewMonth > 0) // Filter out events with unreadable dates
 
       eventsWithDates.forEach((event) => {
-        let dateObj = new HDate(event.hebrewDay, event.hebrewMonth, currentHebrewYear);
+        let currentYear = today.getFullYear();
+        let dateObj = new HDate(event.hebrewDay, event.hebrewMonth, currentYear);
         
+        // If the date is 2 or more days in the past this Hebrew year, jump to the next year
         if (dateObj.diffDays(today) < -1) { 
-            dateObj = new HDate(event.hebrewDay, event.hebrewMonth, currentHebrewYear + 1);
+            currentYear += 1;
+            dateObj = new HDate(event.hebrewDay, event.hebrewMonth, currentYear);
         }
 
+        // Calculate days until, rounded up to the next full day.
         const daysUntil = Math.ceil(dateObj.diffDays(today));
         
         if (daysUntil >= 0 && daysUntil < minDays) {
