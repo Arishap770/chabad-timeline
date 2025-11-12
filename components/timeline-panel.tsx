@@ -1,5 +1,5 @@
 "use client"
-
+import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { Share2, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -79,7 +79,20 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
 
             {/* Description */}
             <p className="text-lg text-muted-foreground leading-relaxed text-pretty">{event.description}</p>
-
+{/* Tags */}
+            {event.tags.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {event.tags.map((tag, i) => (
+                  <Link 
+                    key={i} 
+                    href={`/rebbe/${tag.toLowerCase().replace(/\s+/g, "-")}`}
+                    className="px-3 py-1 bg-accent/20 text-accent rounded-full text-sm hover:bg-accent/30 transition-colors"
+                  >
+                    {tag}
+                  </Link>
+                ))}
+              </div>
+            )}
             {/* Share Button */}
             <Button onClick={handleShare} variant="outline" className="gap-2 bg-transparent">
               <Share2 className="w-4 h-4" />
