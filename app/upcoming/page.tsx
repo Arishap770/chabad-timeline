@@ -15,6 +15,88 @@ export default function UpcomingPage() {
     const todayMonth = today.getMonth()
     const todayDay = today.getDate()
     
-    // Hebrew month names mapping
     const monthMap: { [key: string]: number } = {
-      'Tishrei': months.TISHREI,
+      "Tishrei": months.TISHREI,
+      "Cheshvan": months.CHESHVAN,
+      "Kislev": months.KISLEV,
+      "Tevet": months.TEVET,
+      "Shevat": months.SHVAT,
+      "Adar": months.ADAR_I,
+      "Nisan": months.NISAN,
+      "Iyar": months.IYYAR,
+      "Sivan": months.SIVAN,
+      "Tamuz": months.TAMUZ,
+      "Av": months.AV,
+      "Elul": months.ELUL,
+    }
+
+    const eventsWithDates = timelineEvents.map(event => {
+      const parts = event.hebrewDate.split(" ")
+      if (parts.length >= 2) {
+        const day = parseInt(parts[0])
+        const monthName = parts[1]
+        const monthNum = monthMap[monthName]
+        
+        if (monthNum !== undefined) {
+          let daysUntil = 0
+          if (monthNum > todayMonth || (monthNum === todayMonth && day >= todayDay)) {
+            daysUntil = (monthNum - todayMonth) * 30 + (day - todayDay)
+          } else {
+            daysUntil = (12 - todayMonth + monthNum) * 30 + (day - todayDay)
+          }
+          
+          return { ...event, daysUntil, hebrewDay: day, hebrewMonth: monthName }
+        }
+      }
+      return null
+    }).filter(e => e !== null)
+
+    const upcoming = eventsWithDates
+      .filter(e => e.daysUntil >= 0)
+      .sort((a, b) => a.daysUntil - b.daysUntil)[0]
+    
+    setUpcomingEvent(upcoming)
+  }, [])
+
+  return (
+    <div className="min-h-screen bg-background text-foreground p-8">
+      <div className="max-w-4xl mx-auto">
+        <Link href="/">
+          <Button variant="ghost" className="mb-8">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Timeline
+          </Button>
+        </Link>
+        
+        <h1 className="text-4xl font-bold mb-8 text-center">Next Upcoming Event</h1>
+        
+        {upcomingEvent ? (
+          <div className="bg-card rounded-lg overflow-hidden shadow-2xl max-w-2xl mx-auto">
+            <div className="aspect-video relative">
+              <img 
+                src={upcomingEvent.image || "/placeholder.svg"} 
+                alt={upcomingEvent.title} 
+                className="w-full h-full object-cover" 
+              />
+            </div>
+            <div className="p-8 space-y-4">
+              <div className="text-sm text-muted-foreground space-y-1">
+                <div className="text-accent font-bold text-lg">{upcomingEvent.hebrewDate}</div>
+                <div>{upcomingEvent.location}</div>
+                <div className="text-primary font-semibold">
+                  {upcomingEvent.daysUntil === 0 ? "Today!" : `In ${upcomingEvent.daysUntil} days`}
+                </div>
+              </div>
+              <h2 className="text-3xl font-bold">{upcomingEvent.title}</h2>
+              <p className="text-lg leading-relaxed">{upcomingEvent.description}</p>
+            </div>
+          </div>
+        ) : (
+          <p className="text-center text-muted-foreground text-xl">
+            No upcoming events found with valid Hebrew dates.
+          </p>
+        )}
+      </div>
+    </div>
+  )
+}
