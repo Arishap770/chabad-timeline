@@ -3,7 +3,7 @@ import { timelineEvents, rebbeNames } from "@/lib/timeline-data"
 import { ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { notFound } from "next/navigation"
-
+export const dynamicParams = false
 export async function generateStaticParams() {
   return rebbeNames
     .filter((name) => name && name.trim())
