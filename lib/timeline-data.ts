@@ -169,7 +169,6 @@ export const timelineEvents: TimelineEvent[] = [
     description: "Birth of Rebbetzin Chaya Mushka Schneerson, daughter of Rabbi Yosef Yitzchak Schneersohn, the Sixth Lubavitcher Rebbe. She later married Rabbi Menachem Mendel Schneerson, the Seventh Lubavitcher Rebbe, and was deeply revered for her humility, devotion, and support of Chabad's global activities. Her life remains an inspiration to Chassidim worldwide.",
     image: "/chayamushka.jpg",
     location: "Babinovitch, Russia",
-    tags: ["Rebbetzin Chaya Mushka"],
   },
   {
     year: "1902",
@@ -214,7 +213,7 @@ export const timelineEvents: TimelineEvent[] = [
     description: "Marriage of Rabbi Menachem Mendel Schneerson to Chaya Mushka Schneerson, daughter of Rabbi Yosef Yitzchak Schneersohn, the sixth Lubavitcher Rebbe. This union strengthened the continuity of the Chabad leadership and laid the foundation for Rabbi Menachem Mendel's future role as the seventh Lubavitcher Rebbe.",
     image: "/rebbe-wedding.jpg",
     location: "Warsaw, Poland",
-    tags: ["Lubavitcher Rebbe", "Rebbetzin Chaya Mushka"],
+    tags: ["Lubavitcher Rebbe"],
   },
   {
     year: "1940",
@@ -250,7 +249,6 @@ export const timelineEvents: TimelineEvent[] = [
     description: "Rebbetzin Chana Schneerson passed away at 84 years old on Shabbos Parshas Vayelech 5725. Rebbetzin Chana was a remarkable woman of deep faith, courage, and quiet heroism. Born in 1880 in Nikolayev, Ukraine, she was married to Rabbi Levi Yitzchak Schneerson, a renowned kabbalist and the chief rabbi of Yekaterinoslav (today Dnipro, Ukraine).",
     image: "/reb-chana.webp",
     location: "Brooklyn, New York",
-    tags: ["Rebbetzin Chana"],
   },
   {
     year: "1967",
@@ -286,7 +284,6 @@ image: "/mivtza.jpg",
     description: "Passing of Rebbetzin Chaya Mushka Schneerson, wife of Rabbi Menachem Mendel Schneerson, the Seventh Lubavitcher Rebbe. She was deeply revered for her humility, dedication, and support of the Rebbe's work. Her passing was a profound moment for the Chabad community, and her memory is honored through Torah study, acts of kindness, and dedication to Chabad institutions.",
     image: "/chayamushka.jpg",
     location: "Brooklyn, New York",
-    tags: ["Rebbetzin Chaya Mushka"],
   },
   {
     year: "1994",
@@ -325,6 +322,4 @@ export const rebbeNames = [
   "Rebbe Rashab",
   "Frierdiker Rebbe",
   "Lubavitcher Rebbe",
-  "Rebbetzin Chana",
-  "Rebbetzin Chaya Mushka",
 ]
