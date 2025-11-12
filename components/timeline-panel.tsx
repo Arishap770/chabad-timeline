@@ -4,17 +4,14 @@ import { useEffect, useRef, useState } from "react"
 import { Share2, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import type { TimelineEvent } from "@/lib/timeline-data"
-
 interface TimelinePanelProps {
   event: TimelineEvent
   index: number
   isDarkMode: boolean
 }
-
 export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) {
   const [isVisible, setIsVisible] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
-
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -24,20 +21,16 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
       },
       { threshold: 0.3 },
     )
-
     if (panelRef.current) {
       observer.observe(panelRef.current)
     }
-
     return () => observer.disconnect()
   }, [])
-
   const handleShare = () => {
     const url = `${window.location.origin}#event-${index}`
     navigator.clipboard.writeText(url)
     alert("Link copied to clipboard!")
   }
-
   return (
     <div
       id={`panel-${index}`}
@@ -56,7 +49,6 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
         />
         <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-transparent" />
       </div>
-
       {/* Content */}
       <div className="relative z-10 container mx-auto px-6 lg:px-12 max-w-7xl">
         <div className="grid lg:grid-cols-5 gap-8 items-center">
@@ -71,16 +63,15 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
               <div className="text-accent font-bold text-lg tracking-wide">{event.hebrewDate}</div>
               <div className="text-primary font-serif text-5xl lg:text-6xl font-bold leading-tight">{event.year}</div>
             </div>
-
             {/* Title */}
             <h2 className="font-serif text-3xl lg:text-4xl font-bold text-foreground leading-tight text-balance">
               {event.title}
             </h2>
-
             {/* Description */}
             <p className="text-lg text-muted-foreground leading-relaxed text-pretty">{event.description}</p>
-{/* Tags */}
-            {event.tags.length > 0 && (
+
+            {/* Tags */}
+            {event.tags && event.tags.length > 0 && (
               <div className="flex flex-wrap gap-2">
                 {event.tags.map((tag, i) => (
                   <Link 
@@ -93,18 +84,17 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
                 ))}
               </div>
             )}
+
             {/* Share Button */}
             <Button onClick={handleShare} variant="outline" className="gap-2 bg-transparent">
               <Share2 className="w-4 h-4" />
               Share This Moment
             </Button>
           </div>
-
           {/* Image Space - 60% */}
           <div className="lg:col-span-3 hidden lg:block" />
         </div>
       </div>
-
       {/* Scroll Indicator */}
       {index === 0 && (
         <div className="absolute bottom-24 left-1/2 -translate-x-1/2 animate-bounce">
