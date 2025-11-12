@@ -1,6 +1,8 @@
 "use client"
 
+import Link from "next/link"
 import { useState, useEffect } from "react"
+import { Button } from "@/components/ui/button"
 import { TimelinePanel } from "@/components/timeline-panel"
 import { QuoteInterlude } from "@/components/quote-interlude"
 import { ProgressIndicator } from "@/components/progress-indicator"
@@ -82,6 +84,11 @@ export default function Home() {
         <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-6">
           <h1 className="font-serif text-2xl font-bold text-primary">Chabad Timeline</h1>
           <div className="flex items-center gap-4">
+            <Link href="/upcoming">
+              <Button variant="ghost" className="font-medium">
+                Upcoming Events
+              </Button>
+            </Link>
             <HeaderMenu />
             <SearchBar onSearch={handleSearch} />
             <DarkModeToggle isDark={isDarkMode} onToggle={setIsDarkMode} />
