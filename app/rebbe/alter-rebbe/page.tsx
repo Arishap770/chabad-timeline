@@ -5,8 +5,7 @@ import { Button } from "@/components/ui/button"
 
 export default function AlterRebbePage() {
   const displayName = "Alter Rebbe"
-  const description = "Rabbi Schneur Zalman of Liadi (1745-1812), founder of Chabad Chassidus and author of the Tanya, revolutionized Jewish mysticism by making it intellectually accessible."
-  
+  const description = "Rabbi Schneur Zalman of Liadi (1745-1812), Founder of Chabad Chassidus and author of the Tanya and Shulchan Aruch HaRav. He established an intellectual approach to serving Hashem through deep understanding and meditation. His leadership guided thousands through immense spiritual and physical challenges, including imprisonment by the Russian government."
   const rebbeEvents = timelineEvents.filter((event) =>
     event.tags?.some((tag) => tag.toLowerCase() === displayName.toLowerCase()),
   )
