@@ -5,9 +5,11 @@ import { Button } from "@/components/ui/button"
 import { notFound } from "next/navigation"
 
 export function generateStaticParams() {
-  return rebbeNames.map((name) => ({
-    name: name.toLowerCase().replace(/\s+/g, "-"),
-  }))
+  return rebbeNames
+    .filter((name) => name && name.trim())
+    .map((name) => ({
+      name: name.toLowerCase().replace(/\s+/g, "-"),
+    }))
 }
 
 function getRebbDescription(name: string): string {
@@ -24,15 +26,17 @@ function getRebbDescription(name: string): string {
 }
 
 export default function RebbePage({ params }: { params: { name: string } }) {
-  const rebbeName = params?.name ? params.name.replace(/-/g, " ") : ""
+  if (!params?.name) {
+    notFound()
+  }
+  const rebbeName = params.name.replace(/-/g, " ")
   const displayName = rebbeNames.find((name) => name.toLowerCase() === rebbeName.toLowerCase())
-  
   if (!displayName) {
     notFound()
   }
 
   const rebbeEvents = timelineEvents.filter((event) =>
-    event.tags?.some((tag) => tag.toLowerCase() === displayName.toLowerCase()),
+    event.tags.some((tag) => tag.toLowerCase() === displayName.toLowerCase()),
   )
 
   return (
@@ -57,4 +61,23 @@ export default function RebbePage({ params }: { params: { name: string } }) {
           {rebbeEvents.map((event, index) => (
             <div key={index} className="bg-card rounded-lg overflow-hidden shadow-lg">
               <div className="aspect-video relative">
-           <img src={event.image || "/placeholder.svg"} alt={event.title} className="w-full h-full object-cover" />
+                <img src={event.image || "/placeholder.svg"} alt={event.title} className="w-full h-full object-cover" />
+              </div>
+              <div className="p-6 space-y-3">
+                <div className="text-sm text-muted-foreground">
+                  <div>{event.hebrewDate}</div>
+                  <div>{event.location}</div>
+                </div>
+                <h3 className="text-xl font-bold">{event.title}</h3>
+                <p className="text-sm leading-relaxed line-clamp-4">{event.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        {rebbeEvents.length === 0 && (
+          <p className="text-center text-muted-foreground">No events found for {displayName}</p>
+        )}
+      </div>
+    </div>
+  )
+}
