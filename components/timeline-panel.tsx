@@ -77,7 +77,7 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
                   <Link 
                     key={i} 
                     href={`/rebbe/${tag.toLowerCase().replace(/\s+/g, "-")}`}
-                    className="px-3 py-1 bg-accent/20 text-accent rounded-full text-sm hover:bg-accent/30 transition-colors"
+                className="px-3 py-1 bg-white text-black rounded-full text-sm hover:bg-gray-200 transition-colors"
                   >
                     {tag}
                   </Link>
