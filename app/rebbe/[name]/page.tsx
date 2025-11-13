@@ -57,4 +57,4 @@ export default function RebbePage({ params }: { params: { name: string } }) {
           {rebbeEvents.map((event, index) => (
             <div key={index} className="bg-card rounded-lg overflow-hidden shadow-lg">
               <div className="aspect-video relative">
-                <img src={event.image || "/placeholder.svg"} alt={event.title} className="w
+           <img src={event.image || "/placeholder.svg"} alt={event.title} className="w-full h-full object-cover" />
