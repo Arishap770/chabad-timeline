@@ -40,13 +40,13 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
     >
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
-        <img
-          src={event.image || "/placeholder.svg"}
-          alt={event.title}
-          className={`w-full h-full object-cover transition-all duration-1000 ${
-            isVisible ? "scale-100 opacity-100" : "scale-110 opacity-0"
-          }`}
-        />
+     <img
+  src={event.image || "/placeholder.svg"}
+  alt={event.title}
+  className={`w-full h-full object-cover object-center transition-all duration-1000 ${
+    isVisible ? "scale-100 opacity-100" : "scale-110 opacity-0"
+  }`}
+/>
         <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-transparent" />
       </div>
       {/* Content */}
