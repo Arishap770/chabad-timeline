@@ -4,6 +4,8 @@ import { ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { notFound } from "next/navigation"
 
+export const dynamic = 'force-static'
+export const revalidate = false
 export const dynamicParams = false
 
 export async function generateStaticParams() {
