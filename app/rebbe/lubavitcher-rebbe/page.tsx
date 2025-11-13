@@ -5,8 +5,7 @@ import { Button } from "@/components/ui/button"
 
 export default function LubavitcherRebbePage() {
 const displayName = "Lubavitcher Rebbe"
-const description = "Rabbi Menachem Mendel Schneerson (1902-1994), seventh Rebbe of the Chabad-Lubavitch dynasty,Transformed Chabad into a global force for Jewish outreach, education, and inspiration. He launched shlichus worldwide, impacting every corner of the Jewish world. His teachings emphasize personal responsibility, love for every Jew, and preparing the world for Moshiach."
-  
+const description = "Rabbi Menachem Mendel Schneerson (1902-1994), seventh Rebbe of the Chabad-Lubavitch dynasty, transformed Chabad into a global force for Jewish outreach, education, and inspiration. He launched shlichus worldwide, impacting every corner of the Jewish world. His teachings emphasize personal responsibility, love for every Jew, and preparing the world for Moshiach."
   const rebbeEvents = timelineEvents.filter((event) =>
     event.tags?.some((tag) => tag.toLowerCase() === displayName.toLowerCase()),
   )
