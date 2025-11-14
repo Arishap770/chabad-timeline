@@ -263,7 +263,7 @@ image: "/mivtza.jpg",
   },
   {
     year: "1977",
-    hebrewDate: "Rosh Chodesh Kislev 5738",
+    hebrewDate: "1 Kislev 5738",
     title: "The Rebbe Recovers from his Heart Attack",
     description: "On this day, the Lubavitcher Rebbe, Rabbi Menachem Mendel Schneerson, returned home from the hospital after suffering a severe heart attack on Shemini Atzeres that year. His recovery was seen by Chassidim as a great miracle and a sign of renewed strength and blessing. Rosh Chodesh Kislev has since been celebrated in Chabad as a day of joy and thanksgiving (Yom Simchah) marking the Rebbe's return to public life.",
     image: "/rebbe-heart.jpeg",
