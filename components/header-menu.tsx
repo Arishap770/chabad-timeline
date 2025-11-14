@@ -20,15 +20,7 @@ export function HeaderMenu() {
         Support Us
       </Link>
       
-      {/* 2. EXISTING LINK: Upcoming Events (Assumed link) */}
-      <Link 
-        href="/upcoming" 
-        className="px-4 py-2 rounded-lg hover:bg-accent/10 transition-colors text-foreground font-medium"
-      >
-        Upcoming Events
-      </Link>
-
-      {/* 3. ORIGINAL REBBEIM DROPDOWN */}
+      {/* 2. ORIGINAL REBBEIM DROPDOWN */}
       <div className="relative">
         <button
           onClick={() => setIsOpen(!isOpen)}
