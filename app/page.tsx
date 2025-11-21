@@ -19,6 +19,7 @@ export default function Home() {
   const [isDarkMode, setIsDarkMode] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
 
+  // Check for mobile screen size
   useEffect(() => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 768)
@@ -28,6 +29,7 @@ export default function Home() {
     return () => window.removeEventListener("resize", checkMobile)
   }, [])
 
+  // Handle Keyboard Navigation (Arrow Keys)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const nextKey = isMobile ? "ArrowDown" : "ArrowRight"
@@ -46,6 +48,7 @@ export default function Home() {
     return () => window.removeEventListener("keydown", handleKeyDown)
   }, [currentIndex, isMobile])
 
+  // Handle Scroll Detection (Intersection Observer)
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -65,6 +68,7 @@ export default function Home() {
     return () => observer.disconnect()
   }, [])
 
+  // Handle Search Functionality
   const handleSearch = (query: string) => {
     const index = timelineEvents.findIndex(
       (event) =>
@@ -80,37 +84,46 @@ export default function Home() {
   return (
     <div className={isDarkMode ? "dark" : ""}>
       <div className="relative bg-background text-foreground">
-        {/* Header Controls */}
+        
+        {/* === Header Controls === */}
         <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-6">
           <h1 className="font-serif text-2xl font-bold text-primary">Chabad Timeline</h1>
           <div className="flex items-center gap-4">
-            <Link href="/upcoming">
-              <Button variant="ghost" className="font-medium">
-                Upcoming Events
-              </Button>
-            </Link>
+            
+            {/* NEW: Feedback Link */}
+            <Button asChild variant="ghost" className="font-medium">
+              <Link href="/feedback">Feedback</Link>
+            </Button>
+
+            {/* NEW: Donate Link */}
+            <Button asChild variant="ghost" className="font-medium">
+               <Link href="/donate">Donate</Link>
+            </Button>
+            
+            <Button asChild variant="ghost" className="font-medium">
+               <Link href="/upcoming">Upcoming Events</Link>
+            </Button>
+
             <HeaderMenu />
             <SearchBar onSearch={handleSearch} />
             <DarkModeToggle isDark={isDarkMode} onToggle={setIsDarkMode} />
           </div>
         </div>
 
-        {/* Progress Indicator */}
+        {/* Progress Components */}
         <ProgressIndicator events={timelineEvents} currentIndex={currentIndex} />
-
         <YearTimeline events={timelineEvents} currentIndex={currentIndex} />
-
-        {/* Navigation Dots */}
         <NavigationDots total={timelineEvents.length} current={currentIndex} />
-
         <ScrollQuote />
 
+        {/* === Main Timeline Scroll Area === */}
         <div
           className={`h-screen ${isMobile ? "snap-y snap-mandatory overflow-y-scroll" : "snap-x snap-mandatory overflow-x-scroll flex"}`}
         >
           {timelineEvents.map((event, index) => (
             <div key={index} className={`snap-start ${isMobile ? "" : "shrink-0 w-screen"}`}>
               <TimelinePanel event={event} index={index} isDarkMode={isDarkMode} />
+              
               {/* Quote Interlude between events */}
               {index < timelineEvents.length - 1 && index % 2 === 1 && (
                 <QuoteInterlude quote={quotes[Math.floor(index / 2) % quotes.length]} />
@@ -118,6 +131,45 @@ export default function Home() {
             </div>
           ))}
         </div>
+
+        {/* === NEW: Navigation Arrows (Desktop Only) === */}
+        {!isMobile && (
+          <>
+            {/* Left Arrow */}
+            <button
+              onClick={() => {
+                if (currentIndex > 0) {
+                  const prevPanel = document.getElementById(`panel-${currentIndex - 1}`)
+                  prevPanel?.scrollIntoView({ behavior: "smooth" })
+                }
+              }}
+              disabled={currentIndex === 0}
+              className="fixed left-8 top-1/2 -translate-y-1/2 z-50 bg-card/80 hover:bg-card p-4 rounded-full shadow-lg transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+              aria-label="Previous Event"
+            >
+              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            {/* Right Arrow */}
+            <button
+              onClick={() => {
+                if (currentIndex < timelineEvents.length - 1) {
+                  const nextPanel = document.getElementById(`panel-${currentIndex + 1}`)
+                  nextPanel?.scrollIntoView({ behavior: "smooth" })
+                }
+              }}
+              disabled={currentIndex === timelineEvents.length - 1}
+              className="fixed right-8 top-1/2 -translate-y-1/2 z-50 bg-card/80 hover:bg-card p-4 rounded-full shadow-lg transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+              aria-label="Next Event"
+            >
+              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </>
+        )}
       </div>
     </div>
   )
