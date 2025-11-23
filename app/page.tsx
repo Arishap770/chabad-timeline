@@ -82,7 +82,7 @@ export default function Home() {
     <div className={isDarkMode ? "dark" : ""}>
       <div className="relative bg-background text-foreground">
         {/* Header Controls */}
-        <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-6 bg-background/95 backdrop-blur-sm">
+        <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-6">
           <h1 className="font-serif text-2xl font-bold text-primary">Chabad Timeline</h1>
           
           {/* Desktop Menu */}
