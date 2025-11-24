@@ -17,6 +17,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/alter-rebbe.jpg",
     location: "Liozna, Belarus",
     tags: ["Alter Rebbe"],
+    Tachnun: false,
   },
   {
     year: "1773",
@@ -26,6 +27,7 @@ export const timelineEvents: TimelineEvent[] = [
   image: "/mittler-rebbe-9-kislev-pic.jpg",
     location: "Liozna, Russia",
     tags: ["Mitteler Rebbe"],
+    Tachnun: true,
   },
   {
     year: "1789",
@@ -35,6 +37,7 @@ export const timelineEvents: TimelineEvent[] = [
    image: "/tzemach-born.jpg",
     location: "Liozna, Russia",
     tags: ["Tzemach Tzedek"],
+    tachun: false, 
   },
   {
     year: "1796",
@@ -44,6 +47,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/tanya-2.jpg",
     location: "Slavuta, Ukraine",
     tags: ["Alter Rebbe"],
+    tachnun: true, 
   },
   {
     year: "1798",
@@ -53,6 +57,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/alter-rebbe-lib-3.jpeg",
     location: "S. Petersburg, Russia",
     tags: ["Alter Rebbe"],
+    tachnun: false, 
   },
   {
     year: "1812",
@@ -62,6 +67,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/alter-rebbe.jpg",
     location: "Piyena, Russia",
     tags: ["Alter Rebbe"],
+    tachnun: true, 
   },
   {
     year: "1812",
@@ -71,6 +77,7 @@ export const timelineEvents: TimelineEvent[] = [
      image: "/mittler-rebbe-9-kislev-pic.jpg",
     location: "Lubavitch, Russia",
     tags: ["Mitteler Rebbe"],
+    tachnun: true, 
   },
   {
     year: "1826",
@@ -80,6 +87,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/yudkislev.jpg",
     location: "Vitebsk, Russia",
     tags: ["Mitteler Rebbe"],
+    tachnun: false, 
   },
   {
     year: "1827",
@@ -98,6 +106,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/tzemach-2.jpg",
     location: "Lubavitch, Russia",
     tags: ["Tzemach Tzedek"],
+    tachnun: true, 
   },
   {
     year: "1834",
@@ -107,6 +116,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/maharash-born.jpg",
     location: "Lubavitch, Russia",
     tags: ["Rebbe Maharash"],
+    tachnun: true, 
   },
   {
     year: "1860",
@@ -116,6 +126,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/rashab.jpg",
     location: "Lubavitch, Russia",
     tags: ["Rebbe Rashab"],
+    tachnun: true, 
   },
   {
     year: "1866",
@@ -125,6 +136,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/tzemach-2.jpg",
     location: "Lubavitch, Russia",
     tags: ["Tzemach Tzedek"],
+    tachnun: false, 
   },
   {
     year: "1866",
@@ -134,6 +146,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/maharash-2.jpg",
     location: "Lubavitch, Russia",
     tags: ["Rebbe Maharash"],
+    tachnun: false,
   },
   {
     year: "1880",
@@ -143,6 +156,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/fried-rebbe.jpg",
     location: "Lubavitch, Russia",
     tags: ["Frierdiker Rebbe"],
+    tachnun: false, 
   },
   {
     year: "1882",
@@ -152,6 +166,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/maharash-pass-3.jpg",
     location: "Lubavitch, Russia",
     tags: ["Rebbe Maharash"],
+    tachnun: true,
   },
   {
     year: "1897",
@@ -161,6 +176,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/tomtem.jpg",
     location: "Lubavitch, Russia",
     tags: ["Rebbe Rashab"],
+    tachnun: true, 
   },
   {
     year: "1901",
@@ -169,7 +185,8 @@ export const timelineEvents: TimelineEvent[] = [
     description: "Birth of Rebbetzin Chaya Mushka Schneerson, daughter of Rabbi Yosef Yitzchak Schneersohn, the Sixth Lubavitcher Rebbe. She later married Rabbi Menachem Mendel Schneerson, the Seventh Lubavitcher Rebbe, and was deeply revered for her humility, devotion, and support of Chabad's global activities. Her life remains an inspiration to Chassidim worldwide.",
     image: "/chayamushka.jpg",
     location: "Babinovitch, Russia",
-    tags: []
+    tags: [],
+    tachnun: true
   },
   {
     year: "1902",
@@ -179,6 +196,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/rebbe-birth.webp",
     location: "Nikolayev, Russia",
     tags: ["Lubavitcher Rebbe"],
+    tachnun: true, 
   },
   {
     year: "1920",
@@ -188,6 +206,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/rashab.jpg",
     location: "Rostov, Russia",
     tags: ["Rebbe Rashab"],
+    tachnun: true,
   },
   {
     year: "1920",
@@ -197,6 +216,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/fried-rebbe.jpg",
     location: "Rostov, Russia",
     tags: ["Frierdiker Rebbe"],
+    tachnun: true, 
   },
   {
     year: "1927",
@@ -206,6 +226,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/fried-rebbe-released.jpg",
     location: "Leningrad, Soviet Union",
     tags: ["Frierdiker Rebbe"],
+    tachnun: true, 
   },
   {
     year: "1928",
@@ -215,6 +236,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/rebbe-wedding.jpg",
     location: "Warsaw, Poland",
     tags: ["Lubavitcher Rebbe"],
+    tachnun: true,
   },
   {
     year: "1940",
@@ -224,6 +246,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/fried-rebbe-usa.jpg",
     location: "New York, USA",
     tags: ["Frierdiker Rebbe"],
+    tachnun: true, 
   },
   {
    year: "1941",
@@ -233,6 +256,7 @@ export const timelineEvents: TimelineEvent[] = [
 image: "/Rebbe-Usa.jpg",
     location: "New York, USA",
     tags: ["Lubavitcher Rebbe"],
+    tachnun: true, 
   },
   {
     year: "1944",
@@ -242,6 +266,7 @@ image: "/Rebbe-Usa.jpg",
       image: "/rebbe-father.jpg",
     location: "Alma-Ata, Kazakhstan.",
     tags: [],
+    tachnun: true, 
   },
   {
     year: "1950",
@@ -251,6 +276,7 @@ image: "/Rebbe-Usa.jpg",
     image: "/fried-rebbe.jpg",
     location: "Brooklyn, New York",
     tags: ["Frierdiker Rebbe"],
+    tachnun: true, 
   },
   {
     year: "1951",
@@ -260,6 +286,7 @@ image: "/Rebbe-Usa.jpg",
     image: "/10-shvat.jpg",
     location: "Brooklyn, New York",
     tags: ["Lubavitcher Rebbe"],
+    tachnun: true, 
   },
   {
     year: "1952",
@@ -268,7 +295,8 @@ image: "/Rebbe-Usa.jpg",
     Description: "Passing of Reb Yisroel Aryeh Leib Schneerson, the younger brother of the Lubavitcher Rebbe. A brilliant and private scholar who lived in England, he was known for his sharp mind and deep devotion to Torah. His passing at a young age was a profound personal loss for the Rebbe, who later dedicated several talks and letters in his memory.",
 image: "/yis-ar-grave.jpg",
     location: "Liverpool England.",
-    tags: []
+    tags: [],
+    tachnun: true, 
   },
   {
     year: "1964",
@@ -277,7 +305,8 @@ image: "/yis-ar-grave.jpg",
     description: "Rebbetzin Chana Schneerson passed away at 84 years old on Shabbos Parshas Vayelech 5725. Rebbetzin Chana was a remarkable woman of deep faith, courage, and quiet heroism. Born in 1880 in Nikolayev, Ukraine, she was married to Rabbi Levi Yitzchak Schneerson, a renowned kabbalist and the chief rabbi of Yekaterinoslav (today Dnipro, Ukraine).",
     image: "/reb-chana.webp",
     location: "Brooklyn, New York",
-    tags: []
+    tags: [],
+    tachnun: true, 
   },
   {
     year: "1967",
@@ -287,6 +316,7 @@ image: "/yis-ar-grave.jpg",
 image: "/mivtza.jpg",
     location: "Brooklyn, New York",
     tags: ["Lubavitcher Rebbe"],
+    tachnun: true
   },
   {
     year: "1977",
@@ -296,6 +326,7 @@ image: "/mivtza.jpg",
     image: "/rebbe-heart.jpeg",
     location: "Brooklyn, New York",
     tags: ["Lubavitcher Rebbe"],
+    tachnun: true, 
   },
   {
     year: "1987",
@@ -305,6 +336,7 @@ image: "/mivtza.jpg",
     image: "/5-teves.jpg",
     location: "Brooklyn, New York",
     tags: ["Lubavitcher Rebbe"],
+    tachnun: true, 
   },
   {
     year: "1988",
@@ -313,7 +345,8 @@ image: "/mivtza.jpg",
     description: "Passing of Rebbetzin Chaya Mushka Schneerson, wife of Rabbi Menachem Mendel Schneerson, the Seventh Lubavitcher Rebbe. She was deeply revered for her humility, dedication, and support of the Rebbe's work. Her passing was a profound moment for the Chabad community, and her memory is honored through Torah study, acts of kindness, and dedication to Chabad institutions.",
     image: "/chayamushka.jpg",
     location: "Brooklyn, New York",
-    tags: []
+    tags: [],
+    tachnun: true, 
   },
   {
     year: "1994",
@@ -323,6 +356,7 @@ image: "/mivtza.jpg",
     image: "/ohel.jpg",
     location: "Brooklyn, New York",
     tags: ["Lubavitcher Rebbe"],
+    tachnun: true,
   },
   {
     year: "2025",
