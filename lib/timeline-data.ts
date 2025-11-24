@@ -387,3 +387,12 @@ export const rebbeNames = [
   "Frierdiker Rebbe",
   "Lubavitcher Rebbe",
 ]
+export const rebbeNiggunim: { [key: string]: string } = {
+  "Alter Rebbe": "/alter-rebbe-niggun.mp3",
+  "Mitteler Rebbe": "/mitteler-niggun.mp3",
+  "Tzemach Tzedek": "/tzemach-niggun.mp3",
+  "Rebbe Maharash": "/maharash-niggun.mp3",
+  "Rebbe Rashab": "/rashab-niggun.mp3",
+  "Frierdiker Rebbe": "/fried-niggun.mp3",
+  "Lubavitcher Rebbe": "/Tzama.mp3",
+}
