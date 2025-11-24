@@ -1,3 +1,4 @@
+import { NiggunPlayer } from "@/components/niggun-player"
 import Link from "next/link"
 import { timelineEvents } from "@/lib/timeline-data"
 import { ArrowLeft } from "lucide-react"
@@ -24,6 +25,12 @@ const description = "Rabbi Shmuel Schneersohn (1834-1882), fourth Rebbe of the C
         
         <div className="bg-card rounded-lg p-6 mb-8 max-w-4xl mx-auto">
           <p className="text-lg leading-relaxed text-muted-foreground">{description}</p>
+        </div>
+ <div className="mb-12 max-w-2xl mx-auto">
+          <NiggunPlayer
+            niggunUrl="/maharash.mp3"
+            rebbeName={displayName}
+          />
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
