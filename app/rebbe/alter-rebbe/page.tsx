@@ -1,3 +1,4 @@
+import { NiggunPlayer } from "@/components/niggun-player"
 import Link from "next/link"
 import { timelineEvents } from "@/lib/timeline-data"
 import { ArrowLeft } from "lucide-react"
