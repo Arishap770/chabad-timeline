@@ -47,20 +47,20 @@ export function NiggunPlayer({ niggunUrl, rebbeName }: NiggunPlayerProps) {
   }
 
   return (
-    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-6 shadow-sm mt-8">
+    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-6 shadow-sm mt-8 max-w-2xl mx-auto">
       <audio ref={audioRef} src={niggunUrl} loop />
       
       <div className="flex items-center gap-4">
         {/* Play/Pause Button */}
         <button
           onClick={togglePlay}
-          className="flex items-center justify-center rounded-full w-14 h-14 bg-green-600 hover:bg-green-700 text-white transition-colors shadow-md"
+          className="flex items-center justify-center rounded-full w-14 h-14 bg-green-600 hover:bg-green-700 text-white transition-colors shadow-md flex-shrink-0"
         >
           {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-1" />}
         </button>
 
-        <div className="flex-1">
-          <p className="font-semibold mb-2 text-gray-900 dark:text-gray-100">🎵 Niggun: {rebbeName}</p>
+        <div className="flex-1 min-w-0">
+          <p className="font-semibold mb-2 text-gray-900 dark:text-gray-100 truncate">🎵 Niggun: {rebbeName}</p>
           
           {/* Volume Controls */}
           <div className="flex items-center gap-3">
@@ -84,17 +84,6 @@ export function NiggunPlayer({ niggunUrl, rebbeName }: NiggunPlayerProps) {
         </div>
       </div>
 
-      {/* Link to YouTube */}
-      <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
-        <a
-          href={`https://www.youtube.com/results?search_query=${rebbeName}+niggun`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm text-green-600 hover:underline dark:text-green-400 flex items-center gap-1"
-        >
-          ▶ Play full playlist of {rebbeName}'s niggunim on YouTube
-        </a>
-      </div>
     </div>
   )
 }
