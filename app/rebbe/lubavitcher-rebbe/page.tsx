@@ -1,3 +1,4 @@
+import { NiggunPlayer } from "@/components/niggun-player"
 import Link from "next/link"
 import { timelineEvents } from "@/lib/timeline-data"
 import { ArrowLeft } from "lucide-react"
@@ -24,7 +25,13 @@ const description = "Rabbi Menachem Mendel Schneerson (1902-1994), seventh Rebbe
         <div className="bg-card rounded-lg p-6 mb-8 max-w-4xl mx-auto">
           <p className="text-lg leading-relaxed text-muted-foreground">{description}</p>
         </div>
-
+ <div className="mb-12 max-w-2xl mx-auto">
+          <NiggunPlayer
+            niggunUrl="/tzama.mp3"
+            rebbeName={displayName}
+          />
+        </div>
+        
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {rebbeEvents.map((event, index) => (
             <div key={index} className="bg-card rounded-lg overflow-hidden shadow-lg">
