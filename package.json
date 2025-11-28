@@ -62,6 +62,8 @@
     "zod": "3.25.76",
     "@stripe/stripe-js": "^4.8.0",
 "stripe": "^17.3.1"
+    "leaflet": "^1.9.4",
+"react-leaflet": "^4.2.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.9",
