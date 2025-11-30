@@ -8,7 +8,7 @@ import { timelineEvents } from "@/lib/timeline-data"
 import { HDate, months } from "@hebcal/core"
 
 export default function UpcomingPage() {
-  const [upcomingEvent, setUpcomingEvent] = useState<any>(null)
+  const [upcomingEvents, setUpcomingEvents] = useState<any[]>([])
 
   useEffect(() => {
     const today = new HDate()
@@ -51,16 +51,18 @@ export default function UpcomingPage() {
       return null
     }).filter(e => e !== null)
 
+    // Get the next 3 upcoming events
     const upcoming = eventsWithDates
       .filter(e => e.daysUntil >= 0)
-      .sort((a, b) => a.daysUntil - b.daysUntil)[0]
+      .sort((a, b) => a.daysUntil - b.daysUntil)
+      .slice(0, 3)
     
-    setUpcomingEvent(upcoming)
+    setUpcomingEvents(upcoming)
   }, [])
 
   return (
     <div className="min-h-screen bg-background text-foreground p-8">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <Link href="/">
           <Button variant="ghost" className="mb-8">
             <ArrowLeft className="w-4 h-4 mr-2" />
@@ -68,28 +70,41 @@ export default function UpcomingPage() {
           </Button>
         </Link>
         
-        <h1 className="text-4xl font-bold mb-8 text-center">Next Upcoming Event</h1>
+        <h1 className="text-4xl font-bold mb-8 text-center">Next 3 Upcoming Events</h1>
         
-        {upcomingEvent ? (
-          <div className="bg-card rounded-lg overflow-hidden shadow-2xl max-w-2xl mx-auto">
-            <div className="aspect-video relative">
-              <img 
-                src={upcomingEvent.image || "/placeholder.svg"} 
-                alt={upcomingEvent.title} 
-                className="w-full h-full object-cover" 
-              />
-            </div>
-            <div className="p-8 space-y-4">
-              <div className="text-sm text-muted-foreground space-y-1">
-                <div className="text-accent font-bold text-lg">{upcomingEvent.hebrewDate}</div>
-                <div>{upcomingEvent.location}</div>
-                <div className="text-primary font-semibold">
-                  {upcomingEvent.daysUntil === 0 ? "Today!" : `In ${upcomingEvent.daysUntil} days`}
+        {upcomingEvents.length > 0 ? (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {upcomingEvents.map((event, index) => (
+              <div key={index} className="bg-card rounded-lg overflow-hidden shadow-2xl">
+                <div className="aspect-video relative">
+                  <img 
+                    src={event.image || "/placeholder.svg"} 
+                    alt={event.title} 
+                    className="w-full h-full object-cover" 
+                  />
+                </div>
+                <div className="p-6 space-y-3">
+                  <div className="text-sm text-muted-foreground space-y-1">
+                    <div className="text-accent font-bold text-lg">{event.hebrewDate}</div>
+                    <div>{event.location}</div>
+                    <div className="text-primary font-semibold">
+                      {event.daysUntil === 0 ? 'Today!' : `In ${event.daysUntil} days`}
+                    </div>
+                    {event.tachanun !== undefined && (
+                      <div className={`inline-block px-3 py-1 rounded-full text-sm font-medium mt-2 ${
+                        event.tachanun 
+                          ? "bg-blue-100 text-blue-800" 
+                          : "bg-red-100 text-red-800"
+                      }`}>
+                        {event.tachanun ? "Say Tachanun" : "No Tachanun"}
+                      </div>
+                    )}
+                  </div>
+                  <h2 className="text-2xl font-bold">{event.title}</h2>
+                  <p className="text-sm leading-relaxed line-clamp-3">{event.description}</p>
                 </div>
               </div>
-              <h2 className="text-3xl font-bold">{upcomingEvent.title}</h2>
-              <p className="text-lg leading-relaxed">{upcomingEvent.description}</p>
-            </div>
+            ))}
           </div>
         ) : (
           <p className="text-center text-muted-foreground text-xl">
