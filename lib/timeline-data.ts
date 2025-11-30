@@ -250,9 +250,9 @@ export const timelineEvents: TimelineEvent[] = [
   },
   {
    year: "1941",
-    hebrewDate: " 28, Sivan 5701",
+    hebrewDate: "28, Sivan 5701",
       title: "Rebbe and Rebbetzin Arrive in the United States",
-    Description: "The Rebbe and Rebbetzin arrive safely in the United States, escaping war-torn Europe. Their arrival marked a turning point in Chabad history. Soon after, the Rebbe began working for Merkos L’Inyonei Chinuch and Kehot, laying the groundwork for what would become the global Chabad movement.",
+    description: "The Rebbe and Rebbetzin arrive safely in the United States, escaping war-torn Europe. Their arrival marked a turning point in Chabad history. Soon after, the Rebbe began working for Merkos L’Inyonei Chinuch and Kehot, laying the groundwork for what would become the global Chabad movement.",
 image: "/Rebbe-Usa.jpg",
     location: "New York, USA",
     tags: ["Lubavitcher Rebbe"],
