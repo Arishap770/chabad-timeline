@@ -70,7 +70,7 @@ export default function UpcomingPage() {
           </Button>
         </Link>
         
-        <h1 className="text-4xl font-bold mb-8 text-center">Next 3 Upcoming Events</h1>
+        <h1 className="text-4xl font-bold mb-8 text-center">Upcoming Events</h1>
         
         {upcomingEvents.length > 0 ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
