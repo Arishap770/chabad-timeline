@@ -4,32 +4,29 @@ export async function POST(req: NextRequest) {
   try {
     const { name, email, feedback } = await req.json()
 
-    const response = await fetch('https://api.resend.com/emails', {
+    // Use FormSubmit - completely free, no API key needed
+    const response = await fetch('https://formsubmit.co/ajax/shapiroari08@gmail.com', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+        'Accept': 'application/json'
       },
       body: JSON.stringify({
-        from: 'Chabad Timeline <onboarding@resend.dev>',
-        to: process.env.FEEDBACK_EMAIL!,
-        reply_to: email,
-        subject: `Feedback from ${name}`,
-        html: `
-          <h2>New Feedback Received</h2>
-          <p><strong>From:</strong> ${name} (${email})</p>
-          <p><strong>Message:</strong></p>
-          <p>${feedback.replace(/\n/g, '<br>')}</p>
-        `,
+        name: name,
+        email: email,
+        message: feedback,
+        _subject: `Feedback from ${name} - Chabad Timeline`,
+        _template: 'table'
       }),
     })
+
+    const data = await response.json()
 
     if (response.ok) {
       return NextResponse.json({ success: true })
     } else {
-      const error = await response.json()
-      console.error('Resend error:', error)
-      return NextResponse.json({ error: 'Failed to send email' }, { status: 500 })
+      console.error('FormSubmit error:', data)
+      return NextResponse.json({ error: 'Failed to send feedback' }, { status: 500 })
     }
   } catch (error: any) {
     console.error('Server error:', error)
