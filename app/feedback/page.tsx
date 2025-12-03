@@ -4,12 +4,13 @@ import { useState } from "react"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import emailjs from '@emailjs/browser'
 
 export default function FeedbackPage() {
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    feedback: "",
+    from_name: "",
+    from_email: "",
+    message: "",
   })
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -19,20 +20,18 @@ export default function FeedbackPage() {
     setLoading(true)
 
     try {
-      const response = await fetch('/api/send-feedback', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      })
-
-      if (response.ok) {
-        setSubmitted(true)
-        setFormData({ name: "", email: "", feedback: "" })
-      } else {
-        alert('Failed to send feedback. Please try again.')
-      }
+      await emailjs.send(
+        'service_m4hr3ab',
+        'template_3ifxno8',
+        formData,
+        'PzUBXA4WHWVu-EzHB'
+      )
+      
+      setSubmitted(true)
+      setFormData({ from_name: "", from_email: "", message: "" })
     } catch (error) {
-      alert('Something went wrong. Please try again.')
+      console.error('Error:', error)
+      alert('Failed to send feedback. Please try again.')
     } finally {
       setLoading(false)
     }
@@ -82,8 +81,8 @@ export default function FeedbackPage() {
             <input
               type="text"
               required
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              value={formData.from_name}
+              onChange={(e) => setFormData({ ...formData, from_name: e.target.value })}
               className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground"
               placeholder="Enter your name"
             />
@@ -94,8 +93,8 @@ export default function FeedbackPage() {
             <input
               type="email"
               required
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              value={formData.from_email}
+              onChange={(e) => setFormData({ ...formData, from_email: e.target.value })}
               className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground"
               placeholder="your.email@example.com"
             />
@@ -105,8 +104,8 @@ export default function FeedbackPage() {
             <label className="block text-sm font-medium mb-2">Your Feedback</label>
             <textarea
               required
-              value={formData.feedback}
-              onChange={(e) => setFormData({ ...formData, feedback: e.target.value })}
+              value={formData.message}
+              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground h-40 resize-none"
               placeholder="Tell us what you think..."
             />
