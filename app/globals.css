@@ -212,3 +212,52 @@ html {
 .animate-fadeIn {
   animation: fadeIn 0.8s ease-out forwards;
 }
+/* Make fonts smaller and more readable */
+body {
+  font-size: 14px;
+}
+
+h1 {
+  font-size: 2rem !important;
+}
+
+h2 {
+  font-size: 1.5rem !important;
+}
+
+h3 {
+  font-size: 1.25rem !important;
+}
+
+p {
+  font-size: 0.95rem !important;
+  line-height: 1.6 !important;
+}
+
+button {
+  font-size: 0.9rem !important;
+}
+
+.text-lg {
+  font-size: 1rem !important;
+}
+
+.text-xl {
+  font-size: 1.15rem !important;
+}
+
+.text-2xl {
+  font-size: 1.4rem !important;
+}
+
+.text-3xl {
+  font-size: 1.75rem !important;
+}
+
+.text-4xl {
+  font-size: 2rem !important;
+}
+
+.text-5xl {
+  font-size: 2.5rem !important;
+}

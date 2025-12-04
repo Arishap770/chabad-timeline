@@ -58,8 +58,16 @@
     "sonner": "^1.7.4",
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",
+<<<<<<< HEAD
     "vaul": "^1.0.0",
     "zod": "3.25.76"
+=======
+   "vaul": "^1.0.0",
+    "zod": "3.25.76",
+    "@stripe/stripe-js": "^4.8.0",
+"stripe": "^17.3.1",
+    "@emailjs/browser": "^4.3.3"
+>>>>>>> 0d99f32b6bfe8783022d9d6ed8325c15c3f91196
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.9",
