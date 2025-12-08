@@ -47,6 +47,13 @@ const description = "Rabbi DovBer Schneuri (1773-1827), the second rebbe of the 
                 </div>
                 <h3 className="text-xl font-bold">{event.title}</h3>
                 <p className="text-sm leading-relaxed line-clamp-4">{event.description}</p>
+                {event.tachnun !== undefined && (
+                  <div className="text-xs font-semibold pt-2 border-t border-border/30">
+                    <span className={event.tachnun ? "text-red-600 dark:text-red-400" : "text-green-600 dark:text-green-400"}>
+                      Tachnun: {event.tachnun ? "Yes" : "No"}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
           ))}
