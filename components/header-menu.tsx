@@ -12,15 +12,7 @@ export function HeaderMenu() {
     // This container holds the links and the dropdown
     <div className="flex items-center space-x-4">
       
-      {/* 1. NEW LINK: Support Us */}
-      <Link 
-        href="/donate" 
-        className="px-4 py-2 rounded-lg hover:bg-accent/10 transition-colors text-foreground font-medium"
-      >
-        Support Us
-      </Link>
-      
-      {/* 2. ORIGINAL REBBEIM DROPDOWN */}
+      {/* REBBEIM DROPDOWN */}
       <div className="relative">
         <button
           onClick={() => setIsOpen(!isOpen)}

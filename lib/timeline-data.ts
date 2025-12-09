@@ -6,6 +6,7 @@ export interface TimelineEvent {
   image: string
   location: string
   tags: string[]
+  tachnun?: boolean
 }
 
 export const timelineEvents: TimelineEvent[] = [
