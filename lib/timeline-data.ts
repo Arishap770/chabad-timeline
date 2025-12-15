@@ -1,4 +1,4 @@
-export interface TimelineEvent {
+ export interface TimelineEvent {
   year: string
   hebrewDate: string
   title: string
@@ -20,15 +20,6 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Alter Rebbe"],
     Tachnun: false,
   },
-  {
-year: "2026"
-hebrewDate: "forever",
-title: "test,"
-description: "this is a test,"
-image: "/ari-shapiro-final.jpg", 
-location: "worldwide",
-tags: [] 
-}, 
     year: "1773",
     hebrewDate: "9 Kislev 5534",
     title: "Birth of the Mitteler Rebbe",
