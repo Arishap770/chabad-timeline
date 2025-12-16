@@ -25,7 +25,10 @@ export function NiggunPlayer({ niggunUrl, rebbeName }: NiggunPlayerProps) {
       if (isPlaying) {
         audioRef.current.pause()
       } else {
-        audioRef.current.play()
+        audioRef.current.play().catch((error) => {
+          console.error("Error playing audio:", error)
+          setIsPlaying(false)
+        })
       }
       setIsPlaying(!isPlaying)
     }

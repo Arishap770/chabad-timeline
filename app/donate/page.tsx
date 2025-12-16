@@ -4,35 +4,15 @@ import { useState } from "react"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { loadStripe } from "@stripe/stripe-js"
 
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!)
+const CASHAPP_USERNAME = "arishap1"
 
 export default function DonatePage() {
   const [amount, setAmount] = useState(18)
-  const [loading, setLoading] = useState(false)
 
-  const handleDonate = async () => {
-    setLoading(true)
-    
-    try {
-      const response = await fetch('/api/create-checkout-session', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ amount }),
-      })
-
-      const { sessionId } = await response.json()
-      const stripe = await stripePromise
-      
-      if (stripe) {
-        await stripe.redirectToCheckout({ sessionId })
-      }
-    } catch (error) {
-      console.error('Error:', error)
-      alert('Something went wrong. Please try again.')
-      setLoading(false)
-    }
+  const handleDonate = () => {
+    const cashappUrl = `https://cash.app/$${CASHAPP_USERNAME}/${amount}`
+    window.open(cashappUrl, "_blank")
   }
 
   return (
@@ -54,7 +34,7 @@ export default function DonatePage() {
         </div>
 
         <div className="bg-card rounded-lg p-8 shadow-lg max-w-md mx-auto">
-          <h2 className="text-2xl font-bold mb-6 text-center">Make a Donation</h2>
+          <h2 className="text-2xl font-bold mb-6 text-center">Make a Donation via CashApp</h2>
           
           <div className="space-y-6">
             <div>
@@ -86,11 +66,11 @@ export default function DonatePage() {
 
             <Button 
               onClick={handleDonate} 
-              disabled={loading || amount < 1}
+              disabled={amount < 1}
               className="w-full" 
               size="lg"
             >
-              {loading ? 'Processing...' : `Donate $${amount}`}
+              {`Donate $${amount} via CashApp`}
             </Button>
           </div>
 

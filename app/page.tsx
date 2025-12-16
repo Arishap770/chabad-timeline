@@ -114,21 +114,15 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Progress Indicator */}
-        <ProgressIndicator events={timelineEvents} currentIndex={currentIndex} />
-
         <YearTimeline events={timelineEvents} currentIndex={currentIndex} />
-
-        {/* Navigation Dots */}
-        <NavigationDots total={timelineEvents.length} current={currentIndex} />
 
         <ScrollQuote />
 
         <div
-          className={`h-screen ${isMobile ? "snap-y snap-mandatory overflow-y-scroll" : "snap-x snap-mandatory overflow-x-scroll flex"}`}
+          className={`h-screen ${isMobile ? "snap-y snap-mandatory overflow-y-scroll" : "snap-x snap-mandatory overflow-x-scroll overflow-y-hidden flex"}`}
         >
           {timelineEvents.map((event, index) => (
-            <div key={index} className={`snap-start ${isMobile ? "" : "shrink-0 w-screen"}`}>
+            <div key={index} data-index={index} id={`panel-${index}`} className={`snap-start timeline-panel ${isMobile ? "w-screen" : "shrink-0 w-screen"}`}>
               <TimelinePanel event={event} index={index} isDarkMode={isDarkMode} />
               {/* Quote Interlude between events */}
               {index < timelineEvents.length - 1 && index % 2 === 1 && (

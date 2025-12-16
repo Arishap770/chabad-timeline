@@ -7,6 +7,7 @@ export interface TimelineEvent {
   location: string
   tags: string[]
   tachnun?: boolean
+  eventId?: string
 }
 
 export const timelineEvents: TimelineEvent[] = [
@@ -19,16 +20,9 @@ export const timelineEvents: TimelineEvent[] = [
     location: "Liozna, Belarus",
     tags: ["Alter Rebbe"],
     Tachnun: false,
+    eventId: "birth-of-alter-rebbe",
   },
   {
-year: "2026"
-hebrewDate: "forever",
-title: "test,"
-description: "this is a test,"
-image: "/ari-shapiro-final.jpg", 
-location: "worldwide",
-tags: [] 
-}, 
     year: "1773",
     hebrewDate: "9 Kislev 5534",
     title: "Birth of the Mitteler Rebbe",
@@ -165,7 +159,8 @@ tags: []
     image: "/fried-rebbe.jpg",
     location: "Lubavitch, Russia",
     tags: ["Frierdiker Rebbe"],
-    tachnun: false, 
+    tachnun: false,
+    eventId: "birth-of-frierdiker-rebbe",
   },
   {
     year: "1882",
@@ -185,7 +180,8 @@ tags: []
     image: "/tomtem.jpg",
     location: "Lubavitch, Russia",
     tags: ["Rebbe Rashab"],
-    tachnun: true, 
+    tachnun: true,
+    eventId: "founding-of-tomchei-temimim",
   },
   {
     year: "1901",
@@ -205,7 +201,8 @@ tags: []
     image: "/rebbe-birth.webp",
     location: "Nikolayev, Russia",
     tags: ["Lubavitcher Rebbe"],
-    tachnun: true, 
+    tachnun: true,
+    eventId: "birthday-of-rebbe",
   },
   {
     year: "1920",
@@ -235,7 +232,8 @@ tags: []
     image: "/fried-rebbe-released.jpg",
     location: "Leningrad, Soviet Union",
     tags: ["Frierdiker Rebbe"],
-    tachnun: true, 
+    tachnun: true,
+    eventId: "frierdiker-rebbe-arrested",
   },
   {
     year: "1928",
@@ -246,6 +244,7 @@ tags: []
     location: "Warsaw, Poland",
     tags: ["Lubavitcher Rebbe"],
     tachnun: true,
+    eventId: "rebbe-rebbetzin-wedding-anniversary",
   },
   {
     year: "1940",
@@ -255,7 +254,8 @@ tags: []
     image: "/fried-rebbe-usa.jpg",
     location: "New York, USA",
     tags: ["Frierdiker Rebbe"],
-    tachnun: true, 
+    tachnun: true,
+    eventId: "frierdiker-rebbe-arrives-america",
   },
   {
    year: "1941",
@@ -265,8 +265,7 @@ tags: []
 image: "/Rebbe-Usa.jpg",
     location: "New York, USA",
     tags: ["Lubavitcher Rebbe"],
-    tachnun: true, 
-  },
+    tachnun: true,     eventId: "rebbe-rebbetzin-arrive-america",  },
   {
     year: "1944",
       hebrewDate: "20, Av 5704",
@@ -285,7 +284,8 @@ image: "/Rebbe-Usa.jpg",
     image: "/fried-rebbe.jpg",
     location: "Brooklyn, New York",
     tags: ["Frierdiker Rebbe"],
-    tachnun: true, 
+    tachnun: true,
+    eventId: "yom-hilula-frierdiker-rebbe",
   },
   {
     year: "1951",
@@ -295,7 +295,8 @@ image: "/Rebbe-Usa.jpg",
     image: "/10-shvat.jpg",
     location: "Brooklyn, New York",
     tags: ["Lubavitcher Rebbe"],
-    tachnun: true, 
+    tachnun: true,
+    eventId: "kabolas-hanisius-rebbe",
   },
   {
     year: "1952",
@@ -366,6 +367,7 @@ image: "/mivtza.jpg",
     location: "Brooklyn, New York",
     tags: ["Lubavitcher Rebbe"],
     tachnun: true,
+    eventId: "lubavitcher-rebbe-passes-away",
   },
   {
     year: "2025",

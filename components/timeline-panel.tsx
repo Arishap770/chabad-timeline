@@ -1,7 +1,7 @@
 "use client"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
-import { Share2, ChevronDown } from "lucide-react"
+import { ChevronDown, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import type { TimelineEvent } from "@/lib/timeline-data"
 
@@ -29,12 +29,6 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
     }
     return () => observer.disconnect()
   }, [])
-
-  const handleShare = () => {
-    const url = `${window.location.origin}#event-${index}`
-    navigator.clipboard.writeText(url)
-    alert("Link copied to clipboard!")
-  }
 
   return (
     <div
@@ -112,11 +106,15 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
               </div>
             ) : null}
 
-            {/* Share Button */}
-            <Button onClick={handleShare} variant="outline" className="gap-2 bg-transparent">
-              <Share2 className="w-4 h-4" />
-              Share This Moment
-            </Button>
+            {/* Learn More Button - Only if event has eventId */}
+            {event.eventId && (
+              <Link href={`/event/${event.eventId}`} className="ml-auto">
+                <Button size="sm" className="gap-2 bg-primary hover:bg-primary/90">
+                  Learn More
+                  <ArrowRight className="w-3 h-3" />
+                </Button>
+              </Link>
+            )}
           </div>
 
           {/* Image Space - 60% */}

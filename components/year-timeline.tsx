@@ -15,17 +15,30 @@ export function YearTimeline({ events, currentIndex }: YearTimelineProps) {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 bg-transparent">
-      <div className="relative px-8 py-2 overflow-x-auto scrollbar-hide">
+      <div className="relative px-8 py-2 overflow-x-auto scrollbar-hide" ref={(el) => {
+        if (el) {
+          // Scroll to center the current event
+          setTimeout(() => {
+            const currentButton = el.querySelector(`[data-event-index="${currentIndex}"]`)
+            if (currentButton) {
+              const container = el
+              const scrollLeft = (currentButton as HTMLElement).offsetLeft - container.clientWidth / 2 + (currentButton as HTMLElement).clientWidth / 2
+              container.scrollLeft = Math.max(0, scrollLeft)
+            }
+          }, 0)
+        }
+      }}>
         <div className="absolute left-0 right-0 top-1/2 h-px bg-gradient-to-r from-accent/20 via-accent to-accent/20" />
 
         {/* Timeline events */}
         <div className="flex items-center gap-6 min-w-max">
           {events.map((event, index) => (
-            <div key={index} className="relative flex flex-col items-center">
+            <div key={index} className="relative flex flex-col items-center" data-event-index={index}>
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-4 bg-border" />
 
               <button
                 onClick={() => handleYearClick(index)}
+                data-event-index={index}
                 className={`relative top-4 w-3 h-3 rounded-full border transition-all duration-300 z-10 ${
                   currentIndex === index
                     ? "bg-accent border-accent scale-125 shadow-md shadow-accent/50"
