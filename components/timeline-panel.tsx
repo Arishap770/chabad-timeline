@@ -1,4 +1,5 @@
 "use client"
+import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { ChevronDown } from "lucide-react"
 import type { TimelineEvent } from "@/lib/timeline-data"
@@ -75,16 +76,23 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
               <div className="flex flex-wrap gap-2">
                 {/* Location Badge */}
                 {event.location && (
-                  <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
-                    📍 {event.location}
-                  </span>
+                  <Link href="/maps">
+                    <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium cursor-pointer hover:bg-green-200 transition-colors">
+                      📍 {event.location}
+                    </span>
+                  </Link>
                 )}
 
                 {/* Rebbe Tags */}
                 {event.tags && event.tags.length > 0 && event.tags.map((tag, i) => (
-                  <span key={i} className="px-3 py-1 bg-white text-black rounded-full text-sm">
-                    {tag}
-                  </span>
+                  <Link 
+                    key={i} 
+                    href={`/rebbe/${tag.toLowerCase().replace(/\s+/g, "-")}`}
+                  >
+                    <span className="px-3 py-1 bg-white text-black rounded-full text-sm hover:bg-gray-200 transition-colors cursor-pointer">
+                      {tag}
+                    </span>
+                  </Link>
                 ))}
 
                 {/* Tachanun Badge */}
