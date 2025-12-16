@@ -2,11 +2,9 @@
 'use client'; // This must be a Client Component
 
 import React, { useState, FormEvent } from 'react';
-import Link from 'next/link'; // Import Link for better Next.js navigation
+// Removed: import Link from 'next/link';
 
-
-const CASH_APP_URL = 'https://cash.app/$arishap1'; 
-
+// Removed: const CASH_APP_URL = 'https://cash.app/$YourCashtag'; 
 
 export default function DonatePage() {
   const [amount, setAmount] = useState(18); // Default donation amount
@@ -46,7 +44,6 @@ export default function DonatePage() {
         <h1 className="text-3xl font-bold mb-6 text-center">Make a Donation</h1>
         
         <form onSubmit={handleSubmit}>
-          {/* ... Existing input fields for amount ... */}
           <div className="mb-6">
             <label htmlFor="amount" className="block text-lg font-medium text-gray-700 mb-2">
               Donation Amount (USD)
@@ -68,26 +65,11 @@ export default function DonatePage() {
             disabled={loading}
             className="w-full py-3 px-4 rounded-md shadow-lg text-lg font-semibold text-white bg-green-600 hover:bg-green-700 disabled:opacity-50"
           >
-            {loading ? 'Processing...' : `Donate $${amount} (via Stripe)`}
+            {loading ? 'Processing...' : `Donate $${amount}`}
           </button>
         </form>
         
-        {/* ======================================= */}
-        {/* ======== CASH APP INTEGRATION ========= */}
-        {/* ======================================= */}
-        
-        {/* Separator */}
-        <div className="text-center my-4 text-gray-500 font-medium">OR</div> 
-
-        {/* Cash App Link Button */}
-        <a 
-          href={CASH_APP_URL} 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="block text-center w-full py-3 px-4 rounded-md shadow-lg text-lg font-semibold text-white bg-blue-600 hover:bg-blue-700 transition duration-150"
-        >
-          Donate via Cash App
-        </a>
+        {/* Removed: Cash App link and OR divider */}
         
       </div>
     </div>
