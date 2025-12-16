@@ -20,6 +20,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Alter Rebbe"],
     Tachnun: false,
   },
+ {
     year: "1773",
     hebrewDate: "9 Kislev 5534",
     title: "Birth of the Mitteler Rebbe",
