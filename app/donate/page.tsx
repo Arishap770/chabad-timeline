@@ -1,110 +1,95 @@
-"use client"
+// app/donate/page.tsx
+'use client'; // This must be a Client Component
 
-import { useState } from "react"
-import Link from "next/link"
-import { ArrowLeft } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { loadStripe } from "@stripe/stripe-js"
+import React, { useState, FormEvent } from 'react';
+import Link from 'next/link'; // Import Link for better Next.js navigation
 
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!)
+
+const CASH_APP_URL = 'https://cash.app/$arishap1'; 
+
 
 export default function DonatePage() {
-  const [amount, setAmount] = useState(18)
-  const [loading, setLoading] = useState(false)
+  const [amount, setAmount] = useState(18); // Default donation amount
+  const [loading, setLoading] = useState(false);
 
-  const handleDonate = async () => {
-    setLoading(true)
-    
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setLoading(true);
+
     try {
-      const response = await fetch('/api/create-checkout-session', {
+      // 1. Calls your API route (app/api/checkout_session/route.ts)
+      const response = await fetch('/api/checkout_session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount }),
-      })
+      });
 
-      const { sessionId } = await response.json()
-      const stripe = await stripePromise
-      
-      if (stripe) {
-        await stripe.redirectToCheckout({ sessionId })
+      const data = await response.json();
+
+      if (data.url) {
+        // 2. Redirect user to Stripe's hosted checkout page
+        window.location.href = data.url;
+      } else {
+        alert(data.error || 'Something went wrong. Please try again.');
+        setLoading(false);
       }
     } catch (error) {
-      console.error('Error:', error)
-      alert('Something went wrong. Please try again.')
-      setLoading(false)
+      console.error(error);
+      alert('An unexpected error occurred.');
+      setLoading(false);
     }
-  }
+  };
 
   return (
-    <div className="min-h-screen bg-background text-foreground p-8">
-      <div className="max-w-4xl mx-auto">
-        <Link href="/">
-          <Button variant="ghost" className="mb-8">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Timeline
-          </Button>
-        </Link>
+    <div className="flex flex-col items-center justify-center p-4">
+      <div className="w-full max-w-md bg-white p-8 rounded-lg shadow-md">
+        <h1 className="text-3xl font-bold mb-6 text-center">Make a Donation</h1>
         
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold mb-4">Support Chabad Timeline</h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Help us preserve and share the rich history of Chabad. Your donation supports 
-            the maintenance and expansion of this educational resource.
-          </p>
-        </div>
-
-        <div className="bg-card rounded-lg p-8 shadow-lg max-w-md mx-auto">
-          <h2 className="text-2xl font-bold mb-6 text-center">Make a Donation</h2>
-          
-          <div className="space-y-6">
-            <div>
-              <label className="block text-sm font-medium mb-2">Donation Amount ($)</label>
-              <input
-                type="number"
-                min="1"
-                value={amount}
-                onChange={(e) => setAmount(Number(e.target.value))}
-                className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground text-lg"
-              />
-            </div>
-
-            <div className="grid grid-cols-3 gap-3">
-              {[18, 36, 72, 100, 180, 360].map((preset) => (
-                <button
-                  key={preset}
-                  onClick={() => setAmount(preset)}
-                  className={`px-4 py-2 rounded-lg border transition-colors ${
-                    amount === preset
-                      ? 'bg-primary text-primary-foreground border-primary'
-                      : 'border-border hover:bg-accent'
-                  }`}
-                >
-                  ${preset}
-                </button>
-              ))}
-            </div>
-
-            <Button 
-              onClick={handleDonate} 
-              disabled={loading || amount < 1}
-              className="w-full" 
-              size="lg"
-            >
-              {loading ? 'Processing...' : `Donate $${amount}`}
-            </Button>
+        <form onSubmit={handleSubmit}>
+          {/* ... Existing input fields for amount ... */}
+          <div className="mb-6">
+            <label htmlFor="amount" className="block text-lg font-medium text-gray-700 mb-2">
+              Donation Amount (USD)
+            </label>
+            <input
+              type="number"
+              id="amount"
+              min="1"
+              step="1"
+              value={amount}
+              onChange={(e) => setAmount(Number(e.target.value))}
+              className="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm text-xl text-center"
+              required
+            />
           </div>
 
-          <div className="mt-8 pt-8 border-t border-border">
-            <h3 className="font-bold mb-4">Why Donate?</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>• Keep the website running and accessible</li>
-              <li>• Add more historical events and photos</li>
-              <li>• Improve features and user experience</li>
-              <li>• Expand educational content</li>
-            </ul>
-          </div>
-        </div>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-3 px-4 rounded-md shadow-lg text-lg font-semibold text-white bg-green-600 hover:bg-green-700 disabled:opacity-50"
+          >
+            {loading ? 'Processing...' : `Donate $${amount} (via Stripe)`}
+          </button>
+        </form>
+        
+        {/* ======================================= */}
+        {/* ======== CASH APP INTEGRATION ========= */}
+        {/* ======================================= */}
+        
+        {/* Separator */}
+        <div className="text-center my-4 text-gray-500 font-medium">OR</div> 
+
+        {/* Cash App Link Button */}
+        <a 
+          href={CASH_APP_URL} 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className="block text-center w-full py-3 px-4 rounded-md shadow-lg text-lg font-semibold text-white bg-blue-600 hover:bg-blue-700 transition duration-150"
+        >
+          Donate via Cash App
+        </a>
+        
       </div>
     </div>
-  )
+  );
 }
