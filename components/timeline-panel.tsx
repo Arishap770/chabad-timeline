@@ -1,8 +1,6 @@
 "use client"
-import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
-import { ChevronDown, ArrowRight } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { ChevronDown } from "lucide-react"
 import type { TimelineEvent } from "@/lib/timeline-data"
 
 interface TimelinePanelProps {
@@ -84,13 +82,9 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
 
                 {/* Rebbe Tags */}
                 {event.tags && event.tags.length > 0 && event.tags.map((tag, i) => (
-                  <Link 
-                    key={i} 
-                    href={`/rebbe/${tag.toLowerCase().replace(/\s+/g, "-")}`}
-                    className="px-3 py-1 bg-white text-black rounded-full text-sm hover:bg-gray-200 transition-colors"
-                  >
+                  <span key={i} className="px-3 py-1 bg-white text-black rounded-full text-sm">
                     {tag}
-                  </Link>
+                  </span>
                 ))}
 
                 {/* Tachanun Badge */}
@@ -105,16 +99,6 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
                 )}
               </div>
             ) : null}
-
-            {/* Learn More Button - Only if event has eventId */}
-            {event.eventId && (
-              <Link href={`/event/${event.eventId}`} className="ml-auto">
-                <Button size="sm" className="gap-2 bg-primary hover:bg-primary/90">
-                  Learn More
-                  <ArrowRight className="w-3 h-3" />
-                </Button>
-              </Link>
-            )}
           </div>
 
           {/* Image Space - 60% */}
