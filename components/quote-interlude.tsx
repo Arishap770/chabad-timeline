@@ -30,7 +30,7 @@ export function QuoteInterlude({ quote }: QuoteInterludeProps) {
   return (
     <div
       ref={ref}
-      className="h-screen w-full snap-start snap-always flex items-center justify-center bg-gradient-to-br from-primary/5 to-accent/5"
+      className="hidden md:flex h-screen w-full snap-start snap-always items-center justify-center bg-gradient-to-br from-primary/5 to-accent/5"
     >
       <div
         className={`max-w-3xl px-6 text-center transition-all duration-1000 ${

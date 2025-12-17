@@ -30,7 +30,8 @@ export const timelineEvents: TimelineEvent[] = [
   image: "/mittler-rebbe-9-kislev-pic.jpg",
     location: "Liozna, Russia",
     tags: ["Mitteler Rebbe"],
-    Tachnun: true,
+    tachnun: true,
+    eventId: "birth-of-mitteler-rebbe",
   },
   {
     year: "1789",
@@ -40,7 +41,8 @@ export const timelineEvents: TimelineEvent[] = [
    image: "/tzemach-born.jpg",
     location: "Liozna, Russia",
     tags: ["Tzemach Tzedek"],
-    tachun: false, 
+    tachun: false,
+    eventId: "tzemach-tzedek-born",
   },
   {
     year: "1796",
@@ -50,7 +52,8 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/tanya-2.jpg",
     location: "Slavuta, Ukraine",
     tags: ["Alter Rebbe"],
-    tachnun: true, 
+    tachnun: true,
+    eventId: "tanya-published",
   },
   {
     year: "1798",
@@ -60,7 +63,8 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/alter-rebbe-lib-3.jpeg",
     location: "S. Petersburg, Russia",
     tags: ["Alter Rebbe"],
-    tachnun: false, 
+    tachnun: false,
+    eventId: "liberation-alter-rebbe",
   },
   {
     year: "1812",
@@ -70,7 +74,8 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/alter-rebbe.jpg",
     location: "Piyena, Russia",
     tags: ["Alter Rebbe"],
-    tachnun: true, 
+    tachnun: true,
+    eventId: "passing-alter-rebbe",
   },
   {
     year: "1812",
@@ -80,7 +85,8 @@ export const timelineEvents: TimelineEvent[] = [
      image: "/mittler-rebbe-9-kislev-pic.jpg",
     location: "Lubavitch, Russia",
     tags: ["Mitteler Rebbe"],
-    tachnun: true, 
+    tachnun: true,
+    eventId: "mitteler-rebbe-nesiut",
   },
   {
     year: "1826",
@@ -90,7 +96,8 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/yudkislev.jpg",
     location: "Vitebsk, Russia",
     tags: ["Mitteler Rebbe"],
-    tachnun: false, 
+    tachnun: false,
+    eventId: "mitteler-rebbe-liberation",
   },
   {
     year: "1827",
@@ -100,6 +107,7 @@ export const timelineEvents: TimelineEvent[] = [
   image: "/mitteler-pass.jpeg",
     location: "Niezhin, Russia",
     tags: ["Mitteler Rebbe"],
+    eventId: "passing-mitteler-rebbe",
   },
   {
     year: "1831",
@@ -109,7 +117,8 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/tzemach-2.jpg",
     location: "Lubavitch, Russia",
     tags: ["Tzemach Tzedek"],
-    tachnun: true, 
+    tachnun: true,
+    eventId: "tzemach-tzedek-nesiut",
   },
   {
     year: "1834",
@@ -119,7 +128,8 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/maharash-born.jpg",
     location: "Lubavitch, Russia",
     tags: ["Rebbe Maharash"],
-    tachnun: true, 
+    tachnun: true,
+    eventId: "maharash-born",
   },
   {
     year: "1860",

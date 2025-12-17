@@ -34,7 +34,7 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
       id={`panel-${index}`}
       data-index={index}
       ref={panelRef}
-      className="timeline-panel relative h-screen w-full snap-start snap-always flex items-center justify-center overflow-hidden"
+      className="timeline-panel relative h-screen w-full snap-start snap-always flex items-center justify-center overflow-hidden py-8 md:py-12"
     >
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
@@ -45,39 +45,39 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
             isVisible ? "scale-100 opacity-100" : "scale-110 opacity-0"
           }`}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-background/100 via-background/95 to-background/85 md:to-transparent" />
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-6 lg:px-12 max-w-7xl">
-        <div className="grid lg:grid-cols-5 gap-8 items-center">
+      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl">
+        <div className="grid lg:grid-cols-5 gap-6 md:gap-8 items-start">
           {/* Text Content - 40% */}
           <div
-            className={`lg:col-span-2 space-y-6 transition-all duration-1000 delay-300 ${
+            className={`lg:col-span-2 space-y-3 md:space-y-4 transition-all duration-1000 delay-300 ${
               isVisible ? "translate-x-0 opacity-100" : "-translate-x-12 opacity-0"
             }`}
           >
             {/* Dates */}
-            <div className="space-y-2">
-              <div className="text-accent font-bold text-lg tracking-wide">{event.hebrewDate}</div>
-              <div className="text-primary font-serif text-5xl lg:text-6xl font-bold leading-tight">{event.year}</div>
+            <div className="space-y-1 md:space-y-2">
+              <div className="text-white font-bold text-base md:text-lg tracking-wide">{event.hebrewDate}</div>
+              <div className="text-primary font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">{event.year}</div>
             </div>
 
             {/* Title */}
-            <h2 className="font-serif text-3xl lg:text-4xl font-bold text-foreground leading-tight text-balance">
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-balance">
               {event.title}
             </h2>
 
             {/* Description */}
-            <p className="text-lg text-muted-foreground leading-relaxed text-pretty">{event.description}</p>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed text-pretty">{event.description}</p>
 
             {/* Tags, Location, and Tachanun */}
             {(event.tags && event.tags.length > 0) || event.location || event.tachanun !== undefined ? (
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 pt-2">
                 {/* Location Badge */}
                 {event.location && (
                   <Link href="/maps">
-                    <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium cursor-pointer hover:bg-green-200 transition-colors">
+                    <span className="px-2 py-1 md:px-3 bg-green-100 text-green-800 rounded-full text-xs md:text-sm font-medium cursor-pointer hover:bg-green-200 transition-colors">
                       📍 {event.location}
                     </span>
                   </Link>
@@ -89,7 +89,7 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
                     key={i} 
                     href={`/rebbe/${tag.toLowerCase().replace(/\s+/g, "-")}`}
                   >
-                    <span className="px-3 py-1 bg-white text-black rounded-full text-sm hover:bg-gray-200 transition-colors cursor-pointer">
+                    <span className="px-2 py-1 md:px-3 bg-white text-black rounded-full text-xs md:text-sm hover:bg-gray-200 transition-colors cursor-pointer">
                       {tag}
                     </span>
                   </Link>

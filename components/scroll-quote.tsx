@@ -34,7 +34,7 @@ export function ScrollQuote() {
 
   return (
     <div
-      className={`fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 pointer-events-none transition-all duration-700 ${
+      className={`hidden md:block fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 pointer-events-none transition-all duration-700 ${
         showQuote ? "opacity-100 scale-100" : "opacity-0 scale-95"
       }`}
     >

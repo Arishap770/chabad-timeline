@@ -46,7 +46,7 @@ export default function RootLayout({
 
     <html lang="en" className="h-full dark">
 
-      <body className={`${inter.className} h-full antialiased`}>{children}</body>
+      <body className={`${inter.className} h-full antialiased`} suppressHydrationWarning>{children}</body>
 
     </html>
 
