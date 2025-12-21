@@ -1,16 +1,16 @@
 "use client"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown, ArrowRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import type { TimelineEvent } from "@/lib/timeline-data"
 
 interface TimelinePanelProps {
   event: TimelineEvent
   index: number
-  isDarkMode: boolean
 }
 
-export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) {
+export function TimelinePanel({ event, index }: TimelinePanelProps) {
   const [isVisible, setIsVisible] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
 
@@ -41,9 +41,10 @@ export function TimelinePanel({ event, index, isDarkMode }: TimelinePanelProps) 
         <img
           src={event.image || "/placeholder.svg"}
           alt={event.title}
-          className={`w-full h-full object-cover object-center transition-all duration-1000 ${
+          className={`w-full h-full object-cover transition-all duration-1000 ${
             isVisible ? "scale-100 opacity-100" : "scale-110 opacity-0"
           }`}
+          style={{ objectPosition: event.imagePosition || 'center center' }}
         />
         <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-background/100 via-background/95 to-background/85 md:to-transparent" />
       </div>

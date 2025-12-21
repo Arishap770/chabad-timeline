@@ -10,12 +10,15 @@ interface EventMapProps {
 
 export function EventMap({ events }: EventMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null)
+  const mapInstance = useRef<any>(null)
+  const initialized = useRef(false)
   const [loaded, setLoaded] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     if (!mapContainer.current) return
-    if (loaded) return
+    if (initialized.current) return // Already initialized
+    initialized.current = true
 
     // Check if Leaflet is already loaded
     if (typeof (window as any).L !== "undefined") {
@@ -39,6 +42,12 @@ export function EventMap({ events }: EventMapProps) {
     function initMap() {
       try {
         if (!mapContainer.current) return
+        
+        // If map is already initialized, remove it first
+        if (mapInstance.current) {
+          mapInstance.current.remove()
+          mapInstance.current = null
+        }
 
         const L = (window as any).L
         if (!L) {
@@ -70,14 +79,14 @@ export function EventMap({ events }: EventMapProps) {
         // Clear container
         mapContainer.current.innerHTML = ""
 
-        // Initialize map
-        const map = L.map(mapContainer.current).setView([centerLat, centerLng], 2)
+        // Initialize map and store reference
+        mapInstance.current = L.map(mapContainer.current).setView([centerLat, centerLng], 2)
 
         // Add tiles
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
           maxZoom: 19,
-        }).addTo(map)
+        }).addTo(mapInstance.current)
 
         // Add markers
         locations.forEach((location) => {
@@ -111,9 +120,14 @@ export function EventMap({ events }: EventMapProps) {
 
           location.events.forEach((event: any) => {
             const li = document.createElement("li")
-            if (event.eventId) {
+            // Find the event index in the events array
+            const eventIndex = events.findIndex(e => 
+              e.title === event.title && e.year === event.year
+            )
+            
+            if (eventIndex !== -1) {
               const link = document.createElement("a")
-              link.href = `/event/${event.eventId}`
+              link.href = `/?event=${eventIndex}`
               link.textContent = event.title
               link.style.color = "#3b82f6"
               link.style.textDecoration = "underline"
@@ -140,7 +154,7 @@ export function EventMap({ events }: EventMapProps) {
           }
 
           popup.setContent(content)
-          L.marker([location.lat, location.lng], { icon: redIcon }).bindPopup(popup).addTo(map)
+          L.marker([location.lat, location.lng], { icon: redIcon }).bindPopup(popup).addTo(mapInstance.current)
         })
 
         setLoaded(true)
@@ -149,7 +163,16 @@ export function EventMap({ events }: EventMapProps) {
         setError(err instanceof Error ? err.message : "Unknown error")
       }
     }
-  }, [events, loaded])
+
+    // Cleanup on unmount
+    return () => {
+      if (mapInstance.current) {
+        mapInstance.current.remove()
+        mapInstance.current = null
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   if (error) {
     return (

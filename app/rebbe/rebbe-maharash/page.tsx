@@ -34,21 +34,26 @@ const description = "Rabbi Shmuel Schneersohn (1834-1882), fourth Rebbe of the C
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {rebbeEvents.map((event, index) => (
-            <div key={index} className="bg-card rounded-lg overflow-hidden shadow-lg">
-              <div className="aspect-video relative">
-                <img src={event.image || "/placeholder.svg"} alt={event.title} className="w-full h-full object-cover" />
-              </div>
-              <div className="p-6 space-y-3">
-                <div className="text-sm text-muted-foreground">
-                  <div>{event.hebrewDate}</div>
-                  <div>{event.location}</div>
+          {rebbeEvents.map((event, index) => {
+            const eventIndex = timelineEvents.findIndex(e => e === event)
+            return (
+              <Link key={index} href={`/?event=${eventIndex}`}>
+                <div className="bg-card rounded-lg overflow-hidden shadow-lg hover:scale-105 transition-all cursor-pointer">
+                  <div className="aspect-video relative">
+                    <img src={event.image || "/placeholder.svg"} alt={event.title} className="w-full h-full object-cover" />
+                  </div>
+                  <div className="p-6 space-y-3">
+                    <div className="text-sm text-muted-foreground">
+                      <div>{event.hebrewDate}</div>
+                      <div>{event.location}</div>
+                    </div>
+                    <h3 className="text-xl font-bold">{event.title}</h3>
+                    <p className="text-sm leading-relaxed line-clamp-4">{event.description}</p>
+                  </div>
                 </div>
-                <h3 className="text-xl font-bold">{event.title}</h3>
-                <p className="text-sm leading-relaxed line-clamp-4">{event.description}</p>
-              </div>
-            </div>
-          ))}
+              </Link>
+            )
+          })}
         </div>
       </div>
     </div>

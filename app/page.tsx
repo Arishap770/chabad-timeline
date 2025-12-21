@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useState, useEffect } from "react"
+import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { TimelinePanel } from "@/components/timeline-panel"
 import { QuoteInterlude } from "@/components/quote-interlude"
@@ -17,8 +18,9 @@ import { timelineEvents, quotes } from "@/lib/timeline-data"
 
 export default function Home() {
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [isDarkMode, setIsDarkMode] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
+  const [searchOverlayVisible, setSearchOverlayVisible] = useState(false)
+  const searchParams = useSearchParams()
 
   useEffect(() => {
     const checkMobile = () => {
@@ -28,6 +30,20 @@ export default function Home() {
     window.addEventListener("resize", checkMobile)
     return () => window.removeEventListener("resize", checkMobile)
   }, [])
+
+  // Handle event parameter from URL
+  useEffect(() => {
+    const eventParam = searchParams.get('event')
+    if (eventParam !== null) {
+      const eventIndex = parseInt(eventParam, 10)
+      if (!isNaN(eventIndex) && eventIndex >= 0 && eventIndex < timelineEvents.length) {
+        setTimeout(() => {
+          const panel = document.getElementById(`panel-${eventIndex}`)
+          panel?.scrollIntoView({ behavior: "smooth" })
+        }, 100)
+      }
+    }
+  }, [searchParams])
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -78,43 +94,87 @@ export default function Home() {
     }
   }
 
+  const handlePrevious = () => {
+    if (currentIndex > 0) {
+      const prevPanel = document.getElementById(`panel-${currentIndex - 1}`)
+      prevPanel?.scrollIntoView({ behavior: "smooth" })
+    }
+  }
+
+  const handleNext = () => {
+    if (currentIndex < timelineEvents.length - 1) {
+      const nextPanel = document.getElementById(`panel-${currentIndex + 1}`)
+      nextPanel?.scrollIntoView({ behavior: "smooth" })
+    }
+  }
+
   return (
-    <div className={isDarkMode ? "dark" : ""}>
       <div className="relative bg-background text-foreground">
         {/* Header Controls */}
-        <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-6">
-          <h1 className="font-serif text-2xl font-bold text-primary">Chabad Timeline</h1>
-          
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-4">
-            <Link href="/feedback">
-              <Button variant="ghost" className="font-medium">
-                Feedback
-              </Button>
-            </Link>
-            <Link href="/donate">
-              <Button variant="ghost" className="font-medium">
-                Support Us
-              </Button>
-            </Link>
-            <Link href="/upcoming">
-              <Button variant="ghost" className="font-medium">
-                Upcoming Events
-              </Button>
-            </Link>
-            <HeaderMenu />
-            <SearchBar onSearch={handleSearch} />
-            <DarkModeToggle isDark={isDarkMode} onToggle={setIsDarkMode} />
-          </div>
+        <div className="fixed top-0 left-0 right-0 z-50 backdrop-blur-sm">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+            {/* Mobile Search Bar - Top */}
+            <div className="md:hidden mb-2">
+              <SearchBar onSearch={handleSearch} onResultsVisibilityChange={setSearchOverlayVisible} />
+            </div>
 
-          {/* Mobile Menu */}
-          <div className="md:hidden flex items-center gap-2">
-            <DarkModeToggle isDark={isDarkMode} onToggle={setIsDarkMode} />
-            <MobileMenu />
+            <div className="flex items-center justify-between gap-3 sm:gap-6">
+              {/* Logo */}
+              <Link href="/" className="flex-shrink-0">
+                <img 
+                  src="/chabad-timeline-logo-removebg-preview.png" 
+                  alt="Chabad Timeline" 
+                  className="h-10 sm:h-12 w-auto hover:opacity-80 transition-opacity"
+                />
+              </Link>
+              
+              {/* Centered Search Bar - Desktop */}
+              <div className="hidden md:block flex-1 max-w-2xl">
+                <SearchBar onSearch={handleSearch} onResultsVisibilityChange={setSearchOverlayVisible} />
+              </div>
+
+              {/* Right Side - Desktop */}
+              <div className="hidden md:flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                <HeaderMenu />
+                <DarkModeToggle />
+              </div>
+
+              {/* Mobile Menu */}
+              <div className="md:hidden flex items-center gap-2 flex-shrink-0">
+                <DarkModeToggle />
+                <MobileMenu />
+              </div>
+            </div>
           </div>
         </div>
 
+        {/* Navigation Arrows - Hidden when search overlay is visible, Desktop only */}
+        {!searchOverlayVisible && (
+          <>
+            <button
+              onClick={handlePrevious}
+              className="hidden md:block fixed left-4 top-1/2 -translate-y-1/2 z-40 bg-background/80 backdrop-blur-sm p-3 rounded-full shadow-lg hover:bg-background transition-colors border border-border"
+              aria-label="Previous event"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              onClick={handleNext}
+              className="hidden md:block fixed right-4 top-1/2 -translate-y-1/2 z-40 bg-background/80 backdrop-blur-sm p-3 rounded-full shadow-lg hover:bg-background transition-colors border border-border"
+              aria-label="Next event"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </>
+        )}
+
         <YearTimeline events={timelineEvents} currentIndex={currentIndex} />
+
+        <ProgressIndicator events={timelineEvents} currentIndex={currentIndex} />
 
         <ScrollQuote />
 
@@ -123,7 +183,7 @@ export default function Home() {
         >
           {timelineEvents.map((event, index) => (
             <div key={index} data-index={index} id={`panel-${index}`} className={`snap-start timeline-panel ${isMobile ? "w-screen" : "shrink-0 w-screen"}`}>
-              <TimelinePanel event={event} index={index} isDarkMode={isDarkMode} />
+              <TimelinePanel event={event} index={index} />
               {/* Quote Interlude between events */}
               {index < timelineEvents.length - 1 && index % 2 === 1 && (
                 <QuoteInterlude quote={quotes[Math.floor(index / 2) % quotes.length]} />
@@ -132,41 +192,7 @@ export default function Home() {
           ))}
         </div>
 
-        {/* Navigation Arrows */}
-        {!isMobile && (
-          <>
-            <button
-              onClick={() => {
-                if (currentIndex > 0) {
-                  const prevPanel = document.getElementById(`panel-${currentIndex - 1}`)
-                  prevPanel?.scrollIntoView({ behavior: "smooth" })
-                }
-              }}
-              disabled={currentIndex === 0}
-              className="fixed left-8 top-1/2 -translate-y-1/2 z-50 bg-card/80 hover:bg-card p-4 rounded-full shadow-lg transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-            >
-              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
 
-            <button
-              onClick={() => {
-                if (currentIndex < timelineEvents.length - 1) {
-                  const nextPanel = document.getElementById(`panel-${currentIndex + 1}`)
-                  nextPanel?.scrollIntoView({ behavior: "smooth" })
-                }
-              }}
-              disabled={currentIndex === timelineEvents.length - 1}
-              className="fixed right-8 top-1/2 -translate-y-1/2 z-50 bg-card/80 hover:bg-card p-4 rounded-full shadow-lg transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-            >
-              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </>
-        )}
       </div>
-    </div>
   )
 }

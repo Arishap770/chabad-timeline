@@ -1,22 +1,38 @@
 "use client"
 
 import { Moon, Sun } from "lucide-react"
+import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
+import { useEffect, useState } from "react"
 
-interface DarkModeToggleProps {
-  isDark: boolean
-  onToggle: (isDark: boolean) => void
-}
+export function DarkModeToggle() {
+  const { theme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
 
-export function DarkModeToggle({ isDark, onToggle }: DarkModeToggleProps) {
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return (
+      <Button
+        variant="outline"
+        size="icon"
+        className="bg-background/80 backdrop-blur-sm"
+      >
+        <Sun className="w-4 h-4" />
+      </Button>
+    )
+  }
+
   return (
     <Button
       variant="outline"
       size="icon"
-      onClick={() => onToggle(!isDark)}
+      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       className="bg-background/80 backdrop-blur-sm"
     >
-      {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+      {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
     </Button>
   )
 }

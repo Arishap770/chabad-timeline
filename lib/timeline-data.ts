@@ -8,6 +8,7 @@ export interface TimelineEvent {
   tags: string[]
   tachnun?: boolean
   eventId?: string
+  imagePosition?: string
 }
 
 export const timelineEvents: TimelineEvent[] = [
@@ -60,7 +61,8 @@ export const timelineEvents: TimelineEvent[] = [
     hebrewDate: "19 Kislev 5559",
     title: "Liberation of the Alter Rebbe",
     description: 'Release of Rabbi Shneur Zalman of Liadi, the Alter Rebbe, from imprisonment in S. Petersburg. He had been falsely accused by the Russian authorities of supporting Napoleon. His release is celebrated in Chabad as the "Rosh Hashanah of Chassidus," marking the triumph of Torah and Chassidic teachings over adversity.',
-    image: "/alter-rebbe-lib-3.jpeg",
+    image: "/alter-rebbe-lib-final.jpeg",
+    imagePosition: "center 75%",
     location: "S. Petersburg, Russia",
     tags: ["Alter Rebbe"],
     tachnun: false,

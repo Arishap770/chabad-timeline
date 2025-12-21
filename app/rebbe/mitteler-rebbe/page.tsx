@@ -35,28 +35,33 @@ const description = "Rabbi DovBer Schneuri (1773-1827), the second rebbe of the 
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {rebbeEvents.map((event, index) => (
-            <div key={index} className="bg-card rounded-lg overflow-hidden shadow-lg">
-              <div className="aspect-video relative">
-                <img src={event.image || "/placeholder.svg"} alt={event.title} className="w-full h-full object-cover" />
-              </div>
-              <div className="p-6 space-y-3">
-                <div className="text-sm text-muted-foreground">
-                  <div>{event.hebrewDate}</div>
-                  <div>{event.location}</div>
-                </div>
-                <h3 className="text-xl font-bold">{event.title}</h3>
-                <p className="text-sm leading-relaxed line-clamp-4">{event.description}</p>
-                {event.tachnun !== undefined && (
-                  <div className="text-xs font-semibold pt-2 border-t border-border/30">
-                    <span className={event.tachnun ? "text-red-600 dark:text-red-400" : "text-green-600 dark:text-green-400"}>
-                      Tachnun: {event.tachnun ? "Yes" : "No"}
-                    </span>
+          {rebbeEvents.map((event, index) => {
+            const eventIndex = timelineEvents.findIndex(e => e === event)
+            return (
+              <Link key={index} href={`/?event=${eventIndex}`}>
+                <div className="bg-card rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all hover:scale-105 cursor-pointer">
+                  <div className="aspect-video relative">
+                    <img src={event.image || "/placeholder.svg"} alt={event.title} className="w-full h-full object-cover" />
                   </div>
-                )}
-              </div>
-            </div>
-          ))}
+                  <div className="p-6 space-y-3">
+                    <div className="text-sm text-muted-foreground">
+                      <div>{event.hebrewDate}</div>
+                      <div>{event.location}</div>
+                    </div>
+                    <h3 className="text-xl font-bold">{event.title}</h3>
+                    <p className="text-sm leading-relaxed line-clamp-4">{event.description}</p>
+                    {event.tachnun !== undefined && (
+                      <div className="text-xs font-semibold pt-2 border-t border-border/30">
+                        <span className={event.tachnun ? "text-red-600 dark:text-red-400" : "text-green-600 dark:text-green-400"}>
+                          Tachnun: {event.tachnun ? "Yes" : "No"}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </Link>
+            )
+          })}
         </div>
       </div>
     </div>

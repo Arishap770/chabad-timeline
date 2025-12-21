@@ -44,27 +44,32 @@ export default function AlterRebbePage() {
 
         {/* Events Grid */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {rebbeEvents.map((event, index) => (
-            <div key={index} className="bg-card rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow border border-border/50">
-              <div className="aspect-video relative">
-                <img 
-                  src={event.image || "/placeholder.svg"} 
-                  alt={event.title} 
-                  className="w-full h-full object-cover" 
-                />
-              </div>
-              <div className="p-6 space-y-3">
-                <div className="text-sm text-muted-foreground flex justify-between">
-                  <span className="font-medium text-primary">{event.hebrewDate}</span>
-                  <span>{event.location}</span>
+          {rebbeEvents.map((event, index) => {
+            const eventIndex = timelineEvents.findIndex(e => e === event)
+            return (
+              <Link key={index} href={`/?event=${eventIndex}`}>
+                <div className="bg-card rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all hover:scale-105 border border-border/50 cursor-pointer">
+                  <div className="aspect-video relative">
+                    <img 
+                      src={event.image || "/placeholder.svg"} 
+                      alt={event.title} 
+                      className="w-full h-full object-cover" 
+                    />
+                  </div>
+                  <div className="p-6 space-y-3">
+                    <div className="text-sm text-muted-foreground flex justify-between">
+                      <span className="font-medium text-primary">{event.hebrewDate}</span>
+                      <span>{event.location}</span>
+                    </div>
+                    <h3 className="text-xl font-bold">{event.title}</h3>
+                    <p className="text-sm leading-relaxed line-clamp-4 text-muted-foreground">
+                      {event.description}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="text-xl font-bold">{event.title}</h3>
-                <p className="text-sm leading-relaxed line-clamp-4 text-muted-foreground">
-                  {event.description}
-                </p>
-              </div>
-            </div>
-          ))}
+              </Link>
+            )
+          })}
         </div>
 
       </div>

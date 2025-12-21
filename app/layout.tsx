@@ -6,6 +6,7 @@ import { Inter, Playfair_Display } from "next/font/google"
 
 import "./globals.css"
 import { Analytics } from "@vercel/analytics/react"
+import { ThemeProvider } from "@/components/theme-provider"
 
 
 const inter = Inter({ subsets: ["latin"] })
@@ -44,9 +45,18 @@ export default function RootLayout({
 
   return (
 
-    <html lang="en" className="h-full dark">
+    <html lang="en" className="h-full" suppressHydrationWarning>
 
-      <body className={`${inter.className} h-full antialiased`} suppressHydrationWarning>{children}</body>
+      <body className={`${inter.className} h-full antialiased`} suppressHydrationWarning>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
+      </body>
 
     </html>
 
