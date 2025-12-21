@@ -122,7 +122,7 @@ export default function Home() {
               {/* Logo */}
               <Link href="/" className="flex-shrink-0">
                 <img 
-                  src="/chabad-timeline-logo-removebg-preview.png" 
+                  src="/Chabad-Timeline-Logo-removebg-preview.png" 
                   alt="Chabad Timeline" 
                   className="h-10 sm:h-12 w-auto hover:opacity-80 transition-opacity"
                 />
