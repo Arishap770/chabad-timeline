@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { TimelinePanel } from "@/components/timeline-panel"
@@ -14,13 +14,25 @@ import { YearTimeline } from "@/components/year-timeline"
 import { ScrollQuote } from "@/components/scroll-quote"
 import { HeaderMenu } from "@/components/header-menu"
 import { MobileMenu } from "@/components/mobile-menu"
+import { RebbeFilter } from "@/components/rebbe-filter"
 import { timelineEvents, quotes } from "@/lib/timeline-data"
 
 export default function Home() {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isMobile, setIsMobile] = useState(false)
   const [searchOverlayVisible, setSearchOverlayVisible] = useState(false)
+  const [rebbeFilters, setRebbeFilters] = useState<string[]>([])
   const searchParams = useSearchParams()
+
+  // Filter events based on selected Rebbeim
+  const filteredEvents = useMemo(() => {
+    if (rebbeFilters.length === 0) {
+      return timelineEvents
+    }
+    return timelineEvents.filter((event) =>
+      event.tags?.some((tag) => rebbeFilters.includes(tag))
+    )
+  }, [rebbeFilters])
 
   useEffect(() => {
     const checkMobile = () => {
@@ -36,21 +48,21 @@ export default function Home() {
     const eventParam = searchParams.get('event')
     if (eventParam !== null) {
       const eventIndex = parseInt(eventParam, 10)
-      if (!isNaN(eventIndex) && eventIndex >= 0 && eventIndex < timelineEvents.length) {
+      if (!isNaN(eventIndex) && eventIndex >= 0 && eventIndex < filteredEvents.length) {
         setTimeout(() => {
           const panel = document.getElementById(`panel-${eventIndex}`)
           panel?.scrollIntoView({ behavior: "smooth" })
         }, 100)
       }
     }
-  }, [searchParams])
+  }, [searchParams, filteredEvents])
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const nextKey = isMobile ? "ArrowDown" : "ArrowRight"
       const prevKey = isMobile ? "ArrowUp" : "ArrowLeft"
 
-      if (e.key === nextKey && currentIndex < timelineEvents.length - 1) {
+      if (e.key === nextKey && currentIndex < filteredEvents.length - 1) {
         const nextPanel = document.getElementById(`panel-${currentIndex + 1}`)
         nextPanel?.scrollIntoView({ behavior: "smooth" })
       } else if (e.key === prevKey && currentIndex > 0) {
@@ -61,7 +73,7 @@ export default function Home() {
 
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [currentIndex, isMobile])
+  }, [currentIndex, isMobile, filteredEvents])
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -102,10 +114,19 @@ export default function Home() {
   }
 
   const handleNext = () => {
-    if (currentIndex < timelineEvents.length - 1) {
+    if (currentIndex < filteredEvents.length - 1) {
       const nextPanel = document.getElementById(`panel-${currentIndex + 1}`)
       nextPanel?.scrollIntoView({ behavior: "smooth" })
     }
+  }
+
+  const handleFilterChange = (filters: string[]) => {
+    setRebbeFilters(filters)
+    setCurrentIndex(0)
+    // Scroll to top when filter changes
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    }, 100)
   }
 
   return (
@@ -135,6 +156,7 @@ export default function Home() {
 
               {/* Right Side - Desktop */}
               <div className="hidden md:flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                <RebbeFilter onFilterChange={handleFilterChange} />
                 <HeaderMenu />
                 <DarkModeToggle />
               </div>
@@ -144,6 +166,11 @@ export default function Home() {
                 <DarkModeToggle />
                 <MobileMenu />
               </div>
+            </div>
+            
+            {/* Mobile Filter */}
+            <div className="md:hidden mt-2">
+              <RebbeFilter onFilterChange={handleFilterChange} />
             </div>
           </div>
         </div>
@@ -172,20 +199,20 @@ export default function Home() {
           </>
         )}
 
-        <YearTimeline events={timelineEvents} currentIndex={currentIndex} />
+        <YearTimeline events={filteredEvents} currentIndex={currentIndex} />
 
-        <ProgressIndicator events={timelineEvents} currentIndex={currentIndex} />
+        <ProgressIndicator events={filteredEvents} currentIndex={currentIndex} />
 
         <ScrollQuote />
 
         <div
           className={`h-screen ${isMobile ? "snap-y snap-mandatory overflow-y-scroll" : "snap-x snap-mandatory overflow-x-scroll overflow-y-hidden flex"}`}
         >
-          {timelineEvents.map((event, index) => (
+          {filteredEvents.map((event, index) => (
             <div key={index} data-index={index} id={`panel-${index}`} className={`snap-start timeline-panel ${isMobile ? "w-screen" : "shrink-0 w-screen"}`}>
               <TimelinePanel event={event} index={index} />
               {/* Quote Interlude between events */}
-              {index < timelineEvents.length - 1 && index % 2 === 1 && (
+              {index < filteredEvents.length - 1 && index % 2 === 1 && (
                 <QuoteInterlude quote={quotes[Math.floor(index / 2) % quotes.length]} />
               )}
             </div>
