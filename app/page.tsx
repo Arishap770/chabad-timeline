@@ -143,13 +143,12 @@ export default function Home() {
               {/* Logo */}
               <Link href="/" className="flex-shrink-0">
                 <img 
-                  src="/Chabad-Timeline-Logo-removebg-preview.png" 
+                  src="/corner-logo.png" 
                   alt="Chabad Timeline" 
-                  className="h-10 sm:h-12 w-auto hover:opacity-80 transition-opacity"
+                  className="h-12 sm:h-16 w-auto hover:opacity-80 transition-opacity"
                 />
               </Link>
               
-              {/* Centered Search Bar - Desktop */}
               <div className="hidden md:block flex-1 max-w-2xl">
                 <SearchBar onSearch={handleSearch} onResultsVisibilityChange={setSearchOverlayVisible} />
               </div>
