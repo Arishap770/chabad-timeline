@@ -32,13 +32,22 @@ export function HeaderMenu() {
           />
           <div className="absolute top-full right-0 mt-2 w-64 bg-card border border-border rounded-lg shadow-xl z-50 overflow-hidden">
             <div className="py-2">
-              {/* Support Us */}
+              {/* Upcoming Events */}
               <Link
-                href="/donate"
+                href="/upcoming"
                 className="block px-4 py-3 hover:bg-accent/10 transition-colors text-foreground font-medium"
                 onClick={() => setIsOpen(false)}
               >
-                Support Us
+                Upcoming Events
+              </Link>
+              
+              {/* Calendar */}
+              <Link
+                href="/calendar"
+                className="block px-4 py-3 hover:bg-accent/10 transition-colors text-foreground font-medium"
+                onClick={() => setIsOpen(false)}
+              >
+                Calendar
               </Link>
               
               {/* Map Link */}
@@ -90,13 +99,13 @@ export function HeaderMenu() {
                 Feedback
               </Link>
               
-              {/* Upcoming Events */}
+              {/* Support Us */}
               <Link
-                href="/upcoming"
+                href="/donate"
                 className="block px-4 py-3 hover:bg-accent/10 transition-colors text-foreground font-medium"
                 onClick={() => setIsOpen(false)}
               >
-                Upcoming Events
+                Support Us
               </Link>
             </div>
           </div>

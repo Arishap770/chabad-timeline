@@ -40,6 +40,22 @@ export function MobileMenu() {
 
               <nav className="space-y-1">
                 <Link 
+                  href="/upcoming" 
+                  onClick={() => setIsOpen(false)}
+                  className="block px-4 py-3 rounded-lg hover:bg-accent/10 transition-colors text-foreground font-medium"
+                >
+                  Upcoming Events
+                </Link>
+                
+                <Link 
+                  href="/calendar" 
+                  onClick={() => setIsOpen(false)}
+                  className="block px-4 py-3 rounded-lg hover:bg-accent/10 transition-colors text-foreground font-medium"
+                >
+                  Calendar
+                </Link>
+                
+                <Link 
                   href="/feedback" 
                   onClick={() => setIsOpen(false)}
                   className="block px-4 py-3 rounded-lg hover:bg-accent/10 transition-colors text-foreground font-medium"
@@ -53,14 +69,6 @@ export function MobileMenu() {
                   className="block px-4 py-3 rounded-lg hover:bg-accent/10 transition-colors text-foreground font-medium"
                 >
                   Support Us
-                </Link>
-                
-                <Link 
-                  href="/upcoming" 
-                  onClick={() => setIsOpen(false)}
-                  className="block px-4 py-3 rounded-lg hover:bg-accent/10 transition-colors text-foreground font-medium"
-                >
-                  Upcoming Events
                 </Link>
 
                 <div className="pt-4 mt-4 border-t border-border">
