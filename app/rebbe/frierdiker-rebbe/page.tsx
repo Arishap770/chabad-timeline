@@ -3,6 +3,17 @@ import { NiggunPlayer } from "@/components/niggun-player"
 import { timelineEvents } from "@/lib/timeline-data"
 import { ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Frierdiker Rebbe - Rabbi Yosef Yitzchak Schneersohn | Chabad Timeline",
+  description: "Explore the life of the Frierdiker Rebbe (1880-1950), sixth Rebbe of Chabad-Lubavitch. Led with heroic mesirus nefesh under Soviet persecution, rebuilt Chabad in America.",
+  openGraph: {
+    title: "Frierdiker Rebbe Biography | Chabad Timeline",
+    description: "Discover the life of Rabbi Yosef Yitzchak Schneersohn, sixth Rebbe of Chabad-Lubavitch.",
+    type: "article",
+  },
+}
 
 export default function FrierdikerRebbePage() {
  const displayName = "Frierdiker Rebbe"

@@ -3,6 +3,17 @@ import Link from "next/link"
 import { timelineEvents } from "@/lib/timeline-data"
 import { ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Rebbe Rashab - Rabbi Sholom DovBer Schneersohn | Chabad Timeline",
+  description: "Explore the life of the Rebbe Rashab (1860-1920), fifth Rebbe of Chabad-Lubavitch. Founder of Tomchei Temimim Yeshiva. His deep writings shaped modern Chassidic thought.",
+  openGraph: {
+    title: "Rebbe Rashab Biography | Chabad Timeline",
+    description: "Discover the life of Rabbi Sholom DovBer Schneersohn, fifth Rebbe of Chabad-Lubavitch.",
+    type: "article",
+  },
+}
 
 export default function RebbeRashabPage() {
 const displayName = "Rebbe Rashab"
