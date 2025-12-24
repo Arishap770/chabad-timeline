@@ -72,7 +72,7 @@ export const timelineEvents: TimelineEvent[] = [
     year: "1812",
     hebrewDate: "24 Teves 5573",
     title: "Yom Hilula of the Alter Rebbe",
-    description: "Passing of Rabbi Schneur Zalman of Liadi, the Alter Rebbe, founder of Chabad-Lubavitch. He had been in ill health after fleeing Napoleon's invasion of Russia and passed away in Liadi. The Alter Rebbe was renowned for founding Chabad philosophy, authoring the Tanya, and establishing the framework for Chabad Chassidus. 24 Teves is observed by Chassidim as his yahrzeit, a day of Torah study, reflection, and inspiration drawn from his teachings.",
+    description: "On 24 Teves, the Yom Hilula of the Alter Rebbe, Chassidim commemorate the passing of Rabbi Schneur Zalman of Liadi, the founder of Chabad and author of the Tanya. The day is marked by reflection on his life’s mission and renewed commitment to studying and living by his teachings.",
     image: "/alter-rebbe.jpg",
     location: "Piyena, Russia",
     tags: ["Alter Rebbe"],
