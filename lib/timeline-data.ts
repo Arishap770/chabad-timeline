@@ -81,9 +81,9 @@ export const timelineEvents: TimelineEvent[] = [
   },
   {
     year: "1812",
-    hebrewDate: "12 Tevet 5573",
+    hebrewDate: "25 Teves 5573",
     title: "Mitteler Rebbe's Nesius Begins",
-    description: "Rabbi DovBer Schneuri, the Mitteler Rebbe, officially assumed leadership of Chabad-Lubavitch following the passing of his father, Rabbi Shneur Zalman of Liadi (the Alter Rebbe). This marked the beginning of the Mitteler Rebbe’s nesius (leadership), distinguished by the deep expansion of Chassidus and the founding of the town of Lubavitch as the movement’s center.",
+    description: "Rabbi DovBer Schneuri, the Mitteler Rebbe, assumed leadership of Chabad-Lubavitch following the passing of his father, Rabbi Schneur Zalman of Liadi, the Alter Rebbe. His nesius was marked by the expansive explanation of Chassidus and the establishment of Lubavitch as the movement’s central hub.",
      image: "/mittler-rebbe-9-kislev-pic.jpg",
     location: "Lubavitch, Russia",
     tags: ["Mitteler Rebbe"],
