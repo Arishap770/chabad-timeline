@@ -34,7 +34,7 @@ export function TimelinePanel({ event, index }: TimelinePanelProps) {
       id={`panel-${index}`}
       data-index={index}
       ref={panelRef}
-      className="timeline-panel relative h-screen w-full snap-start snap-always flex items-center justify-center overflow-hidden py-8 md:py-12"
+      className="timeline-panel relative h-screen w-full snap-start snap-always flex items-center justify-center overflow-hidden py-8 md:py-12 pointer-events-none"
     >
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
@@ -50,7 +50,7 @@ export function TimelinePanel({ event, index }: TimelinePanelProps) {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl">
+      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl pointer-events-auto">
         <div className="grid lg:grid-cols-5 gap-6 md:gap-8 items-start">
           {/* Text Content - 40% */}
           <div
@@ -70,7 +70,9 @@ export function TimelinePanel({ event, index }: TimelinePanelProps) {
             </h2>
 
             {/* Description */}
-            <p className="text-base md:text-lg text-muted-foreground leading-relaxed text-pretty">{event.description}</p>
+            <p className={`text-muted-foreground leading-relaxed text-pretty ${
+              event.eventId === 'mitteler-rebbe-nesius' ? 'text-sm md:text-base' : 'text-base md:text-lg'
+            }`}>{event.description}</p>
 
             {/* Tags, Location, and Tachanun */}
             {(event.tags && event.tags.length > 0) || event.location || event.tachanun !== undefined ? (
