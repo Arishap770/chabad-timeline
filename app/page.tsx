@@ -206,9 +206,16 @@ export default function Home() {
 
         <div
           className={`h-screen ${isMobile ? "snap-y snap-mandatory overflow-y-scroll" : "snap-x snap-mandatory overflow-x-scroll overflow-y-hidden flex"}`}
+          style={{ scrollSnapType: isMobile ? 'y mandatory' : 'x mandatory' }}
         >
           {filteredEvents.map((event, index) => (
-            <div key={index} data-index={index} id={`panel-${index}`} className={`snap-start timeline-panel ${isMobile ? "w-screen" : "shrink-0 w-screen"}`}>
+            <div 
+              key={index} 
+              data-index={index} 
+              id={`panel-wrapper-${index}`} 
+              className={`snap-start ${isMobile ? "w-screen" : "shrink-0 w-screen"}`} 
+              style={{ position: 'relative', overflow: 'hidden' }}
+            >
               <TimelinePanel event={event} index={index} />
               {/* Quote Interlude between events */}
               {index < filteredEvents.length - 1 && index % 2 === 1 && (

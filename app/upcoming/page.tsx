@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { AddToCalendar } from "@/components/add-to-calendar"
 import { timelineEvents } from "@/lib/timeline-data"
 import { HDate, months } from "@hebcal/core"
 
@@ -45,7 +46,18 @@ export default function UpcomingPage() {
             daysUntil = (12 - todayMonth + monthNum) * 30 + (day - todayDay)
           }
           
-          return { ...event, daysUntil, hebrewDay: day, hebrewMonth: monthName }
+          // Get the actual Gregorian date for this Hebrew date
+          const currentYear = today.getFullYear()
+          let hdate = new HDate(day, monthNum, currentYear)
+          
+          // If the date already passed this year, use next year
+          if (daysUntil < 0) {
+            hdate = new HDate(day, monthNum, currentYear + 1)
+          }
+          
+          const gregorianDate = hdate.greg()
+          
+          return { ...event, daysUntil, hebrewDay: day, hebrewMonth: monthName, gregorianDate }
         }
       }
       return null
@@ -102,6 +114,18 @@ export default function UpcomingPage() {
                   </div>
                   <h2 className="text-2xl font-bold">{event.title}</h2>
                   <p className="text-sm leading-relaxed line-clamp-3">{event.description}</p>
+                  
+                  {/* Add to Calendar Buttons */}
+                  <div className="pt-3 border-t border-border">
+                    <p className="text-xs text-muted-foreground mb-2">Add to calendar:</p>
+                    <AddToCalendar 
+                      title={event.title}
+                      description={event.description}
+                      location={event.location}
+                      hebrewDate={event.hebrewDate}
+                      gregorianDate={event.gregorianDate}
+                    />
+                  </div>
                 </div>
               </div>
             ))}

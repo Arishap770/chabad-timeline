@@ -39,7 +39,7 @@ const description = "Rabbi Menachem Mendel Schneerson (1902-1994), seventh Rebbe
  <div className="mb-12 max-w-2xl mx-auto">
           <NiggunPlayer
             niggunUrl="/tzama.mp3"
-            rebbeName={displayName}
+            rebbeName="Tzama Lecha Nafshi"
           />
         </div>
         

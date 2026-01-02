@@ -34,10 +34,11 @@ export function TimelinePanel({ event, index }: TimelinePanelProps) {
       id={`panel-${index}`}
       data-index={index}
       ref={panelRef}
-      className="timeline-panel relative h-screen w-full snap-start snap-always flex items-center justify-center overflow-hidden py-8 md:py-12 pointer-events-none"
+      className="timeline-panel relative h-screen w-full snap-start snap-always flex items-center justify-center py-8 md:py-12"
+      style={{ isolation: 'isolate', contain: 'layout style' }}
     >
       {/* Background Image */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <img
           src={event.image || "/placeholder.svg"}
           alt={event.title}
@@ -50,11 +51,13 @@ export function TimelinePanel({ event, index }: TimelinePanelProps) {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl pointer-events-auto">
+      <div className={`relative z-10 container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl ${
+        event.eventId === 'rebbe-rebbetzin-wedding-anniversary' ? 'mt-[-2rem]' : ''
+      }`}>
         <div className="grid lg:grid-cols-5 gap-6 md:gap-8 items-start">
           {/* Text Content - 40% */}
           <div
-            className={`lg:col-span-2 space-y-3 md:space-y-4 transition-all duration-1000 delay-300 ${
+            className={`lg:col-span-2 space-y-3 md:space-y-4 transition-all duration-1000 delay-300 pointer-events-auto ${
               isVisible ? "translate-x-0 opacity-100" : "-translate-x-12 opacity-0"
             }`}
           >
@@ -110,10 +113,20 @@ export function TimelinePanel({ event, index }: TimelinePanelProps) {
                 )}
               </div>
             ) : null}
+
+            {/* Learn More Button */}
+            {event.eventId && (
+              <Link href={`/event/${event.eventId}`} className="mt-4 inline-block">
+                <Button variant="default" className="group px-6 py-3 text-base">
+                  Learn More
+                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </Button>
+              </Link>
+            )}
           </div>
 
           {/* Image Space - 60% */}
-          <div className="lg:col-span-3 hidden lg:block" />
+          <div className="lg:col-span-3 hidden lg:block pointer-events-none" />
         </div>
       </div>
 
