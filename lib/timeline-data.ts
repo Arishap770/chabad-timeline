@@ -84,7 +84,7 @@ export const timelineEvents: TimelineEvent[] = [
     hebrewDate: "5 Kislev 5564",
     title: "Wedding of the Tzemach Tzedek and Rebbetzin Chaya Mushka",
     description: "Marriage of Rabbi Menachem Mendel Schneersohn (the Tzemach Tzedek) to Rebbetzin Chaya Mushka, daughter of the Mitteler Rebbe.",
-    image: "/placeholder.svg",
+    image: "/chuppah.jpg",
     location: "Lubavitch, Russia",
     tags: ["Tzemach Tzedek"],
     tachnun: false,
@@ -160,7 +160,11 @@ export const timelineEvents: TimelineEvent[] = [
     hebrewDate: "11 Elul 5635",
     title: "Marriage of the Rebbe Rashab to Rebbetzin Shterna Sara",
     description: "Wedding of Rabbi Sholom DovBer Schneersohn (the Rebbe Rashab) to Rebbetzin Shterna Sara.",
+<<<<<<< HEAD
     image: "/placeholder.svg",
+=======
+    image: "/rashab-wedding.jpg",
+>>>>>>> 6541202 (add pages directory and debug page, update detailed events)
     location: "Lubavitch, Russia",
     tags: ["Rebbe Rashab"],
     tachnun: false,
