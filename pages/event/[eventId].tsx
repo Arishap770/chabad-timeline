@@ -1,6 +1,6 @@
 import { GetStaticPaths, GetStaticProps } from "next";
-import { DetailedEventPageContent } from "@/components/detailed-event-page";
-import { getDetailedEventById, getAllEventIds } from "@/lib/detailed-events-data";
+import { DetailedEventPageContent } from "../../components/detailed-event-page";
+import { getDetailedEventById, getAllEventIds } from "../../lib/detailed-events-data";
 
 interface PageProps {
   event: any;
