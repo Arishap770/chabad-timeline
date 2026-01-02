@@ -1,4 +1,4 @@
-import { getAllEventIds } from "@/lib/detailed-events-data";
+import { getAllEventIds } from "../lib/detailed-events-data";
 
 export default function DebugPage() {
   const ids = getAllEventIds();
