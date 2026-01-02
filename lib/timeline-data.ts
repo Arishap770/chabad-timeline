@@ -160,11 +160,7 @@ export const timelineEvents: TimelineEvent[] = [
     hebrewDate: "11 Elul 5635",
     title: "Marriage of the Rebbe Rashab to Rebbetzin Shterna Sara",
     description: "Wedding of Rabbi Sholom DovBer Schneersohn (the Rebbe Rashab) to Rebbetzin Shterna Sara.",
-<<<<<<< HEAD
-    image: "/placeholder.svg",
-=======
     image: "/rashab-wedding.jpg",
->>>>>>> 6541202 (add pages directory and debug page, update detailed events)
     location: "Lubavitch, Russia",
     tags: ["Rebbe Rashab"],
     tachnun: false,
