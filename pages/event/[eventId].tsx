@@ -1,16 +1,17 @@
 import { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
-import { getDetailedEventById, getAllEventIds } from "../../lib/detailed-events-data";
+import { timelineEvents } from "../../lib/timeline-data";
 
 interface PageProps {
   event: any;
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const ids = getAllEventIds();
-  const paths = ids.map((id) => ({
-    params: { eventId: id },
-  }));
+  const paths = timelineEvents
+    .filter((e) => e.eventId)
+    .map((e) => ({
+      params: { eventId: e.eventId },
+    }));
   
   return {
     paths,
@@ -20,7 +21,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
   const eventId = params?.eventId as string;
-  const event = getDetailedEventById(eventId);
+  const event = timelineEvents.find((e) => e.eventId === eventId);
 
   if (!event) {
     return {
@@ -49,20 +50,13 @@ export default function EventPage({ event }: PageProps) {
         <h1 style={{ fontSize: "48px", marginBottom: "20px", fontWeight: "bold" }}>{event.title}</h1>
         
         <div style={{ fontSize: "14px", color: "#888", marginBottom: "40px" }}>
-          <p><strong>Hebrew Date:</strong> {event.hebrewDate}</p>
-          <p><strong>Secular Date:</strong> {event.secularDate}</p>
+          <p><strong>Year:</strong> {event.year}</p>
+          <p><strong>Date:</strong> {event.hebrewDate}</p>
           <p><strong>Location:</strong> {event.location}</p>
         </div>
         
         <div style={{ fontSize: "18px", lineHeight: "1.8" }}>
-          <h2 style={{ fontSize: "24px", marginTop: "30px", marginBottom: "15px" }}>Background</h2>
-          <p>{event.background}</p>
-          
-          <h2 style={{ fontSize: "24px", marginTop: "30px", marginBottom: "15px" }}>What Happened</h2>
-          <p>{event.whatHappened}</p>
-          
-          <h2 style={{ fontSize: "24px", marginTop: "30px", marginBottom: "15px" }}>Aftermath & Impact</h2>
-          <p>{event.aftermathImpact}</p>
+          <p>{event.description}</p>
         </div>
       </div>
     </div>
