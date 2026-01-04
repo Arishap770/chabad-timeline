@@ -76,7 +76,7 @@ export default function CombinedFilter({ onRebbeFilterChange, onEventTypeFilterC
         variant="outline"
         size="sm"
         onClick={() => setIsOpen(!isOpen)}
-        className="gap-2 text-xs sm:text-sm"
+        className="gap-2 text-xs sm:text-sm font-geist"
       >
         Filter
         {(rebbeFilterActive || eventTypeFilterActive) && (
@@ -96,7 +96,7 @@ export default function CombinedFilter({ onRebbeFilterChange, onEventTypeFilterC
           />
 
           {/* Dropdown */}
-          <div className="absolute top-full right-0 mt-2 w-80 bg-background border border-border rounded-lg shadow-lg z-50 overflow-hidden">
+          <div className="absolute top-full right-0 mt-2 w-80 bg-background border border-border rounded-lg shadow-lg z-50 overflow-hidden font-geist">
             
             {/* Header */}
             <div className="p-3 border-b border-border flex items-center justify-between bg-muted/50">
