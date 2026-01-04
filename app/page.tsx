@@ -46,7 +46,7 @@ export default function Home() {
   // Handle event parameter from URL
   useEffect(() => {
     const eventParam = searchParams?.get('event')
-    if (eventParam !== null) {
+    if (eventParam) {
       const eventIndex = parseInt(eventParam, 10)
       if (!isNaN(eventIndex) && eventIndex >= 0 && eventIndex < filteredEvents.length) {
         setTimeout(() => {
