@@ -27,6 +27,10 @@ export const metadata: Metadata = {
 
   authors: [{ name: "Chabad Timeline" }],
 
+  verification: {
+    google: "google5b68e7f5b7c920ce",
+  },
+
   openGraph: {
 
     title: "Chabad Timeline - Interactive History of Chabad Rebbes",
