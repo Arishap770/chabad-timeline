@@ -9,6 +9,7 @@ export interface TimelineEvent {
   tachnun?: boolean
   eventId?: string
   imagePosition?: string
+  eventType: 'birth' | 'marriage' | 'yom-hilula' | 'nesius' | 'arrested' | 'liberation' | 'arrival' | 'other'
 }
 
 export const timelineEvents: TimelineEvent[] = [
@@ -22,6 +23,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Alter Rebbe"],
     tachnun: false,
     eventId: "birth-of-alter-rebbe",
+    eventType: "birth",
   },
   {
     year: "1773",
@@ -33,6 +35,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Mitteler Rebbe"],
     tachnun: true,
     eventId: "birth-of-mitteler-rebbe",
+    eventType: "birth",
   },
   {
     year: "1789",
@@ -44,6 +47,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Tzemach Tzedek"],
     tachnun: false,
     eventId: "tzemach-tzedek-born",
+    eventType: "birth",
   },
   {
     year: "1796",
@@ -55,6 +59,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Alter Rebbe"],
     tachnun: true,
     eventId: "tanya-published",
+    eventType: "other",
   },
   {
     year: "1798",
@@ -67,6 +72,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Alter Rebbe"],
     tachnun: false,
     eventId: "liberation-alter-rebbe",
+    eventType: "liberation",
   },
   {
     year: "1812",
@@ -78,6 +84,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Alter Rebbe"],
     tachnun: true,
     eventId: "passing-alter-rebbe",
+    eventType: "yom-hilula",
   },
   {
     year: "1803",
@@ -89,6 +96,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Tzemach Tzedek"],
     tachnun: false,
     eventId: "tzemach-tzedek-wedding",
+    eventType: "marriage",
   },
   {
     year: "1812",
@@ -100,6 +108,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Mitteler Rebbe"],
     tachnun: true,
     eventId: "mitteler-rebbe-nesius",
+    eventType: "nesius",
   },
   {
     year: "1826",
@@ -111,6 +120,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Mitteler Rebbe"],
     tachnun: false,
     eventId: "mitteler-rebbe-liberation",
+    eventType: "other",
   },
   {
     year: "1827",
@@ -121,6 +131,7 @@ export const timelineEvents: TimelineEvent[] = [
     location: "Niezhin, Russia",
     tags: ["Mitteler Rebbe"],
     eventId: "passing-mitteler-rebbe",
+    eventType: "yom-hilula",
   },
   {
     year: "1829",
@@ -132,6 +143,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Tzemach Tzedek"],
     tachnun: true,
     eventId: "tzemach-tzedek-nesius",
+    eventType: "other",
   },
   {
     year: "1834",
@@ -143,6 +155,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Rebbe Maharash"],
     tachnun: true,
     eventId: "maharash-born",
+    eventType: "birth",
   },
   {
     year: "1860",
@@ -154,6 +167,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Rebbe Rashab"],
     tachnun: true,
     eventId: "birthday-rebbe-rashab",
+    eventType: "birth",
   },
   {
     year: "1875",
@@ -165,6 +179,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Rebbe Rashab"],
     tachnun: false,
     eventId: "rebbe-rashab-wedding",
+    eventType: "marriage",
   },
   {
     year: "1880",
@@ -176,6 +191,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: [],
     tachnun: false,
     eventId: "birth-rebbetzin-chana",
+    eventType: "birth",
   },
   {
     year: "1866",
@@ -187,6 +203,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Tzemach Tzedek"],
     tachnun: false,
     eventId: "passing-tzemach-tzedek",
+    eventType: "yom-hilula",
   },
   {
     year: "1866",
@@ -197,6 +214,7 @@ export const timelineEvents: TimelineEvent[] = [
     location: "Lubavitch, Russia",
     tags: ["Rebbe Maharash"],
     tachnun: false,
+    eventType: "nesius",
   },
   {
     year: "1880",
@@ -208,6 +226,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Frierdiker Rebbe"],
     tachnun: false,
     eventId: "birth-of-frierdiker-rebbe",
+    eventType: "birth",
   },
   {
     year: "1882",
@@ -219,6 +238,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Rebbe Maharash"],
     tachnun: true,
     eventId: "passing-maharash",
+    eventType: "yom-hilula",
   },
   {
     year: "1897",
@@ -230,6 +250,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Rebbe Rashab"],
     tachnun: true,
     eventId: "founding-of-tomchei-temimim",
+    eventType: "other",
   },
   {
     year: "1901",
@@ -241,6 +262,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: [],
     tachnun: true,
     eventId: "birthday-rebbetzin-chaya-mushka",
+    eventType: "birth",
   },
   {
     year: "1902",
@@ -252,6 +274,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Lubavitcher Rebbe"],
     tachnun: true,
     eventId: "birthday-of-rebbe",
+    eventType: "birth",
   },
   {
     year: "1920",
@@ -262,6 +285,7 @@ export const timelineEvents: TimelineEvent[] = [
     location: "Rostov, Russia",
     tags: ["Rebbe Rashab"],
     tachnun: true,
+    eventType: "yom-hilula",
   },
   {
     year: "1920",
@@ -273,6 +297,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Frierdiker Rebbe"],
     tachnun: true,
     eventId: "frierdiker-rebbe-nesius",
+    eventType: "nesius",
   },
   {
     year: "1927",
@@ -284,6 +309,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Frierdiker Rebbe"],
     tachnun: true,
     eventId: "frierdiker-rebbe-arrested",
+    eventType: "arrested",
   },
   {
     year: "1928",
@@ -295,6 +321,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Lubavitcher Rebbe"],
     tachnun: true,
     eventId: "rebbe-rebbetzin-wedding-anniversary",
+    eventType: "marriage",
   },
   {
     year: "1940",
@@ -306,6 +333,7 @@ export const timelineEvents: TimelineEvent[] = [
     tags: ["Frierdiker Rebbe"],
     tachnun: true,
     eventId: "frierdiker-rebbe-arrives-america",
+    eventType: "arrival",
   },
   {
    year: "1941",
@@ -315,6 +343,7 @@ export const timelineEvents: TimelineEvent[] = [
 image: "/Rebbe-Usa.jpg",
     location: "New York, USA",
     tags: ["Lubavitcher Rebbe"],
+    eventType: "other",
     tachnun: true,     eventId: "rebbe-rebbetzin-arrive-america",  },
   {
     year: "1944",
@@ -325,6 +354,7 @@ image: "/Rebbe-Usa.jpg",
     location: "Alma-Ata, Kazakhstan.",
     tags: [],
     tachnun: true,
+    eventType: "yom-hilula",
   },
   {    year: "1942",
     hebrewDate: "13 Shevat 5702",
@@ -335,6 +365,7 @@ image: "/Rebbe-Usa.jpg",
     tags: ["Frierdiker Rebbe", "Rebbe Rashab"],
     tachnun: false,
     eventId: "passing-rebbetzin-shterna-sara",
+    eventType: "yom-hilula",
   },
   {    year: "1950",
     hebrewDate: "10 Shevat 5710",
@@ -345,6 +376,7 @@ image: "/Rebbe-Usa.jpg",
     tags: ["Frierdiker Rebbe"],
     tachnun: true,
     eventId: "yom-hilula-frierdiker-rebbe",
+    eventType: "yom-hilula",
   },
   {
     year: "1951",
@@ -356,6 +388,7 @@ image: "/Rebbe-Usa.jpg",
     tags: ["Lubavitcher Rebbe"],
     tachnun: true,
     eventId: "kabolas-hanisius-rebbe",
+    eventType: "nesius",
   },
   {
     year: "1952",
@@ -366,6 +399,7 @@ image: "/yis-ar-grave.jpg",
     location: "Liverpool England.",
     tags: [],
     tachnun: true,
+    eventType: "yom-hilula",
   },
   {
     year: "1964",
@@ -377,6 +411,7 @@ image: "/yis-ar-grave.jpg",
     tags: [],
     tachnun: true,
     eventId: "passing-rebbetzin-chana",
+    eventType: "yom-hilula",
   },
   {
     year: "1967",
@@ -388,6 +423,7 @@ image: "/mivtza.jpg",
     tags: ["Lubavitcher Rebbe"],
     tachnun: true,
     eventId: "mivtza-tefillin",
+    eventType: "other",
   },
   {
     year: "1977",
@@ -400,6 +436,7 @@ image: "/mivtza.jpg",
     tags: ["Lubavitcher Rebbe"],
     tachnun: true,
     eventId: "rebbe-heart-attack-recovery",
+    eventType: "other",
   },
   {
     year: "1987",
@@ -411,6 +448,7 @@ image: "/mivtza.jpg",
     tags: ["Lubavitcher Rebbe"],
     tachnun: true,
     eventId: "didan-notzach",
+    eventType: "other",
   },
   {
     year: "1988",
@@ -422,6 +460,7 @@ image: "/mivtza.jpg",
     tags: [],
     tachnun: true,
     eventId: "passing-rebbetzin-chaya-mushka",
+    eventType: "yom-hilula",
   },
   {
     year: "1994",
@@ -433,6 +472,7 @@ image: "/mivtza.jpg",
     tags: ["Lubavitcher Rebbe"],
     tachnun: true,
     eventId: "lubavitcher-rebbe-passes-away",
+    eventType: "other",
   },
   {
     year: "2025",
@@ -442,6 +482,7 @@ image: "/mivtza.jpg",
     image: "/kinus2025.jpg",
     location: "Worldwide",
     tags: [],
+    eventType: "other",
   },
 ]
 

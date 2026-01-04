@@ -15,6 +15,7 @@ import { ScrollQuote } from "@/components/scroll-quote"
 import { HeaderMenu } from "@/components/header-menu"
 import { MobileMenu } from "@/components/mobile-menu"
 import { RebbeFilter } from "@/components/rebbe-filter"
+import EventTypeFilterComponent, { type EventTypeFilter } from "@/components/event-type-filter"
 import { timelineEvents, quotes } from "@/lib/timeline-data"
 
 export default function Home() {
@@ -22,17 +23,29 @@ export default function Home() {
   const [isMobile, setIsMobile] = useState(false)
   const [searchOverlayVisible, setSearchOverlayVisible] = useState(false)
   const [rebbeFilters, setRebbeFilters] = useState<string[]>([])
+  const [eventTypeFilters, setEventTypeFilters] = useState<EventTypeFilter[]>([])
   const searchParams = useSearchParams()
 
-  // Filter events based on selected Rebbeim
+  // Filter events based on selected Rebbeim and event types
   const filteredEvents = useMemo(() => {
-    if (rebbeFilters.length === 0) {
-      return timelineEvents
+    let filtered = timelineEvents
+
+    // Apply Rebbe filters
+    if (rebbeFilters.length > 0) {
+      filtered = filtered.filter((event) =>
+        event.tags?.some((tag) => rebbeFilters.includes(tag))
+      )
     }
-    return timelineEvents.filter((event) =>
-      event.tags?.some((tag) => rebbeFilters.includes(tag))
-    )
-  }, [rebbeFilters])
+
+    // Apply event type filters
+    if (eventTypeFilters.length > 0) {
+      filtered = filtered.filter((event) =>
+        eventTypeFilters.includes(event.eventType)
+      )
+    }
+
+    return filtered
+  }, [rebbeFilters, eventTypeFilters])
 
   useEffect(() => {
     const checkMobile = () => {
@@ -129,6 +142,15 @@ export default function Home() {
     }, 100)
   }
 
+  const handleEventTypeFilterChange = (filters: EventTypeFilter[]) => {
+    setEventTypeFilters(filters)
+    setCurrentIndex(0)
+    // Scroll to top when filter changes
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    }, 100)
+  }
+
   return (
       <div className="relative bg-background text-foreground">
         {/* Header Controls */}
@@ -203,6 +225,13 @@ export default function Home() {
         <ProgressIndicator events={filteredEvents} currentIndex={currentIndex} />
 
         <ScrollQuote />
+
+        {/* Event Type Filter */}
+        <div className="fixed top-32 sm:top-24 left-0 right-0 z-40 px-3 sm:px-6 py-2">
+          <div className="max-w-7xl mx-auto">
+            <EventTypeFilterComponent onFilterChange={handleEventTypeFilterChange} />
+          </div>
+        </div>
 
         <div
           className={`h-screen ${isMobile ? "snap-y snap-mandatory overflow-y-scroll" : "snap-x snap-mandatory overflow-x-scroll overflow-y-hidden flex"}`}
