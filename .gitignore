@@ -31,10 +31,6 @@
 # ------------------------------------
 # Work in Progress Features (not ready for deployment)
 # ------------------------------------
-# Detailed event pages - keep local until ready
-/app/event/
-/components/detailed-event-page.tsx
-/lib/detailed-events-data.ts
 
 # ------------------------------------
 # Cache and Logs
