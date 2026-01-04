@@ -78,7 +78,7 @@ export function TimelinePanel({ event, index }: TimelinePanelProps) {
             }`}>{event.description}</p>
 
             {/* Tags, Location, and Tachanun */}
-            {(event.tags && event.tags.length > 0) || event.location || event.tachanun !== undefined ? (
+            {(event.tags && event.tags.length > 0) || event.location || event.tachnun !== undefined ? (
               <div className="flex flex-wrap gap-2 pt-2">
                 {/* Location Badge */}
                 {event.location && (
