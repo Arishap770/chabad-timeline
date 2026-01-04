@@ -102,13 +102,13 @@ export function TimelinePanel({ event, index }: TimelinePanelProps) {
                 ))}
 
                 {/* Tachanun Badge */}
-                {event.tachanun !== undefined && (
+                {event.tachnun !== undefined && (
                   <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                    event.tachanun 
+                    event.tachnun 
                       ? "bg-blue-100 text-blue-800" 
                       : "bg-red-100 text-red-800"
                   }`}>
-                    {event.tachanun ? "Say Tachanun" : "No Tachanun"}
+                    {event.tachnun ? "Say Tachanun" : "No Tachanun"}
                   </span>
                 )}
               </div>
