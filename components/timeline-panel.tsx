@@ -116,8 +116,8 @@ export function TimelinePanel({ event, index }: TimelinePanelProps) {
 
             {/* Learn More Button */}
             {event.eventId && (
-              <Link href={`/event/${event.eventId}`} className="mt-4 inline-block relative z-10">
-                <Button variant="default" className="group px-6 py-3 text-base hover:shadow-lg">
+              <Link href={`/event/${event.eventId}`} className="mt-6 inline-block relative z-10 p-3">
+                <Button variant="default" className="group px-8 py-4 text-base font-semibold hover:shadow-lg">
                   Learn More
                   <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </Button>
