@@ -14,8 +14,7 @@ import { YearTimeline } from "@/components/year-timeline"
 import { ScrollQuote } from "@/components/scroll-quote"
 import { HeaderMenu } from "@/components/header-menu"
 import { MobileMenu } from "@/components/mobile-menu"
-import { RebbeFilter } from "@/components/rebbe-filter"
-import EventTypeFilterComponent, { type EventTypeFilter } from "@/components/event-type-filter"
+import CombinedFilter, { type EventTypeFilter } from "@/components/combined-filter"
 import { timelineEvents, quotes } from "@/lib/timeline-data"
 
 export default function Home() {
@@ -133,17 +132,9 @@ export default function Home() {
     }
   }
 
-  const handleFilterChange = (filters: string[]) => {
-    setRebbeFilters(filters)
-    setCurrentIndex(0)
-    // Scroll to top when filter changes
-    setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: "smooth" })
-    }, 100)
-  }
-
-  const handleEventTypeFilterChange = (filters: EventTypeFilter[]) => {
-    setEventTypeFilters(filters)
+  const handleFilterChange = (rebbeFilters: string[], eventTypeFilters: EventTypeFilter[]) => {
+    setRebbeFilters(rebbeFilters)
+    setEventTypeFilters(eventTypeFilters)
     setCurrentIndex(0)
     // Scroll to top when filter changes
     setTimeout(() => {
@@ -177,7 +168,7 @@ export default function Home() {
 
               {/* Right Side - Desktop */}
               <div className="hidden md:flex items-center gap-2 sm:gap-3 flex-shrink-0">
-                <RebbeFilter onFilterChange={handleFilterChange} />
+                <CombinedFilter onRebbeFilterChange={(rebbeFilters) => handleFilterChange(rebbeFilters, eventTypeFilters)} onEventTypeFilterChange={(eventTypeFilters) => handleFilterChange(rebbeFilters, eventTypeFilters)} />
                 <HeaderMenu />
                 <DarkModeToggle />
               </div>
@@ -191,7 +182,7 @@ export default function Home() {
             
             {/* Mobile Filter */}
             <div className="md:hidden mt-2">
-              <RebbeFilter onFilterChange={handleFilterChange} />
+              <CombinedFilter onRebbeFilterChange={(rebbeFilters) => handleFilterChange(rebbeFilters, eventTypeFilters)} onEventTypeFilterChange={(eventTypeFilters) => handleFilterChange(rebbeFilters, eventTypeFilters)} />
             </div>
           </div>
         </div>
@@ -225,13 +216,6 @@ export default function Home() {
         <ProgressIndicator events={filteredEvents} currentIndex={currentIndex} />
 
         <ScrollQuote />
-
-        {/* Event Type Filter */}
-        <div className="fixed top-32 sm:top-24 left-0 right-0 z-40 px-3 sm:px-6 py-2">
-          <div className="max-w-7xl mx-auto">
-            <EventTypeFilterComponent onFilterChange={handleEventTypeFilterChange} />
-          </div>
-        </div>
 
         <div
           className={`h-screen ${isMobile ? "snap-y snap-mandatory overflow-y-scroll" : "snap-x snap-mandatory overflow-x-scroll overflow-y-hidden flex"}`}
