@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DetailedEventPageContent } from "@/components/detailed-event-page";
+import { Breadcrumb } from "@/components/breadcrumb";
 import {
   getDetailedEventById,
   getAllEventIds,
@@ -32,19 +33,27 @@ export async function generateMetadata({
     };
   }
 
+  const description = event.shortDescription || event.background.substring(0, 155) + "...";
+  const baseUrl = "https://chabad-timeline.vercel.app";
+  const canonicalUrl = `${baseUrl}/event/${eventId}`;
+
   return {
     title: `${event.title} | Chabad Timeline`,
-    description: event.shortDescription || event.background.substring(0, 155) + "...",
-    keywords: ["Chabad history", "Jewish history", event.title],
+    description: description,
+    keywords: ["Chabad history", "Jewish history", "Chabad-Lubavitch", event.title],
+    authors: [{ name: "Chabad Timeline" }],
     openGraph: {
-      title: event.title,
-      description: event.shortDescription || event.background.substring(0, 200),
+      title: `${event.title} | Chabad Timeline`,
+      description: description,
       type: "article",
+      url: canonicalUrl,
+      authors: ["Chabad Timeline"],
     },
     twitter: {
       card: "summary_large_image",
       title: event.title,
-      description: event.shortDescription || event.background.substring(0, 200),
+      description: description,
+      creator: "@ChabadTimeline",
     },
   };
 }
@@ -57,5 +66,10 @@ export default async function EventPage({ params }: PageProps) {
     notFound();
   }
 
-  return <DetailedEventPageContent event={event} />;
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-8">
+      <Breadcrumb items={[{ label: event.title, href: `/event/${eventId}` }]} />
+      <DetailedEventPageContent event={event} />
+    </div>
+  );
 }
