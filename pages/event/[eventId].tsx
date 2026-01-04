@@ -1,16 +1,29 @@
 import { GetStaticPaths, GetStaticProps } from "next";
-import { DetailedEventPageContent } from "../../components/detailed-event-page";
-import { getDetailedEventById, getAllEventIds } from "../../lib/detailed-events-data";
+import Link from "next/link";
 
-interface PageProps {
-  event: any;
+interface Event {
+  eventId: string;
+  title: string;
+  year: string;
+  hebrewDate: string;
+  description: string;
+  location: string;
+  image: string;
 }
 
+interface PageProps {
+  event: Event;
+}
+
+// Import timeline events directly
+const timelineEvents: Event[] = require("../../lib/timeline-data").timelineEvents;
+
 export const getStaticPaths: GetStaticPaths = async () => {
-  const ids = getAllEventIds();
-  const paths = ids.map((id) => ({
-    params: { eventId: id },
-  }));
+  const paths = timelineEvents
+    .filter((e: any) => e.eventId)
+    .map((e: any) => ({
+      params: { eventId: e.eventId },
+    }));
   
   return {
     paths,
@@ -20,7 +33,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
   const eventId = params?.eventId as string;
-  const event = getDetailedEventById(eventId);
+  const event = timelineEvents.find((e: any) => e.eventId === eventId);
 
   if (!event) {
     return {
@@ -37,5 +50,27 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 };
 
 export default function EventPage({ event }: PageProps) {
-  return <DetailedEventPageContent event={event} />;
+  return (
+    <div style={{ minHeight: "100vh", background: "#000", color: "#fff", padding: "40px 20px" }}>
+      <div style={{ maxWidth: "800px", margin: "0 auto" }}>
+        <Link href="/">
+          <a style={{ color: "#0ea5e9", textDecoration: "underline", marginBottom: "20px", display: "inline-block" }}>
+            ← Back to Timeline
+          </a>
+        </Link>
+        
+        <h1 style={{ fontSize: "48px", marginBottom: "20px", fontWeight: "bold" }}>{event.title}</h1>
+        
+        <div style={{ fontSize: "14px", color: "#888", marginBottom: "40px" }}>
+          <p><strong>Year:</strong> {event.year}</p>
+          <p><strong>Hebrew Date:</strong> {event.hebrewDate}</p>
+          <p><strong>Location:</strong> {event.location}</p>
+        </div>
+        
+        <div style={{ fontSize: "18px", lineHeight: "1.8" }}>
+          <p>{event.description}</p>
+        </div>
+      </div>
+    </div>
+  );
 }
