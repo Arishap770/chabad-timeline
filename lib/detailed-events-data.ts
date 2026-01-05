@@ -906,7 +906,7 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     seferHaToldos: [],
     seferHaSichos: [],
     hayomYom: [
-      `Birth of R. Shalom Dovber in the year which the Tzemach Tzedek termed Kitra ("crown") - 5621 (1860). He was named for the Mitteler Rebbe2 and half the name of the Tzemach Tzedek's father. Every year my father delivered a maamar on his birthday, but he did so secretly except when it coincided with Shabbat. On his last birthday here on earth he said the maamar Natata lirei'echa neiss... When he concluded he said to me, "on one's birthday he should say Chassidus. May G‑d give you a gift that you may say Chassidus on your birthday, but it should be with kindness and mercy." It took seven years for this to happen.`,
+      `Birth of R. Shalom Dovber in the year which the Tzemach Tzedek termed Kitra ("crown") - 5621 (1860). He was named for the Mitteler Rebbe and half the name of the Tzemach Tzedek's father. Every year my father delivered a maamar on his birthday, but he did so secretly except when it coincided with Shabbat. On his last birthday here on earth he said the maamar Natata lirei'echa neiss... When he concluded he said to me, "on one's birthday he should say Chassidus. May G‑d give you a gift that you may say Chassidus on your birthday, but it should be with kindness and mercy." It took seven years for this to happen.`,
     ],
     customs: {
       tachnun: true,
