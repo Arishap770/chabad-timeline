@@ -922,12 +922,12 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     id: "passing-tzemach-tzedek",
     title: "Passing of the Tzemach Tzedek",
     hebrewDate: "13 Nisan 5626",
-    secularDate: "April 1866",
+    secularDate: "29 March 1866",
     chabadYear: "5626 - Chabad Year 121",
     location: "Lubavitch, Russia",
     shortDescription: "Passing of Rabbi Menachem Mendel Schneersohn, the Tzemach Tzedek, third Lubavitcher Rebbe. He was known for his exceptional Torah scholarship and authored thousands of responsa and Chassidic discourses.",
     background: "The Tzemach Tzedek's long nesius from 1829 to 1866 was marked by extraordinary Torah scholarship and leadership during a period of significant change in Jewish Eastern Europe. He was consulted on matters of Jewish law from communities across the Russian Empire and beyond. His forty-year leadership expanded Chabad's influence and deepened its teachings, producing some of the most profound Chassidic discourse in Chabad history.",
-    whatHappened: "On 13 Nisan 5626 (April 1866), Rabbi Menachem Mendel Schneersohn, the Tzemach Tzedek, passed away at an advanced age. His passing marked the end of an era of exceptional Torah scholarship. He left behind a vast legacy of writings, including hundreds of responsa addressing Halachic questions from Jewish communities worldwide, as well as profound Chassidic discourses that would influence Chabad for generations.",
+    whatHappened: "On 13 Nisan 5626 (1866), Rabbi Menachem Mendel Schneersohn, the Tzemach Tzedek, passed away at an advanced age. His passing marked the end of an era of exceptional Torah scholarship. He left behind a vast legacy of writings, including hundreds of responsa addressing Halachic questions from Jewish communities worldwide, as well as profound Chassidic discourses that would influence Chabad for generations.",
     aftermathImpact: "The Tzemach Tzedek's passing left a significant void in Chabad leadership, filled by his son Rabbi Shmuel Schneersohn, the Rebbe Maharash. The Tzemach Tzedek's prolific writings—particularly his Teshuvos (responsa) and Chassidic teachings—became foundational texts for Chabad study and remain authoritative sources in Jewish law and philosophy. His approach to combining rigorous halakhic analysis with deep Chassidic insights established a model that would characterize Chabad leadership for generations. His descendants continued his legacy of scholarship, with his grandson, the Rebbe Rashab, establishing the systematic Chabad education that he pioneered.",
     sichos: [],
     maamarim: [],
@@ -936,18 +936,12 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     seferHaToldos: [],
     seferHaSichos: [],
     hayomYom: [
-      "The Tzemach Tzedek taught that true understanding comes from integrating revealed Torah with inner mystical wisdom, creating a complete picture of divine truth.",
+      `Yahrzeit of the Rebbe Tzemach Tzedek. He passed away in the year 5626 (1866) in Lubavitch and was interred there. My grandfather related: At the age of 12 the Tzemach Tzedek began to write scholarly dissertations in the field of Talmud and halacha as well as in chassidic philosoph`,
     ],
     customs: {
       tachnun: false,
-      specialLearning: "Study of the Tzemach Tzedek's teachings and responsa",
     },
-    quotes: [
-      {
-        text: "The Tzemach Tzedek's brilliance encompassed both the vast ocean of Talmudic analysis and the depths of Kabbalistic mystery.",
-        source: "Chabad Sources",
-      },
-    ],
+    quotes: [],
     media: {
       niggunim: [{ name: "Niggun of the Tzemach Tzedek", file: "/tzemach-niggun.mp3" }],
       images: ["/tzemach-2.jpg"],
@@ -1050,12 +1044,7 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
       tachnun: true,
       specialLearning: "The Frierdiker Rebbe's teachings on preserving Judaism under persecution",
     },
-    quotes: [
-      {
-        text: "The Frierdiker Rebbe stood firm in his mission to preserve Torah even when faced with imprisonment and exile.",
-        source: "Chabad Historical Records",
-      },
-    ],
+    quotes: [],
     media: {
       niggunim: [{ name: "Niggun of the Frierdiker Rebbe", file: "/fried-niggun.mp3" }],
       images: ["/fried-rebbe.jpg"],
@@ -1066,12 +1055,12 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     id: "passing-rebbetzin-chana",
     title: "Yom Hilula of Rebbetzin Chana",
     hebrewDate: "6 Tishrei 5725",
-    secularDate: "October 1964",
+    secularDate: "12 September 1964",
     chabadYear: "5725 - Chabad Year 220",
     location: "Brooklyn, New York",
     shortDescription: "Passing of Rebbetzin Chana Schneerson, mother of the Seventh Lubavitcher Rebbe. A woman of deep faith and quiet heroism, she embodied the strength of Jewish motherhood.",
     background: "Rebbetzin Chana was born in 1880 and grew up in the Chabad world as the daughter of Rabbi Shmuel Schneersohn (the Rebbe Maharash). She was married to Rabbi Levi Yitzchak Schneerson, a renowned Kabbalist and Chief Rabbi of Yekaterinoslav (Dnepropetrovsk), Ukraine. Throughout her life, she witnessed significant events in Jewish and world history, from the Russian Revolution to World War II to the establishment of the State of Israel.",
-    whatHappened: "On 6 Tishrei 5725 (October 1964), Rebbetzin Chana Schneerson passed away in Brooklyn, New York, at the age of 84. She had been living in America since 1946, after escaping the Soviet Union where her husband, Rabbi Levi Yitzchak, had suffered greatly for his efforts to preserve Torah life. Her passing was mourned throughout the Jewish world, as she represented a generation of Jewish women whose faith sustained their families through unprecedented persecution.",
+    whatHappened: "On 6 Tishrei 5725 (1964), Rebbetzin Chana Schneerson passed away in Brooklyn, New York, at the age of 84. She had been living in America since 1946, after escaping the Soviet Union where her husband, Rabbi Levi Yitzchak, had suffered greatly for his efforts to preserve Torah life. Her passing was mourned throughout the Jewish world, as she represented a generation of Jewish women whose faith sustained their families through unprecedented persecution.",
     aftermathImpact: "Rebbetzin Chana's life exemplified the strength and resilience of Jewish women in the face of tyranny. The Rebbe honored her memory through numerous teachings and discourses devoted to her legacy and her role in his upbringing. He spoke of her tremendous faith, her devoted service to her family and the Jewish people, and her enduring commitment to Torah values even during the darkest times. The Rebbe's published collections, such as 'Likkutei Sichos,' contain many references to teachings and stories from his mother, showing how profoundly her influence shaped his worldview. Rebbetzin Chana's memory lives on as a model of maternal devotion, faith in divine providence, and uncompromising commitment to Jewish tradition.",
     sichos: [],
     maamarim: [],
@@ -1080,18 +1069,12 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     seferHaToldos: [],
     seferHaSichos: [],
     hayomYom: [
-      "The Rebbe spoke frequently of his mother's tremendous faith and her role in sustaining Jewish life during times of persecution and exile.",
+      `A résumé of the third method: U - V'ahavta..., "Love your fellow as yourself." The Alter Rebbe taught that this love is an instrument, a means to "Love the Eternal your G‑d." This is explained in the statement, "Whoever is pleasing to man is pleasing to G‑d." This service of teshuva stems from goodness of hear`,
     ],
     customs: {
-      tachnun: true,
-      specialLearning: "The Rebbe's teachings about his mother and her legacy",
+      tachnun: false,
     },
-    quotes: [
-      {
-        text: "Rebbetzin Chana embodied the strength and faith of Jewish motherhood, sustaining her family and community through the darkest hours.",
-        source: "The Rebbe's Teachings",
-      },
-    ],
+    quotes: [],
     media: {
       niggunim: [],
       images: ["/reb-chana.webp"],
@@ -1102,12 +1085,12 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     id: "mivtza-tefillin",
     title: "The Rebbe Launches Mivtza Tefillin",
     hebrewDate: "28 Iyar 5727",
-    secularDate: "June 1967",
+    secularDate: "7 June 1967",
     chabadYear: "5727 - Chabad Year 222",
     location: "Brooklyn, New York",
     shortDescription: "The Rebbe launches Mivtza Tefillin during the Six-Day War, encouraging Jews worldwide to put on tefillin daily. This marked the beginning of the Rebbe's revolutionary global Mivtzoim campaigns.",
     background: "In the 1960s, the Jewish world was experiencing rapid secularization and assimilation. Many Jews, particularly young people, were drifting away from Jewish practice. Simultaneously, the Six-Day War in 1967 created a moment of global awareness of Israel and Jewish identity. The Rebbe recognized this moment as an opportunity to inspire Jews everywhere to strengthen their connection to Torah and mitzvos through concrete, achievable actions.",
-    whatHappened: "On 28 Iyar 5727 (June 1967), in response to the Six-Day War, the Rebbe launched Mivtza Tefillin—a campaign encouraging every Jewish male to put on tefillin daily. The Rebbe sent Chabad emissaries into the streets with portable tefillin, approaching Jewish men and encouraging them to perform this mitzvah. The Rebbe explained that tefillin, which are placed on the head and arm, symbolize bringing divine consciousness into daily life and action.",
+    whatHappened: "On 28 Iyar 5727 (1967), in response to the Six-Day War, the Rebbe launched Mivtza Tefillin—a campaign encouraging every Jewish male to put on tefillin daily. The Rebbe sent Chabad emissaries into the streets with portable tefillin, approaching Jewish men and encouraging them to perform this mitzvah. The Rebbe explained that tefillin, which are placed on the head and arm, symbolize bringing divine consciousness into daily life and action.",
     aftermathImpact: "Mivtza Tefillin became the first of many Mivtzoim campaigns initiated by the Rebbe, marking a turning point in Chabad's approach to Jewish outreach. Rather than waiting for people to come to Chabad centers, the Rebbe sent Chabad members into the community to meet Jews where they were and inspire them to reconnect with their heritage through specific mitzvos. Subsequent Mivtzoim included Mivtza Tzitzit (fringes), Mivtza Mezuzah (doorpost scrolls), and many others. These campaigns transformed Chabad from a movement centered on scholarly study into a dynamic force of Jewish outreach and education. The Mivtzoim approach proved remarkably effective, touching the lives of millions of Jews worldwide and strengthening Jewish identity and practice across all demographics. Today, over fifty years later, Chabad shluchim continue the Rebbe's Mivtzoim campaigns, adapting them for contemporary contexts while maintaining the core vision of bringing every Jew closer to Torah and mitzvos.",
     sichos: [],
     maamarim: [],
@@ -1116,7 +1099,7 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     seferHaToldos: [],
     seferHaSichos: [],
     hayomYom: [
-      "The Rebbe taught that tefillin represent binding one's mind and heart to G-d, and putting them on daily strengthens this connection.",
+      `In one of the nighttime visions in which the Tzemach Tzedek saw [his maternal grandfather,] the Alter Rebbe, within thirty days of the latter’s passing, [the Alter Rebbe] delivered a maamar [based on the teaching of the mishnah], “The world stands on three things….” After delivering the maamar, the Alter Rebbe [quoted and interpreted a Talmudic teaching]: “‘When a man gives seed first, a female is conceived.’ This alludes to your mother. ‘When a woman gives seed first, a male is conceived.’ This refers to you.”`,
     ],
     customs: {
       tachnun: true,
@@ -1124,7 +1107,7 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     },
     quotes: [
       {
-        text: "Mivtza Tefillin was not just about the mitzvah itself, but about inspiring every Jew to take responsibility for strengthening Jewish life.",
+        text: "You have the great obligation and merit to assist them. When you learn one more possuk in Torah, fulfil one more mitzvah...and...influence your relatives, friends and family to do the same... This will save every Jewish person wherever he is from his hardships, and will bring Hashem’s brachos in extraordinary measure, salvation and success.",
         source: "The Rebbe",
       },
     ],
