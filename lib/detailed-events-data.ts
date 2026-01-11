@@ -18,6 +18,7 @@ export interface DetailedEvent {
   hayomYom: string[];
   customs: {
     tachnun?: boolean;
+    tachnunReason?: string;
     kiddush?: boolean;
     tehillim?: boolean;
     farbrengen?: boolean;
@@ -61,6 +62,7 @@ export const detailedEvents: DetailedEvent[] = [
     ],
     customs: {
       tachnun: false,
+      tachnunReason: "Birthday of the Alter Rebbe - a day of celebration and joy in Chabad",
       specialLearning: "Study of Tanya and Likutei Sichos on the Alter Rebbe",
     },
     quotes: [
@@ -138,6 +140,7 @@ export const detailedEvents: DetailedEvent[] = [
     ],
     customs: {
       tachnun: false,
+      tachnunReason: "Founding of Tomchei Temimim yeshiva - a significant educational milestone",
       specialLearning: "The Rebbeim's teachings on education and Chassidic philosophy",
     },
     quotes: [
@@ -209,6 +212,7 @@ sichos: [],
     ],
     customs: {
       tachnun: false,
+      tachnunReason: "Day of liberation and redemption - the Frierdiker Rebbe was released from imprisonment",
     },
     quotes: [
       {
@@ -242,6 +246,7 @@ sichos: [],
     hayomYom: ["Birkat Hamazon is said over a cup of wine even without ten (people having dined together). The cup is held in the palm of the hand, the fingers extending upward. Hold the cup from Rabossai mir velen benchen1 until after the third b'racha, when it is placed on the table. In one of my father's sichot, he explained a subject, of which this is the core: There are tzadik, yashar, tamim and chassid. Tzadik is so called regarding his fulfillment of the positive mitzvot, thereby eliciting revelations inherent in the creative order. Yashar is so called regarding his fulfillment of the negative mitzvot - which draws forth revelations beyond the creative order. Tamim, (man of) earnestness elicits revelations (from a level of G‑dliness at which) 'the taste of the tree and its fruit is the same' - the co-joining of the Encompassing (soveiv) and Permeating (memalei) modes of Divine influence. Highest of all is Chassid, and here there are three levels: (a) Worldly affairs do not disturb or distract him. Every individual can, and every individual must, attain this level. (b) All his affairs 'are G‑dliness.' Though this level 'is not distant from you etc.,' it is still not within everyone's reach. (c) The level described in Tikunei Zohar, 'Who is a chassid? He who conducts himself with benevolence towards his Creator - towards His nest1 - which means that he seeks to unite the Holy One blessed be He, and His Shechina within those who dwell in the lower worlds - not merely to quench the thirst of his own soul; as explained in Tanya.'"],
     customs: {
       tachnun: false,
+      tachnunReason: "Marriage anniversary - a joyous occasion in Jewish life",
     },
     quotes: [
       {
@@ -340,7 +345,8 @@ sichos: [],
       "In Torah Ohr, essay beginning with the words Lemaan Tihiyeh, at the end of the section beginning amnam the words lo yishbot yomam milirot should be amended to lo yishbot yomam valaylah milirtzot. (These corrections have since been made in the standard printed editions —ed.) When my grandmother, Rebbetzin Rivka, was eighteen (in 5611, 1851) she fell ill and the physician ordered her to eat immediately upon awakening. She, however, did not wish to eat before davening; so she davened very early, then ate breakfast. When her father-in-law, the Tzemach Tzedek, learned of this he said to her: 'A Jew must be healthy and strong. The Torah says about mitzvot, 'Live in them,' meaning bring vitality into the mitzvot. To be able to infuse mitzvot with vitality, one must be strong and joyful.' Then he concluded: 'You should not be without food. Better to eat for the sake of davening rather than to daven for the sake of eating;' he then blessed her with long life. [She was born in 5593 (1833) and passed away on Sh'vat 10, 5674 (1914)]. My father told this teaching of the Tzemach Tzedek to someone at yechidus, adding: 'And this must be done with joy.'"
     ],
     customs: {
-      tachnun: true,
+      tachnun: false,
+      tachnunReason: "Yom Hilula (anniversary of passing) of the Frierdiker Rebbe - a day of tribute to his memory and leadership",
     },
     quotes: [
       {
@@ -376,6 +382,7 @@ sichos: [],
     ],
     customs: {
       tachnun: false,
+      tachnunReason: "Formal acceptance of the nesius - a day of celebration and the beginning of a new era of leadership",
       kiddush: false,
       tehillim: false,
       farbrengen: false,
@@ -414,7 +421,7 @@ sichos: [],
     background: "Following the passing of the Frierdiker Rebbe in 5710, a dispute arose regarding a large portion of the Chabad library, consisting of rare manuscripts, seforim, and writings collected by the Rebbeim over generations. A relative of the Frierdiker Rebbe claimed personal ownership of these sacred texts, leading to a prolonged legal battle in secular court. The Rebbe viewed the case not merely as a legal matter, but as a fundamental question of whether Torah is private property or belongs to the Jewish people and the Chabad movement as a whole.",
     whatHappened: "On 5 Teves 5747 (January 6, 1987), the U.S. District Court ruled decisively that the seforim belong to Agudas Chasidei Chabad, the official organization of the Chabad-Lubavitch movement. The Rebbe expressed deep satisfaction with the ruling, referring to it as Didan Notzach and encouraging widespread celebration. In response, Chassidim around the world marked the day with farbrengens, dancing, and a renewed emphasis on purchasing, learning, and expanding Torah libraries, especially the Rebbe’s call to strengthen personal and communal seforim collections.",
     aftermathImpact: "Hei Teves became an annual Chabad yom tov symbolizing the victory of Torah, the collective ownership of sacred knowledge, and the responsibility to spread learning. The Rebbe emphasized that the true continuation of Didan Notzach lies in increasing Torah study, printing seforim, and establishing Jewish libraries everywhere. To this day, Chabad communities commemorate Hei Teves with farbrengens, book fairs, and renewed commitments to Torah learning, reinforcing the idea that Torah is living, eternal, and belongs to all of Am Yisrael.",
-    sichos: [],
+    sichos: [`משיחות ש"פ ויגש, ה' טבת תנש"א`, `השלמות לשיחת ש"פ ויגש, ה' טבת תנש"א`, `שיחת אור ליום ה' פר' ויגש, ה' טבת תשנ"ב`],
     maamarim: [],
     igros: [],
     historicalDocuments: [],
@@ -455,6 +462,7 @@ sichos: [],
     ],
     customs: {
       tachnun: false,
+      tachnunReason: "Yom Hilula of the Lubavitcher Rebbe - a day to commemorate his extraordinary life and continue his mission",
     },
     quotes: [],
     media: {
@@ -469,7 +477,7 @@ sichos: [],
     hebrewDate: "9 Kislev 5534",
     secularDate: "November 3 1773",
     chabadYear: "Chabad Year 29 (5534)",
-    location: "Liozna, Russia",
+    location: "Liozna, Belarus",
     shortDescription: "Birth of Rabbi DovBer Schneuri, the Mitteler Rebbe, second Rebbe of Chabad and son of Rabbi Shneur Zalman of Liadi.",
     background: "During the early years of Chabad Chassidus, the Alter Rebbe was laying the groundwork for a new approach to divine service—one that emphasized intellectual comprehension as a path to inner transformation. This period was marked by both rapid spiritual growth and strong opposition, requiring clarity, precision, and depth in the articulation of Chassidic ideas. As Chabad began to attract a growing circle of devoted chassidim, there emerged a need for leaders who could not only innovate but also elaborate, explain, and firmly establish these teachings in a way that would endure across generations.",
     whatHappened: "On 9 Kislev 5534, Rabbi Dovber Schneuri was born in Liozna to Rabbi Shneur Zalman of Liadi and his wife. From a young age, he demonstrated exceptional intellectual ability and emotional sensitivity, along with an intense drive to understand the teachings of Chassidus thoroughly. Educated directly by his father, he developed a unique style of teaching characterized by detailed explanation and systematic analysis, which became his defining contribution to the movement.",
@@ -483,6 +491,7 @@ sichos: [],
     hayomYom: ["The birthday of the Mitteler Rebbe in 5534 (1773) and the anniversary of his passing in 5588 (1827). His resting place is in Niezhin. On 9 Kislev, 5554 (1793), the Alter Rebbe delivered a maamar that was [later to appear as] part of chapter 53 of Tanya, which discusses the First Beis HaMikdash. On the following day he taught Chassidus again, concluding [what later constituted] the end of that chapter [and the entire book]. For the 53 chapters of Sefer shel Beinonim (the first part of Tanya)were constructed from the maamarim he delivered from Rosh HaShanah, 5550 (1789) until 10 Kislev, 5554 (1793), which include selected words of counsel from earlier years"],
     customs: {
       tachnun: false,
+      tachnunReason: "Birthday of the Mitteler Rebbe - second Rebbe of Chabad and father of Chassidic intellectual thought",
       specialLearning: "Study teachings of the Mitteler Rebbe",
     },
     quotes: [
@@ -503,7 +512,7 @@ sichos: [],
     hebrewDate: "18 Elul 5549",
     secularDate: "September 9 1789",
     chabadYear: "Chabad Year 45 (5549)",
-    location: "Liozna, Russia",
+    location: "Liozna, Belarus",
     shortDescription: "Birth of Rabbi Menachem Mendel Schneersohn, the Tzemach Tzedek, the third Lubavitcher Rebbe.",
     background: "By the late eighteenth century, Chabad Chassidus had moved beyond its initial founding stage and was becoming a firmly rooted movement with an expanding network of followers. The Alter Rebbe had already established the intellectual foundations of Chabad, while the next generation would face the responsibility of preserving unity, clarifying leadership, and responding to increasing legal, political, and communal pressures. This era required leaders capable not only of spiritual depth, but also of legal expertise, organizational strength, and the ability to guide communities through complex social realities.",
     whatHappened: "On 18 Elul 5549, Rabbi Menachem Mendel Schneersohn was born in Liozna into the central family of Chabad leadership. From a young age, he demonstrated exceptional ability in both Jewish law and Chassidic thought, and he was educated directly by his grandfather, the Alter Rebbe. His upbringing combined rigorous legal study with deep engagement in Chassidus, preparing him for a future role that would demand both scholarly authority and spiritual leadership.",
@@ -518,6 +527,7 @@ sichos: [],
       "A teaching delivered by the Baal Shem Tov after the Kabbalas Shabbos service on the eve of Shabbos Parshas [Ki] Savo, on Chai Elul, 5652 (1892): When you attain a will [to do G‑d's bidding], your task is to anchor this spiritual aspiration in a settled manner. You will draw down lights into vessels. A Jew must realize that whenever he goes from one place to another, he is being led from Above, with the intent to make G‑dliness known in that place."],
     customs: {
       tachnun: false,
+      tachnunReason: "Birthday of the Tzemach Tzedek - a day of celebration",
       specialLearning: "teachings of the Tzemach Tzedek",
       kapota: false,
     },
@@ -618,6 +628,7 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     hayomYom: [],
     customs: {
       tachnun: false,
+      tachnunReason: "Yahrzeit (passing) of the Alter Rebbe - founder of Chabad Chassidus",
       specialLearning: "Tanya and Alter Rebbe's teachings",
     },
     quotes: [
@@ -652,6 +663,7 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     hayomYom: ["[On Shabbos Mevarchim,] it is our custom to recite the entire Book of Tehillim early in the morning and to hold a farbrengen on that day. The haftarah [for Parshas Shmos] begins Haba’im yashresh Yaakov (Yeshayahu 27:6-13, 28:1-13,29:22-23). From a talk of my revered father, the Rebbe [Rashab]: The [historical] Exodus from Egypt [foreshadows every individual’s personal] departure from limits and boundaries. [Beyond this,] Chassidus [enables us] to free ourselves from the limits and boundaries of this [material] world. There is a difference between these two [spiritual thrusts]. A [personal, spiritual] “exodus from Egypt” in its usual sense involves shattering [worldliness] and abandoning it. For this reason, the Jews left Egypt. In contrast,undergoing a [personal, spiritual] “exodus from Egypt” in the chassidic sense involvesrefining (beirur) and rectifying (tikkun) — liberating oneself from the limits and boundaries of the world, while remaining in the world. In other words, while being involved in this world, one ought to constantly aspire to be outside its bounds. One must remove the confinements and restraints and perceive the truth — that the world itself is in fact good, for after all, this is what G‑d willed. And this perception may be attained through the spiritual labors prescribed by Chassidus."],
     customs: {
       tachnun: false,
+      tachnunReason: "Mitteler Rebbe's acceptance of leadership - a day of new era in Chabad history",
       specialLearning: "Teachings of the Mitteler Rebbe",
     },
     quotes: [],
@@ -740,6 +752,7 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     hayomYom: ["My revered father, the Rebbe [Rashab], did not look favorably on the practice of taking a haircut [at the conclusion of the period of the Omer] during the [Three] Days of Preparation preceding Shavuos, i.e., before the eve of the festival. Whoever analyzes the approach of Tosafos (Shabbos 89a; s.v. Torah) understands that Shavuosis a unique time of Divine favor. At that time [in the Heavenly Court] G‑d disconcerts the Accuser of the Jewish people, just as He confuses him when the shofar is sounded on Rosh HaShanah and Yom Kippur."],
     customs: {
       tachnun: false,
+      tachnunReason: "Nesius (leadership) of the Tzemach Tzedek - day of his formal acceptance of Chabad leadership",
     },
     quotes: [],
     media: {
@@ -768,6 +781,7 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     hayomYom: ["The birthday of my revered grandfather, the Rebbe [Maharash], in the year 5593 (1833). Once, when he was seven years old, [his father] the Tzemach Tzedek tested him in his studies. My grandfather answered so well that his teacher became exuberant. Unable to contain himself, he turned to the Tzemach Tzedek: “Ah! What do you say? Isn’t he doing well!” The Tzemach Tzedek replied: “What is there to be so excited about when Tiferes shebeTiferes does well…?”"],
     customs: {
       tachnun: false,
+      tachnunReason: "Birthday of the Rebbe Maharash - fourth Rebbe of Chabad",
     },
     quotes: [],
     media: {
@@ -796,6 +810,7 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     hayomYom: [],
     customs: {
       tachnun: false,
+      tachnunReason: "Wedding of the Tzemach Tzedek - a joyous occasion for Chabad",
     },
     quotes: [],
     media: {
@@ -945,6 +960,40 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     media: {
       niggunim: [{ name: "Niggun of the Tzemach Tzedek", file: "/tzemach-niggun.mp3" }],
       images: ["/tzemach-2.jpg"],
+      videos: [],
+    },
+  },
+  {
+    id: "maharash-nesius-begins",
+    title: "Rebbe Maharash's Nesius Begins",
+    hebrewDate: "1 Nisan 5626",
+    secularDate: "March 1866",
+    chabadYear: "5626 - Chabad Year 121",
+    location: "Lubavitch, Russia",
+    shortDescription: "On 1 Nisan 5626, Rabbi Shmuel Schneersohn, known as the Rebbe Maharash, formally assumed leadership of Chabad-Lubavitch following the passing of his father, the Tzemach Tzedek. His nesius introduced a distinctive philosophy centered on direct confrontation of obstacles rather than circumvention.",
+    background: "The Rebbe Maharash's nesius began during a period of significant challenge for Russian Jewry. The Tzemach Tzedek's passing left Chabad without its foundational leader. Rabbi Shmuel had been carefully educated by his father and had demonstrated both intellectual brilliance and spiritual depth. Unlike his father's approach of careful navigation and accommodation, the Maharash possessed a bold, direct temperament suited to facing the mounting pressures of Russian government restrictions and modernization.",
+    whatHappened: "Following the Tzemach Tzedek's passing, Rabbi Shmuel Schneersohn formally accepted the nesius of Chabad-Lubavitch. He immediately began leading the community with a distinctive approach that came to be encapsulated in the phrase 'L'chatchila ariber'—literally, 'jump over the obstacle from the start.' Rather than seeking workarounds or accommodations with hostile forces, he advocated for bold, direct action to strengthen Torah and Jewish practice.",
+    aftermathImpact: "The Maharash's nesius, lasting from 1866 to 1882, profoundly shaped Chabad's character. His philosophy of direct confrontation became foundational to Chabad's approach to adversity. This mindset influenced all subsequent Rebbeim in their response to persecution, including Soviet communism and the Holocaust. Rather than compromising with external threats, Chabad doubled down on its mission to spread Torah and strengthen Jewish life. The Maharash's sixteen-year leadership established a model of courageous leadership that resonates through Chabad to the present day.",
+    sichos: [],
+    maamarim: [],
+    igros: [],
+    historicalDocuments: [],
+    seferHaToldos: [],
+    seferHaSichos: [],
+    hayomYom: ["The Rebbe Maharash taught: 'L'chatchila ariber'—one should overcome obstacles head-on rather than seek to avoid or circumvent them."],
+    customs: {
+      tachnun: false,
+      tachnunReason: "Rebbe Maharash's assumption of nesius - beginning of his leadership",
+    },
+    quotes: [
+      {
+        text: "L'chatchila ariber—jump over the obstacle directly from the start, rather than going around it.",
+        source: "The Rebbe Maharash",
+      },
+    ],
+    media: {
+      niggunim: [{ name: "Niggun of the Rebbe Maharash", file: "/maharash-niggun.mp3" }],
+      images: ["/maharash-2.jpg"],
       videos: [],
     },
   },

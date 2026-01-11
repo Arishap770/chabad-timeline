@@ -15,15 +15,7 @@ export const locationCoordinates: Record<string, LocationCoord> = {
     events: [
       { title: "Birth of the Alter Rebbe", eventId: "birth-of-alter-rebbe" },
       { title: "Birth of the Mitteler Rebbe" },
-    ],
-    image: "/liozna.jpg",
-  },
-  "Liozna, Russia": {
-    name: "Liozna, Russia",
-    lat: 54.3333,
-    lng: 27.1667,
-    events: [
-      { title: "Alter Rebbe's Life in Liozna", eventId: "birth-of-alter-rebbe" },
+      { title: "Alter Rebbe's Life in Liozna" },
       { title: "Mitteler Rebbe's Early Years" },
     ],
     image: "/liozna.jpg",

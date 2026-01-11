@@ -378,8 +378,12 @@ export function DetailedEventPageContent({
                   </button>
                   {expandedCustoms === "tachnun" && (
                     <div className="px-4 py-3 bg-black border-t border-slate-800 text-slate-300 text-sm">
-                      The recitation of Tachnun is omitted on this day as a sign
-                      of celebration.
+                      <p className="mb-2">The recitation of Tachnun is omitted on this day.</p>
+                      {event.customs.tachnunReason && (
+                        <p className="text-slate-400 italic">
+                          <strong>Reason:</strong> {event.customs.tachnunReason}
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>

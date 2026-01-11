@@ -206,7 +206,7 @@ export default function CalendarPage() {
                 {eventsByDate[selectedDate].map((event, idx) => (
                   <Link 
                     key={idx} 
-                    href="/"
+                    href={event.eventId ? `/event/${event.eventId}` : "/"}
                     className="block bg-background rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow"
                   >
                     <div className="aspect-video relative">

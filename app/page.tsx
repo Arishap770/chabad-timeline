@@ -11,9 +11,9 @@ import { NavigationDots } from "@/components/navigation-dots"
 import { SearchBar } from "@/components/search-bar"
 import { DarkModeToggle } from "@/components/dark-mode-toggle"
 import { YearTimeline } from "@/components/year-timeline"
-import { ScrollQuote } from "@/components/scroll-quote"
 import { HeaderMenu } from "@/components/header-menu"
 import { MobileMenu } from "@/components/mobile-menu"
+import { ChabadCentersStat } from "@/components/chabad-centers-stat"
 import CombinedFilter, { type EventTypeFilter } from "@/components/combined-filter"
 import { timelineEvents, quotes } from "@/lib/timeline-data"
 
@@ -215,13 +215,11 @@ export default function Home() {
 
         <ProgressIndicator events={filteredEvents} currentIndex={currentIndex} />
 
-        <ScrollQuote />
-
         <div
           className={`h-screen ${isMobile ? "snap-y snap-mandatory overflow-y-scroll" : "snap-x snap-mandatory overflow-x-scroll overflow-y-hidden flex"}`}
           style={{ scrollSnapType: isMobile ? 'y mandatory' : 'x mandatory' }}
         >
-          {filteredEvents.map((event, index) => (
+          {filteredEvents.slice(0, -1).map((event, index) => (
             <div 
               key={index} 
               data-index={index} 
@@ -231,13 +229,20 @@ export default function Home() {
             >
               <TimelinePanel event={event} index={index} />
               {/* Quote Interlude between events */}
-              {index < filteredEvents.length - 1 && index % 2 === 1 && (
+              {index < filteredEvents.length - 2 && index % 2 === 1 && (
                 <QuoteInterlude quote={quotes[Math.floor(index / 2) % quotes.length]} />
               )}
             </div>
           ))}
+          <div 
+            data-index={filteredEvents.length - 1} 
+            id={`panel-wrapper-${filteredEvents.length - 1}`} 
+            className={`snap-start ${isMobile ? "w-screen" : "shrink-0 w-screen"}`}
+            style={{ position: 'relative', overflow: 'hidden' }}
+          >
+            <ChabadCentersStat title="Today - Chabad's Global Impact" isScrollPanel={true} />
+          </div>
         </div>
-
 
       </div>
   )

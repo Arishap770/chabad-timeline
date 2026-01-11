@@ -125,9 +125,9 @@ export function EventMap({ events }: EventMapProps) {
               e.title === event.title && e.year === event.year
             )
             
-            if (eventIndex !== -1) {
+            if (event.eventId) {
               const link = document.createElement("a")
-              link.href = `/?event=${eventIndex}`
+              link.href = `/event/${event.eventId}`
               link.textContent = event.title
               link.style.color = "#3b82f6"
               link.style.textDecoration = "underline"
