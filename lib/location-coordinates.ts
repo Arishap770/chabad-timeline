@@ -72,8 +72,8 @@ export const locationCoordinates: Record<string, LocationCoord> = {
     lng: 27.35,
     events: [{ title: "Rebbe Rashab Born" }],
   },
-  "Nikolayev, Russia": {
-    name: "Nikolayev, Russia",
+  "Nikolayev, Ukraine": {
+    name: "Nikolayev, Ukraine",
     lat: 46.975,
     lng: 31.9711,
     events: [{ title: "Rebbe Born", eventId: "birthday-of-rebbe" }],
