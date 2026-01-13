@@ -836,7 +836,7 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     historicalDocuments: [],
     seferHaToldos: [],
     seferHaSichos: [],
-    hayomYom: [],
+    hayomYom: [`A yahrzeit is commemorated on the date of a person’s passing even on the first anniversary, and even when the burial actually took place on a much later date. Once, in reply to a question asked by my revered grandfather, the Rebbe [Maharash], when he was about seven years old, [his father] the Tzemach Tzedek said: “[It is written that] ‘G‑d made man upright.’ The unique superiority of man that G‑d showed him in His kindness by making him walk upright lies in this — that even though he treads upon the earth, he sees the heavens. A four-legged creature, by contrast, sees only the earth.”`],
     customs: {
       tachnun: false,
       },
