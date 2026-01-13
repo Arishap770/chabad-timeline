@@ -45,7 +45,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/tzemach-born.jpg",
     location: "Liozna, Belarus",
     tags: ["Tzemach Tzedek"],
-    tachnun: false,
+    tachnun: true,
     eventId: "tzemach-tzedek-born",
     eventType: "birth",
   },
