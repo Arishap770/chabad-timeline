@@ -21,7 +21,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/alter-rebbe.jpg",
     location: "Liozna, Belarus",
     tags: ["Alter Rebbe"],
-    tachnun: false,
+    tachnun: true,
     eventId: "birth-of-alter-rebbe",
     eventType: "birth",
   },
