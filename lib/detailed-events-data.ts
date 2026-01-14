@@ -625,7 +625,7 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     historicalDocuments: [],
     seferHaToldos: [],
     seferHaSichos: [],
-    hayomYom: [],
+    hayomYom: [`[This date is the anniversary of] the passing of the Alter Rebbe in the village of Piena, on Motzaei Shabbos, Parshas Shmos, 5573 (1812). His resting place is in the township of Haditch. My revered grandfather, the Rebbe [Maharash], once asked [his father,] the Tzemach Tzedek: “What did our zeide want to achieve with the ways of Chassidus and [through the study of] Chassidus?” The Tzemach Tzedek answered: “[The goal of] the ways of Chassidus is that all chassidim should be like one family, [united] in love according to the Torah. Chassidus is vitality, bringing energy and light into everything, even into those things that are undesirable. We should recognize our own evil as it is, so that we can correct it.”`],
     customs: {
       tachnun: false,
       tachnunReason: "Yahrzeit (passing) of the Alter Rebbe - founder of Chabad Chassidus",
@@ -807,7 +807,7 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     historicalDocuments: [],
     seferHaToldos: [],
     seferHaSichos: [],
-    hayomYom: [],
+    hayomYom: [`“Behold, a ladder was standing on the ground.” Prayer is the ladder by means of which the soul is bound to G‑dliness. Though it “stands on the ground,” for prayer begins with a simple acknowledgment of G‑d, “its top reaches up to Heaven:” [it brings a person to] utter self-nullification (bittul atzmi). One arrives at this by first attaining an understanding of Pesukei DeZimra, the blessings that frame the Shema, and the Shema.`],
     customs: {
       tachnun: false,
       tachnunReason: "Wedding of the Tzemach Tzedek - a joyous occasion for Chabad",
@@ -864,7 +864,7 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     historicalDocuments: [],
     seferHaToldos: [],
     seferHaSichos: [],
-    hayomYom: [],
+    hayomYom: [`The published text of the Tzemach Tzedek’s Sefer HaChakirah, also called Derech Emunah, lacks many glosses. The Tzemach Tzedek composed it in connection with his journeys to Petersburg, where he was required to reply to several questions on these themes.`],
     customs: {
       tachnun: false,
     },
@@ -892,7 +892,7 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     historicalDocuments: [],
     seferHaToldos: [],
     seferHaSichos: [],
-    hayomYom: [],
+    hayomYom: [`A yahrzeit is commemorated on the date of a person’s passing even on the first anniversary, and even when the burial actually took place on a much later date Once, in reply to a question asked by my revered grandfather, the Rebbe [Maharash], when he was about seven years old, [his father] the Tzemach Tzedek said: “[It is written that] ‘G‑d made man upright.’ The unique superiority of man that G‑d showed him in His kindness by making him walk upright lies in this — that even though he treads upon the earth, he sees the heavens. A four-legged creature, by contrast, sees only the earth.”`],
     customs: {
       tachnun: false,
     },
