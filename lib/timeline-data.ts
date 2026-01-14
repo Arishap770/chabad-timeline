@@ -388,7 +388,7 @@ export const timelineEvents: TimelineEvent[] = [
     hebrewDate: "10 Shevat 5711",
     title: "The Rebbe Accepts the Nesius",
     description: "Rabbi Menachem Mendel Schneerson assumes leadership as the Seventh Lubavitcher Rebbe. His leadership would profoundly transform Chabad worldwide through outreach, education, and the global Mivtzoim campaigns.",
-    image: "/10-shvat.jpg",
+    image: "/10shavt2.jpg",
     location: "Brooklyn, New York",
     tags: ["Lubavitcher Rebbe"],
     tachnun: true,
