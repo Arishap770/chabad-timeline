@@ -103,7 +103,7 @@ export function TimelinePanel({ event, index }: TimelinePanelProps) {
 
                 {/* Tachanun Badge */}
                 {event.tachnun !== undefined && (
-                  <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                  <span className={`px-2 py-1 rounded-full text-xs md:text-sm font-medium ${
                     event.tachnun 
                       ? "bg-blue-100 text-blue-800" 
                       : "bg-red-100 text-red-800"
@@ -116,7 +116,7 @@ export function TimelinePanel({ event, index }: TimelinePanelProps) {
 
             {/* Learn More Button */}
             {event.eventId && (
-              <Link href={`/event/${event.eventId}`} className="mt-6 inline-block relative z-10 p-3">
+              <Link href={`/event/${event.eventId}`} className="mt-2 inline-block relative z-10 p-3">
                 <Button variant="default" className="group px-8 py-4 text-base font-semibold hover:shadow-lg">
                   Learn More
                   <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />

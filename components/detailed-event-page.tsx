@@ -625,7 +625,7 @@ export function DetailedEventPageContent({
         )}
 
         {/* Footer */}
-        <div className="border-t border-slate-800 pt-8 mt-12">
+        <div className="border-t border-slate-800 pt-8 mt-12 pb-32">
           <p className="text-center text-sm text-slate-400">
             Learn more about Chabad history and teachings on our timeline.
           </p>
@@ -646,6 +646,16 @@ export function DetailedEventPageContent({
           </div>
         </div>
       </main>
+
+      {/* Floating Fixed Button for Mobile - Always Accessible */}
+      <div className="fixed bottom-6 right-6 z-30 md:hidden">
+        <Link href="/">
+          <Button className="gap-2 bg-primary hover:bg-primary/90 rounded-full shadow-lg h-14 px-4">
+            <ArrowLeft className="w-4 h-4" />
+            Back
+          </Button>
+        </Link>
+      </div>
 
       {/* Share Modal */}
       <ShareCardModal 
