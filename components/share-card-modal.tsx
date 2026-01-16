@@ -1,10 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import { X, Download, Share2 } from "lucide-react"
+import { X, Download, Share2, Copy, MessageCircle, Heart } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import html2canvas from "html2canvas"
 import { DetailedEvent } from "@/lib/detailed-events-data"
+import { getShareCardImage } from "@/lib/share-cards-config"
 
 interface ShareCardModalProps {
   event: DetailedEvent
@@ -13,46 +13,70 @@ interface ShareCardModalProps {
 }
 
 export function ShareCardModal({ event, isOpen, onClose }: ShareCardModalProps) {
-  const [isGenerating, setIsGenerating] = useState(false)
+  const [copySuccess, setCopySuccess] = useState(false)
+  const [isDownloading, setIsDownloading] = useState(false)
 
   if (!isOpen) return null
 
-  const downloadCard = async () => {
-    setIsGenerating(true)
+  const eventUrl = typeof window !== "undefined" ? window.location.href : ""
+  const shareCardImage = getShareCardImage(event.id)
+  const eventTitle = event.title
+  const eventDescription = event.shortDescription
+  const shareMessage = `Check out this event from the Chabad Timeline: "${eventTitle}" - ${eventUrl}`
+
+  // Social share functions
+  const copyLink = () => {
+    navigator.clipboard.writeText(eventUrl).then(() => {
+      setCopySuccess(true)
+      setTimeout(() => setCopySuccess(false), 2000)
+    })
+  }
+
+  const downloadShareCard = async () => {
+    setIsDownloading(true)
     try {
-      const element = document.getElementById('share-card-content')
-      if (!element) return
-
-      const canvas = await html2canvas(element, {
-        scale: 2,
-        backgroundColor: '#0a0a0a',
-        logging: false,
-        useCORS: true,
-      })
-
       const link = document.createElement('a')
+      link.href = `/Share Pics/${shareCardImage}`
       link.download = `${event.title.replace(/\s+/g, '-')}.png`
-      link.href = canvas.toDataURL('image/png')
+      document.body.appendChild(link)
       link.click()
+      document.body.removeChild(link)
     } catch (error) {
-      console.error('Error generating card:', error)
+      console.error('Error downloading card:', error)
+      alert('Failed to download card')
     } finally {
-      setIsGenerating(false)
+      setIsDownloading(false)
     }
   }
 
-  const copyLink = () => {
-    const url = window.location.href
-    navigator.clipboard.writeText(url).then(() => {
-      alert('Link copied to clipboard!')
-    }).catch(() => {
-      alert('Failed to copy link')
-    })
+  const shareToWhatsApp = () => {
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`
+    window.open(whatsappUrl, '_blank')
+  }
+
+  const shareToMessages = () => {
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+      // iOS
+      window.location.href = `sms:?body=${encodeURIComponent(shareMessage)}`
+    } else if (/Android/.test(navigator.userAgent)) {
+      // Android
+      window.location.href = `sms:?body=${encodeURIComponent(shareMessage)}`
+    }
+  }
+
+  const shareVia = () => {
+    if (navigator.share) {
+      navigator.share({
+        title: eventTitle,
+        text: eventDescription,
+        url: eventUrl,
+      })
+    }
   }
 
   return (
     <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-      <div className="bg-background rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto relative">
+      <div className="bg-background rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto relative">
         {/* Close button */}
         <button
           onClick={onClose}
@@ -61,70 +85,82 @@ export function ShareCardModal({ event, isOpen, onClose }: ShareCardModalProps) 
           <X className="w-5 h-5" />
         </button>
 
-        {/* Card Preview */}
+        {/* Content */}
         <div className="p-8">
           <h2 className="text-2xl font-bold mb-6">Share This Event</h2>
           
-          <div 
-            id="share-card-content"
-            className="relative w-full aspect-[3/4] bg-gradient-to-br from-blue-950 via-purple-950 to-blue-900 rounded-lg overflow-hidden shadow-2xl"
-          >
-            {/* Event Image */}
-            <div className="relative h-[45%] overflow-hidden">
-              <img
-                src={event.media.images[0] || "/placeholder.svg"}
-                alt={event.title}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-blue-950/90" />
-            </div>
-
-            {/* Content */}
-            <div className="relative p-8 h-[55%] flex flex-col justify-between">
-              <div>
-                <div className="text-sm font-bold text-blue-300 mb-2">
-                  {event.hebrewDate}
-                </div>
-                <h3 className="text-3xl font-bold text-white mb-4 leading-tight">
-                  {event.title}
-                </h3>
-                
-                {event.quotes && event.quotes.length > 0 && (
-                  <blockquote className="text-lg text-gray-200 italic leading-relaxed">
-                    "{event.quotes[0].text.slice(0, 150)}{event.quotes[0].text.length > 150 ? '...' : ''}"
-                  </blockquote>
-                )}
-              </div>
-
-              {/* Footer */}
-              <div className="flex items-center justify-between mt-6 pt-6 border-t border-white/20">
-                <div className="text-sm text-gray-300">
-                  <div className="font-semibold">Chabad Timeline</div>
-                  <div className="text-xs">{event.hebrewDate}</div>
-                </div>
-                <img src="/chabad-timeline-logo-removebg-preview.png" alt="Logo" className="h-12 w-auto" />
-              </div>
-            </div>
+          {/* Card Preview */}
+          <div className="mb-8 rounded-lg overflow-hidden shadow-2xl">
+            <img
+              src={`/Share Pics/${shareCardImage}`}
+              alt={event.title}
+              className="w-full h-auto max-w-md mx-auto"
+            />
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex gap-3 mt-6">
-            <Button
-              onClick={downloadCard}
-              disabled={isGenerating}
-              className="flex-1"
-              variant="outline"
-            >
-              <Download className="w-4 h-4 mr-2" />
-              {isGenerating ? "Generating..." : "Download"}
-            </Button>
-            <Button
-              onClick={copyLink}
-              className="flex-1"
-            >
-              <Share2 className="w-4 h-4 mr-2" />
-              Share Link
-            </Button>
+          {/* Share Options Grid */}
+          <div className="space-y-6">
+            {/* Copy Link */}
+            <div>
+              <h3 className="text-sm font-semibold mb-3 text-slate-300">Copy Link</h3>
+              <Button
+                onClick={copyLink}
+                className="w-full"
+                variant={copySuccess ? "default" : "outline"}
+              >
+                <Copy className="w-4 h-4 mr-2" />
+                {copySuccess ? "Copied!" : "Copy Event Link"}
+              </Button>
+            </div>
+
+            {/* Download */}
+            <div>
+              <h3 className="text-sm font-semibold mb-3 text-slate-300">Download</h3>
+              <Button
+                onClick={downloadShareCard}
+                disabled={isDownloading}
+                className="w-full"
+                variant="outline"
+              >
+                <Download className="w-4 h-4 mr-2" />
+                {isDownloading ? "Downloading..." : "Download Share Card"}
+              </Button>
+            </div>
+
+            {/* Messaging Apps */}
+            <div>
+              <h3 className="text-sm font-semibold mb-3 text-slate-300">Send via Message</h3>
+              <div className="grid grid-cols-2 gap-3">
+                <Button
+                  onClick={shareToWhatsApp}
+                  className="bg-green-600 hover:bg-green-700"
+                >
+                  <MessageCircle className="w-4 h-4 mr-2" />
+                  WhatsApp
+                </Button>
+                <Button
+                  onClick={shareToMessages}
+                  className="bg-blue-500 hover:bg-blue-600"
+                >
+                  <MessageCircle className="w-4 h-4 mr-2" />
+                  Messages
+                </Button>
+              </div>
+            </div>
+
+            {/* Web Share API */}
+            {navigator.share && (
+              <div>
+                <h3 className="text-sm font-semibold mb-3 text-slate-300">More Options</h3>
+                <Button
+                  onClick={shareVia}
+                  className="bg-slate-700 hover:bg-slate-800 w-full"
+                >
+                  <Share2 className="w-4 h-4 mr-2" />
+                  Share via Device
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       </div>

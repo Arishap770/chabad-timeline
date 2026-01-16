@@ -1,0 +1,47 @@
+// Maps event IDs to their share card image filenames
+export const shareCardMap: Record<string, string> = {
+  "birth-of-alter-rebbe": "Alter Rebbe Birth Share.png",
+  "liberation-alter-rebbe": "Liberation alter share.png",
+  "passing-alter-rebbe": "Passing alter share.png",
+  "birth-of-mitteler-rebbe": "Mitteler Rebbe Birth Share.png",
+  "mitteler-rebbe-nesius": "nesius mitteler share.png",
+  "mitteler-rebbe-liberation": "liberation mitteler share.png",
+  "passing-mitteler-rebbe": "passing mittler share.png",
+  "tzemach-tzedek-born": "Tzemach Tzedek Birth Share.png",
+  "tzemach-tzedek-nesius": "Tzemach nesius share.png",
+  "tzemach-tzedek-wedding": "wedding tzemach share.png",
+  "passing-tzemach-tzedek": "passing tzemach share.png",
+  "maharash-born": "maharash birth share.png",
+  "maharash-nesius-begins": "maharash nesius share.png",
+  "passing-maharash": "maharash pass share.png",
+  "rebbe-rashab-wedding": "Rashab Wedding share.png",
+  "birthday-rebbe-rashab": "rashab birth share.png",
+  "passing-rebbe-rashab": "rashab passing share.png",
+  "founding-of-tomchei-temimim": "tomchei share.png",
+  "tanya-published": "Tanya Share.png",
+  "birth-of-frierdiker-rebbe": "fried birth share.png",
+  "frierdiker-rebbe-arrested": "fried-arrest-share.png",
+  "frierdiker-rebbe-arrives-america": "fried-arrival-share.png",
+  "frierdiker-rebbe-nesius": "fried-nesius-share.png",
+  "passing-frierdiker-rebbe": "fried-pass-share.png",
+  "birth-rebbetzin-chana": "chana birth share.png",
+  "passing-rebbetzin-chana": "chana-pass-share.png",
+  "birth-rebbetzin-chaya-mushka": "chaya mushka birth share.png",
+  "passing-rebbetzin-chaya-mushka": "pass-chaya-share.png",
+  "rebbe-rebbetzin-arrive-america": "rebbe-arrive-share.png",
+  "rebbe-rebbetzin-wedding-anniversary": "rebbe-wedding-share.png",
+  "kabolas-hanisius-rebbe": "rebbe-nesius-share.png",
+  "birthday-of-rebbe": "rebbe birth share.png",
+  "rebbe-heart-attack-recovery": "rebbe-heart-share.png",
+  "lubavitcher-rebbe-passes-away": "pass-rebbe-share.png",
+  "mivtza-tefillin": "teffilin-share.png",
+  "yom-hilula-levi-yitzchok": "hei-teves-share.png",
+  "yom-hilula-frierdiker-rebbe": "fried-pass-share.png",
+  "yom-hilula-yisroel-aryeh-leib": "aryeh-leib-share.png",
+  "didan-notzach": "Alter Rebbe Birth Share.png", // placeholder
+  "passing-rebbetzin-shterna-sara": "shterna-pass-share.png",
+};
+
+export function getShareCardImage(eventId: string): string {
+  return shareCardMap[eventId] || "placeholder.png";
+}
