@@ -149,7 +149,7 @@ export function ShareCardModal({ event, isOpen, onClose }: ShareCardModalProps) 
             </div>
 
             {/* Web Share API */}
-            {navigator.share && (
+            {typeof navigator !== "undefined" && typeof navigator.share === "function" && (
               <div>
                 <h3 className="text-sm font-semibold mb-3 text-slate-300">More Options</h3>
                 <Button
