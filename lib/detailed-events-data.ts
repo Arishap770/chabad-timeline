@@ -466,7 +466,7 @@ sichos: [],
       "When Mashiach comes, we will appreciate the distinctive quality of hodaah [i.e., acknowledgment of G‑d and belief in Him]and temimus — artless sincerity, the pure faith with which all [Jews] believe in G‑d, His Torah, and His mitzvos. When it comes to study, even the highest levels of understanding have their limits. Hodaah, by contrast, is a feeling that has no boundaries. The King Mashiach will endow us with an understanding of the superior worth, as expressed in action, of sincere, heartfelt, earnest Divine service.",
     ],
     customs: {
-      tachnun: true,
+      tachnun: false,
     },
     quotes: [],
     media: {
@@ -844,7 +844,7 @@ This fact must be made known: [On] the day that G‑d made for us, Yud-Tes Kisle
     seferHaSichos: [],
     hayomYom: [`“Behold, a ladder was standing on the ground.” Prayer is the ladder by means of which the soul is bound to G‑dliness. Though it “stands on the ground,” for prayer begins with a simple acknowledgment of G‑d, “its top reaches up to Heaven:” [it brings a person to] utter self-nullification (bittul atzmi). One arrives at this by first attaining an understanding of Pesukei DeZimra, the blessings that frame the Shema, and the Shema.`],
     customs: {
-      tachnun: false,
+      tachnun: true,
       tachnunReason: "Wedding of the Tzemach Tzedek - a joyous occasion for Chabad",
     },
     quotes: [],
