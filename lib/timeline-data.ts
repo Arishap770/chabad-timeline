@@ -94,7 +94,7 @@ export const timelineEvents: TimelineEvent[] = [
     image: "/chuppah.jpg",
     location: "Lubavitch, Russia",
     tags: ["Tzemach Tzedek"],
-    tachnun: false,
+    tachnun: true,
     eventId: "tzemach-tzedek-wedding",
     eventType: "marriage",
   },
