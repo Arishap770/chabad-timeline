@@ -47,7 +47,7 @@ export function TimelinePanel({ event, index }: TimelinePanelProps) {
           }`}
           style={{ objectPosition: event.imagePosition || 'center center' }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-background/100 via-background/95 to-background/85 md:to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-background/100 via-background/95 to-background/60 md:to-transparent" />
       </div>
 
       {/* Content */}
@@ -63,7 +63,9 @@ export function TimelinePanel({ event, index }: TimelinePanelProps) {
           >
             {/* Dates */}
             <div className="space-y-1 md:space-y-2">
-              <div className="text-white font-bold text-base md:text-lg tracking-wide">{event.hebrewDate}</div>
+              <div className="inline-block px-3 py-1.5 bg-black/50 backdrop-blur-sm rounded-md">
+                <div className="text-white font-bold text-base md:text-lg tracking-wide">{event.hebrewDate}</div>
+              </div>
               <div className="text-primary font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">{event.year}</div>
             </div>
 

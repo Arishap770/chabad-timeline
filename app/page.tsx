@@ -145,23 +145,24 @@ export default function Home() {
   return (
       <div className="relative bg-background text-foreground">
         {/* Header Controls */}
-        <div className="fixed top-0 left-0 right-0 z-50 backdrop-blur-sm">
+        <div className="fixed top-0 left-0 right-0 z-50">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3">
-            {/* Mobile Search Bar - Top */}
-            <div className="md:hidden mb-2">
-              <SearchBar onSearch={handleSearch} onResultsVisibilityChange={setSearchOverlayVisible} />
-            </div>
-
-            <div className="flex items-center justify-between gap-3 sm:gap-6">
+            <div className="flex items-center justify-between gap-2 sm:gap-6">
               {/* Logo */}
               <Link href="/" className="flex-shrink-0">
                 <img 
-                  src="/corner-logo.png" 
+                  src="/Chabad-Timeline-Logo.png" 
                   alt="Chabad Timeline" 
                   className="h-12 sm:h-16 w-auto hover:opacity-80 transition-opacity"
                 />
               </Link>
               
+              {/* Mobile: Compact Search Bar */}
+              <div className="md:hidden flex-1 min-w-0">
+                <SearchBar onSearch={handleSearch} onResultsVisibilityChange={setSearchOverlayVisible} />
+              </div>
+              
+              {/* Desktop: Full Search Bar */}
               <div className="hidden md:block flex-1 max-w-2xl">
                 <SearchBar onSearch={handleSearch} onResultsVisibilityChange={setSearchOverlayVisible} />
               </div>
@@ -173,16 +174,12 @@ export default function Home() {
                 <DarkModeToggle />
               </div>
 
-              {/* Mobile Menu */}
+              {/* Mobile: Filter + Dark Mode + Menu */}
               <div className="md:hidden flex items-center gap-2 flex-shrink-0">
+                <CombinedFilter onRebbeFilterChange={(rebbeFilters) => handleFilterChange(rebbeFilters, eventTypeFilters)} onEventTypeFilterChange={(eventTypeFilters) => handleFilterChange(rebbeFilters, eventTypeFilters)} />
                 <DarkModeToggle />
                 <MobileMenu />
               </div>
-            </div>
-            
-            {/* Mobile Filter */}
-            <div className="md:hidden mt-2">
-              <CombinedFilter onRebbeFilterChange={(rebbeFilters) => handleFilterChange(rebbeFilters, eventTypeFilters)} onEventTypeFilterChange={(eventTypeFilters) => handleFilterChange(rebbeFilters, eventTypeFilters)} />
             </div>
           </div>
         </div>
