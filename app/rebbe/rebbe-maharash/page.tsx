@@ -1,8 +1,6 @@
 import { NiggunPlayer } from "@/components/niggun-player"
-import Link from "next/link"
-import { timelineEvents } from "@/lib/timeline-data"
-import { ArrowLeft } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { RebbePageContent } from "@/components/rebbe-page-content"
+import { REBBEIM_MAP } from "@/lib/rebbeim-data"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -16,14 +14,10 @@ export const metadata: Metadata = {
 }
 
 export default function RebbeMaharashPage() {
-  const displayName = "Rebbe Maharash"
-const description = "Rabbi Shmuel Schneersohn (1834-1882), fourth Rebbe of the Chabad-Lubavitch dynasty, Famous for the motto “L’chatchila Ariber” — to confront challenges head-on and rise above them. He traveled extensively to advocate for Jewish rights in Europe. His maamarim introduced bold, lofty concepts that reshaped Chassidus."
+  const rebbeData = REBBEIM_MAP['maharash']
   
-  const rebbeEvents = timelineEvents.filter((event) =>
-    event.tags?.some((tag) => tag.toLowerCase() === displayName.toLowerCase()),
-  )
-
-  return (
+  return <RebbePageContent rebbeData={rebbeData} />
+}
     <div className="min-h-screen bg-background text-foreground p-8">
       <div className="max-w-6xl mx-auto">
         <Link href="/">

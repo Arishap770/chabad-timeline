@@ -1,8 +1,5 @@
-import { NiggunPlayer } from "@/components/niggun-player"
-import Link from "next/link"
-import { timelineEvents } from "@/lib/timeline-data"
-import { ArrowLeft } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { RebbePageContent } from "@/components/rebbe-page-content"
+import { REBBEIM_MAP } from "@/lib/rebbeim-data"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -16,13 +13,10 @@ export const metadata: Metadata = {
 }
 
 export default function LubavitcherRebbePage() {
-const displayName = "Lubavitcher Rebbe"
-const description = "Rabbi Menachem Mendel Schneerson (1902-1994), seventh Rebbe of the Chabad-Lubavitch dynasty, transformed Chabad into a global force for Jewish outreach, education, and inspiration. He launched shlichus worldwide, impacting every corner of the Jewish world. His teachings emphasize personal responsibility, love for every Jew, and preparing the world for Moshiach."
-  const rebbeEvents = timelineEvents.filter((event) =>
-    event.tags?.some((tag) => tag.toLowerCase() === displayName.toLowerCase()),
-  )
-
-  return (
+  const rebbeData = REBBEIM_MAP['rebbe']
+  
+  return <RebbePageContent rebbeData={rebbeData} />
+}
     <div className="min-h-screen bg-background text-foreground p-8">
       <div className="max-w-6xl mx-auto">
         <Link href="/">

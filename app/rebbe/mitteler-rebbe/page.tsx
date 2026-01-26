@@ -1,8 +1,5 @@
-import { NiggunPlayer } from "@/components/niggun-player"
-import Link from "next/link"
-import { timelineEvents } from "@/lib/timeline-data"
-import { ArrowLeft } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { RebbePageContent } from "@/components/rebbe-page-content"
+import { REBBEIM_MAP } from "@/lib/rebbeim-data"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -16,14 +13,10 @@ export const metadata: Metadata = {
 }
 
 export default function MittelerRebbepage() {
-const displayName = "Mitteler Rebbe"
-const description = "Rabbi DovBer Schneuri (1773-1827), the second rebbe of the Chabad-Lubavitch dynasty Known for his unique ability to explain Chassidus with extraordinary depth and clarity. He expanded Chabad teachings into longer, detailed discourses that brought concepts to life. His leadership was marked by warmth, communal support, and strengthening Jewish life in White Russia.."
+  const rebbeData = REBBEIM_MAP['mitteler-rebbe']
   
-  const rebbeEvents = timelineEvents.filter((event) =>
-    event.tags?.some((tag) => tag.toLowerCase() === displayName.toLowerCase()),
-  )
-
-  return (
+  return <RebbePageContent rebbeData={rebbeData} />
+}
     <div className="min-h-screen bg-background text-foreground p-8">
       <div className="max-w-6xl mx-auto">
         <Link href="/">

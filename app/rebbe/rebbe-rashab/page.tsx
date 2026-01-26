@@ -1,8 +1,6 @@
 import { NiggunPlayer } from "@/components/niggun-player"
-import Link from "next/link"
-import { timelineEvents } from "@/lib/timeline-data"
-import { ArrowLeft } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { RebbePageContent } from "@/components/rebbe-page-content"
+import { REBBEIM_MAP } from "@/lib/rebbeim-data"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -16,14 +14,10 @@ export const metadata: Metadata = {
 }
 
 export default function RebbeRashabPage() {
-const displayName = "Rebbe Rashab"
-const description = "Rabbi Sholom DovBer Schneersohn (1860-1920), fifth Rebbe of the Chabad-Lubavitch dynasty, he founded Yeshivas Tomchei Temimim, creating the “soldiers of the Rebbe” — students trained in both Nigleh and Chassidus. His writings, especially the Hemshechim, are among the deepest works in Chassidic thought. He strengthened Jewish life during rising antisemitism and political upheaval."
+  const rebbeData = REBBEIM_MAP['rashab']
   
-  const rebbeEvents = timelineEvents.filter((event) =>
-    event.tags?.some((tag) => tag.toLowerCase() === displayName.toLowerCase()),
-  )
-
-  return (
+  return <RebbePageContent rebbeData={rebbeData} />
+}
     <div className="min-h-screen bg-background text-foreground p-8">
       <div className="max-w-6xl mx-auto">
         <Link href="/">

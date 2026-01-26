@@ -1,8 +1,6 @@
 import { NiggunPlayer } from "@/components/niggun-player"
-import Link from "next/link"
-import { timelineEvents } from "@/lib/timeline-data"
-import { ArrowLeft } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { RebbePageContent } from "@/components/rebbe-page-content"
+import { REBBEIM_MAP } from "@/lib/rebbeim-data"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -16,13 +14,10 @@ export const metadata: Metadata = {
 }
 
 export default function TzemachTzedekPage() {
-const displayName = "Tzemach Tzedek"
-const description = "Rabbi Menachem Mendel Schneersohn (1789-1866), third Rebbe of the Chabad-Lubavitch dynasty, A brilliant posek whose halachic responsa remain foundational. He broadened Chabad outreach and fought fiercely against government decrees threatening Jewish education. Under his leadership, the movement grew dramatically across Eastern Europe."
-  const rebbeEvents = timelineEvents.filter((event) =>
-    event.tags?.some((tag) => tag.toLowerCase() === displayName.toLowerCase()),
-  )
-
-  return (
+  const rebbeData = REBBEIM_MAP['tzemach-tzedek']
+  
+  return <RebbePageContent rebbeData={rebbeData} />
+}
     <div className="min-h-screen bg-background text-foreground p-8">
       <div className="max-w-6xl mx-auto">
         <Link href="/">
