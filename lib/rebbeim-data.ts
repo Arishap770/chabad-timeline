@@ -106,8 +106,8 @@ export const REBBEIM_DATA: RebbeData[] = [
     sefarim: [
       { title: 'Tzemach Tzedek (Responsa)', titleHebrew: 'צמח צדק' },
       { title: 'Derech Mitzvosecha', titleHebrew: 'דרך מצותיך' },
-      { title: 'Sefer HaChakira', titleHebrew: 'סידור עם דיני יסודי העבודה' }
-      {title: 'Or Hatorah', titleHebrew: 'אור התורה'}
+      { title: 'Sefer HaChakira', titleHebrew: 'סידור עם דיני יסודי העבודה' }, 
+      {title: 'Or Hatorah', titleHebrew: 'אור התורה'}, 
       {title: 'Biurei Hazohar', titleHebrew: 'ביאורי הזהר'}
     ],
     niggunim: [
