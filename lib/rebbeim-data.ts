@@ -87,7 +87,7 @@ export const REBBEIM_DATA: RebbeData[] = [
     ],
     niggunim: [
       { title: 'Mitteler Rebbe\'s Kapelye', audioFile: '/mitteler-niggun.mp3' },
-      {title: 'Nye Zhuritze Chloptzi' audioFile: '/Nye.mp3'}
+      {title: 'Nye Zhuritze Chloptzi', audioFile: '/Nye.mp3'}
     ]
   },
   {
