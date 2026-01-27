@@ -153,7 +153,7 @@ export const REBBEIM_DATA: RebbeData[] = [
     },
     sefarim: [
       { title: 'Kuntres Umaayon', titleHebrew: 'קונטרס ומעינ' },
-      {title: 'Kuntres Hatefila' titleHebrew: 'קונטרס התפלה'},
+      {title: 'Kuntres Hatefila', titleHebrew: 'קונטרס התפלה'},
       { title: 'Kuntres Eitz HaChayim', titleHebrew: 'קונטרס עץ החיים' },
       { title: 'Sefer HaMaamarim ', titleHebrew: 'ספר המאמרים' }
     ],
@@ -199,6 +199,7 @@ export const REBBEIM_DATA: RebbeData[] = [
       father: 'Rabbi Levi Yitzchak',
       mother: 'Rebbetzin Chana',
       wife: 'Rebbetzin Chaya Mushka',
+      siblings: ['Dovber', 'Yisroel Aryeh Leib']
       children: []
     },
     sefarim: [
@@ -209,6 +210,8 @@ export const REBBEIM_DATA: RebbeData[] = [
     ],
     niggunim: [
       { title: 'Tzama Lecha Nafshi', audioFile: '/tzama.mp3' },
+      {title: 'Hu Elokeinu', audioFile: '/Hu-Elokeinu.mp3'},
+      {title: 'Atah Bechartanu', audioFile: '/atah-bechartanu.mp3'}
     ]
   },
   {
