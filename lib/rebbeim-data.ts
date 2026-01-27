@@ -159,7 +159,7 @@ export const REBBEIM_DATA: RebbeData[] = [
     ],
     niggunim: [
       { title: 'Rashab\'s Niggun', audioFile: '/rashab-niggun.mp3' },
-      {title: 'Niggun Hachana' audioFile: '/hachana.mp3'}
+      {title: 'Niggun Hachana', audioFile: '/hachana.mp3'}
     ]
   },
   {
