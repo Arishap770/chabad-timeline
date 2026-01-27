@@ -50,7 +50,7 @@ export const REBBEIM_DATA: RebbeData[] = [
       father: 'Rabbi Baruch',
       mother: 'Rivka',
       wife: 'Rebbetzin Sterna',
-      children: ['Rabbi DovBer (Mitteler Rebbe)', 'Rabbi Chaim Avraham', 'Rabbi Moshe', 'Freida', 'Rochel', 'Devorah Leah (Mother of the Tzemach Tzedek']
+      children: ['Rabbi DovBer (Mitteler Rebbe)', 'Rabbi Chaim Avraham', 'Rabbi Moshe', 'Freida', 'Rochel', 'Devorah Leah (Mother of the Tzemach Tzedek)']
     },
     sefarim: [
       { title: 'Tanya', titleHebrew: 'תניא' },
@@ -74,20 +74,20 @@ export const REBBEIM_DATA: RebbeData[] = [
       father: 'Rabbi Schneur Zalman (Alter Rebbe)',
       mother: 'Rebbetzin Sterna',
       wife: 'Rebbetzin Sheina',
-      children: ['Menachem Nochum', 'Sarah (passed away at a very young age', 'Boruch', 'Baila', 'Chaya Mushka (wife of the Tzemach Tzedek)', 'Devorah Leah', 'Menucha Rochel', 'Bracha', 'Sarah', 'Esther Miriam' ]
+      children: ['Menachem Nochum', 'Sarah (passed away at a very young age)', 'Boruch', 'Baila', 'Chaya Mushka (wife of the Tzemach Tzedek)', 'Devorah Leah', 'Menucha Rochel', 'Bracha', 'Sarah', 'Esther Miriam']
     },
     sefarim: [
       { title: 'Shaarei Orah', titleHebrew: 'שערי אורה' },
       { title: 'Imrei Binah', titleHebrew: 'אמרי בינה' },
       { title: 'Ateres Rosh', titleHebrew: 'עטרת ראש' },
-      {title: 'Pokeach Ivrim', titleHebrew: 'פוקח עורים'},
-      {title: 'Derech Chaim', titleHebrew: 'דרך חיים'},
-      {title: 'Shaarei Teshuva', titleHebrew: 'שערי תשובה'},
-      {title: 'Ner Mitzvah', titleHebrew: 'נר מצוה'}
+      { title: 'Pokeach Ivrim', titleHebrew: 'פוקח עורים' },
+      { title: 'Derech Chaim', titleHebrew: 'דרך חיים' },
+      { title: 'Shaarei Teshuva', titleHebrew: 'שערי תשובה' },
+      { title: 'Ner Mitzvah', titleHebrew: 'נר מצוה' }
     ],
     niggunim: [
       { title: 'Mitteler Rebbe\'s Kapelye', audioFile: '/mitteler-niggun.mp3' },
-      {title: 'Nye Zhuritze Chloptzi', audioFile: '/Nye.mp3'}
+      { title: 'Nye Zhuritze Chloptzi', audioFile: '/Nye.mp3' }
     ]
   },
   {
@@ -106,13 +106,13 @@ export const REBBEIM_DATA: RebbeData[] = [
     sefarim: [
       { title: 'Tzemach Tzedek (Responsa)', titleHebrew: 'צמח צדק' },
       { title: 'Derech Mitzvosecha', titleHebrew: 'דרך מצותיך' },
-      { title: 'Sefer HaChakira', titleHebrew: 'סידור עם דיני יסודי העבודה' }, 
-      {title: 'Or Hatorah', titleHebrew: 'אור התורה'}, 
-      {title: 'Biurei Hazohar', titleHebrew: 'ביאורי הזהר'}
+      { title: 'Sefer HaChakira', titleHebrew: 'סידור עם דיני יסודי העבודה' },
+      { title: 'Or Hatorah', titleHebrew: 'אור התורה' },
+      { title: 'Biurei Hazohar', titleHebrew: 'ביאורי הזהר' }
     ],
     niggunim: [
       { title: 'Yemin Hashem', audioFile: '/yemin-hashem.mp3' },
-      {title: 'Kaayol Taarog', audioFile: '/kaayol-taarog.mp3'}
+      { title: 'Kaayol Taarog', audioFile: '/kaayol-taarog.mp3' }
     ]
   },
   {
@@ -130,8 +130,8 @@ export const REBBEIM_DATA: RebbeData[] = [
     },
     sefarim: [
       { title: 'Igros Kodesh', titleHebrew: 'איגרות קודש' },
-      {title: 'Sefer Hatoldos', titleHebrew: 'ספר התולדות'},
-      {title: 'Toras Shmuel', titleHebrew: 'תורת שמואל'}
+      { title: 'Sefer Hatoldos', titleHebrew: 'ספר התולדות' },
+      { title: 'Toras Shmuel', titleHebrew: 'תורת שמואל' }
 
     ],
     niggunim: [
@@ -153,13 +153,13 @@ export const REBBEIM_DATA: RebbeData[] = [
     },
     sefarim: [
       { title: 'Kuntres Umaayon', titleHebrew: 'קונטרס ומעינ' },
-      {title: 'Kuntres Hatefila', titleHebrew: 'קונטרס התפלה'},
+      { title: 'Kuntres Hatefila', titleHebrew: 'קונטרס התפלה' },
       { title: 'Kuntres Eitz HaChayim', titleHebrew: 'קונטרס עץ החיים' },
-      { title: 'Sefer HaMaamarim ', titleHebrew: 'ספר המאמרים' }
+      { title: 'Sefer HaMaamarim', titleHebrew: 'ספר המאמרים' }
     ],
     niggunim: [
       { title: 'Rashab\'s Niggun', audioFile: '/rashab-niggun.mp3' },
-      {title: 'Niggun Hachana', audioFile: '/hachana.mp3'}
+      { title: 'Niggun Hachana', audioFile: '/hachana.mp3' }
     ]
   },
   {
@@ -179,9 +179,8 @@ export const REBBEIM_DATA: RebbeData[] = [
       { title: 'Likkutei Dibburim', titleHebrew: 'לקוטי דיבורים' },
       { title: 'Sefer HaSichos', titleHebrew: 'ספר השיחות' },
       { title: 'Igros Kodesh', titleHebrew: 'אגרות קודש' },
-      {title: 'Sefer HaMaamarim', titleHebrew: 'ספר המאמרימ'},
-      {title: 'Likkutei Dibburim', titleHebrew: 'לקוטי דיבורים'},
-      {title: 'Sefer Hazichronos', titleHebrew: 'ספר הזכרונות'}
+      { title: 'Sefer HaMaamarim', titleHebrew: 'ספר המאמרים' },
+      { title: 'Sefer Hazichronos', titleHebrew: 'ספר הזכרונות' }
 
     ],
     niggunim: [
@@ -199,7 +198,7 @@ export const REBBEIM_DATA: RebbeData[] = [
       father: 'Rabbi Levi Yitzchak',
       mother: 'Rebbetzin Chana',
       wife: 'Rebbetzin Chaya Mushka',
-      siblings: ['Dovber', 'Yisroel Aryeh Leib']
+      siblings: ['Dovber', 'Yisroel Aryeh Leib'],
       children: []
     },
     sefarim: [
@@ -210,8 +209,8 @@ export const REBBEIM_DATA: RebbeData[] = [
     ],
     niggunim: [
       { title: 'Tzama Lecha Nafshi', audioFile: '/tzama.mp3' },
-      {title: 'Hu Elokeinu', audioFile: '/Hu-Elokeinu.mp3'},
-      {title: 'Atah Bechartanu', audioFile: '/atah-bechartanu.mp3'}
+      { title: 'Hu Elokeinu', audioFile: '/Hu-Elokeinu.mp3' },
+      { title: 'Atah Bechartanu', audioFile: '/atah-bechartanu.mp3' }
     ]
   },
   {
