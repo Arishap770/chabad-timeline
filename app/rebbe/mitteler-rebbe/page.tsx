@@ -17,7 +17,6 @@ export default function MittelerRebbepage() {
   
   return <RebbePageContent rebbeData={rebbeData} />
 }
-    <div className="min-h-screen bg-background text-foreground p-8">
       <div className="max-w-6xl mx-auto">
         <Link href="/">
           <Button variant="ghost" className="mb-8">

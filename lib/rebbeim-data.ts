@@ -17,6 +17,7 @@ export interface Family {
   mother?: string;
   wife?: string;
   children?: string[];
+  siblings?: string[];
 }
 
 export interface RebbeData {
@@ -67,7 +68,7 @@ export const REBBEIM_DATA: RebbeData[] = [
     slug: 'mitteler-rebbe',
     name: 'Mitteler Rebbe',
     fullName: 'Rabbi DovBer Schneuri',
-    description: 'Rabbi DovBer Schneuri, the second Rebbe of Chabad, expanded on his father\'s teachings with deep, detailed analytical discourses, emphasizing intellectual contemplation of G-dliness.',
+    description: "Rabbi DovBer Schneuri, the second Rebbe of Chabad, expanded on his father's teachings with deep, detailed analytical discourses, emphasizing intellectual contemplation of G-dliness.",
     timeline: getPersonalTimeline("Mitteler Rebbe"),
     family: {
       lastName: 'Schneuri',
@@ -86,7 +87,7 @@ export const REBBEIM_DATA: RebbeData[] = [
       { title: 'Ner Mitzvah', titleHebrew: 'נר מצוה' }
     ],
     niggunim: [
-      { title: 'Mitteler Rebbe\'s Kapelye', audioFile: '/mitteler-niggun.mp3' },
+      { title: "Mitteler Rebbe's Kapelye", audioFile: '/mitteler-niggun.mp3' },
       { title: 'Nye Zhuritze Chloptzi', audioFile: '/Nye.mp3' }
     ]
   },
@@ -119,7 +120,7 @@ export const REBBEIM_DATA: RebbeData[] = [
     slug: 'maharash',
     name: 'Rebbe Maharash',
     fullName: 'Rabbi Shmuel Schneersohn',
-    description: 'Rabbi Shmuel Schneersohn, the fourth Rebbe, encouraged his followers to be assertive in their religious service with his famous saying, "L\'chatchila ariber"—to face obstacles head-on.',
+    description: "Rabbi Shmuel Schneersohn, the fourth Rebbe, encouraged his followers to be assertive in their religious service with his famous saying, 'L'chatchila ariber'—to face obstacles head-on.",
     timeline: getPersonalTimeline("Rebbe Maharash"),
     family: {
       lastName: 'Schneersohn',
@@ -158,7 +159,7 @@ export const REBBEIM_DATA: RebbeData[] = [
       { title: 'Sefer HaMaamarim', titleHebrew: 'ספר המאמרים' }
     ],
     niggunim: [
-      { title: 'Rashab\'s Niggun', audioFile: '/rashab-niggun.mp3' },
+      { title: "Rashab's Niggun", audioFile: '/rashab-niggun.mp3' },
       { title: 'Niggun Hachana', audioFile: '/hachana.mp3' }
     ]
   },
