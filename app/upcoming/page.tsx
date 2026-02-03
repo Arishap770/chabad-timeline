@@ -10,6 +10,7 @@ import { HDate, months } from "@hebcal/core"
 
 export default function UpcomingPage() {
   const [upcomingEvents, setUpcomingEvents] = useState<any[]>([])
+  const [recentEvents, setRecentEvents] = useState<any[]>([])
 
   useEffect(() => {
     const today = new HDate()
@@ -39,25 +40,41 @@ export default function UpcomingPage() {
         const monthNum = monthMap[monthName]
         
         if (monthNum !== undefined) {
-          let daysUntil = 0
-          if (monthNum > todayMonth || (monthNum === todayMonth && day >= todayDay)) {
-            daysUntil = (monthNum - todayMonth) * 30 + (day - todayDay)
-          } else {
-            daysUntil = (12 - todayMonth + monthNum) * 30 + (day - todayDay)
-          }
-          
-          // Get the actual Gregorian date for this Hebrew date
           const currentYear = today.getFullYear()
-          let hdate = new HDate(day, monthNum, currentYear)
+          const eventDateThisYear = new HDate(day, monthNum, currentYear)
+          const eventGreg = eventDateThisYear.greg()
+          const todayGreg = today.greg()
           
-          // If the date already passed this year, use next year
-          if (daysUntil < 0) {
-            hdate = new HDate(day, monthNum, currentYear + 1)
+          // Calculate days difference
+          const timeDiff = eventGreg.getTime() - todayGreg.getTime()
+          const daysDiff = Math.floor(timeDiff / (1000 * 60 * 60 * 24))
+          
+          let daysUntil = daysDiff
+          let gregorianDate = eventGreg
+          let hasPassed = daysDiff < 0
+          let daysUntilNext = daysDiff
+          
+          // If the date already passed this year, calculate for next year
+          if (hasPassed) {
+            const eventDateNextYear = new HDate(day, monthNum, currentYear + 1)
+            const nextYearGreg = eventDateNextYear.greg()
+            const nextTimeDiff = nextYearGreg.getTime() - todayGreg.getTime()
+            const nextDaysDiff = Math.floor(nextTimeDiff / (1000 * 60 * 60 * 24))
+            
+            // For upcoming events display, use next year's date
+            gregorianDate = nextYearGreg
+            daysUntilNext = nextDaysDiff
           }
           
-          const gregorianDate = hdate.greg()
-          
-          return { ...event, daysUntil, hebrewDay: day, hebrewMonth: monthName, gregorianDate }
+          return { 
+            ...event, 
+            daysUntil, 
+            daysUntilNext: hasPassed ? daysUntilNext : daysUntil,
+            hasPassed,
+            hebrewDay: day, 
+            hebrewMonth: monthName, 
+            gregorianDate 
+          }
         }
       }
       return null
@@ -65,11 +82,18 @@ export default function UpcomingPage() {
 
     // Get the next 3 upcoming events
     const upcoming = eventsWithDates
-      .filter(e => e.daysUntil >= 0)
-      .sort((a, b) => a.daysUntil - b.daysUntil)
+      .filter(e => !e.hasPassed || e.daysUntil === 0)
+      .sort((a, b) => (a.daysUntilNext || 0) - (b.daysUntilNext || 0))
+      .slice(0, 3)
+    
+    // Get the last 3 recent events (that already passed this year)
+    const recent = eventsWithDates
+      .filter(e => e.hasPassed && e.daysUntil < 0)
+      .sort((a, b) => b.daysUntil - a.daysUntil) // Sort by most recent first
       .slice(0, 3)
     
     setUpcomingEvents(upcoming)
+    setRecentEvents(recent)
   }, [])
 
   return (
@@ -85,7 +109,7 @@ export default function UpcomingPage() {
         <h1 className="text-4xl font-bold mb-8 text-center">Upcoming Events</h1>
         
         {upcomingEvents.length > 0 ? (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-16">
             {upcomingEvents.map((event, index) => (
               <div key={index} className="bg-card rounded-lg overflow-hidden shadow-2xl">
                 <div className="aspect-video relative">
@@ -100,7 +124,7 @@ export default function UpcomingPage() {
                     <div className="text-accent font-bold text-lg">{event.hebrewDate}</div>
                     <div>{event.location}</div>
                     <div className="text-primary font-semibold">
-                      {event.daysUntil === 0 ? 'Today!' : `In ${event.daysUntil} days`}
+                      {event.daysUntilNext === 0 ? 'Today!' : `In ${event.daysUntilNext} days`}
                     </div>
                     {event.tachanun !== undefined && (
                       <div className={`inline-block px-3 py-1 rounded-full text-sm font-medium mt-2 ${
@@ -131,10 +155,55 @@ export default function UpcomingPage() {
             ))}
           </div>
         ) : (
-          <p className="text-center text-muted-foreground text-xl">
+          <p className="text-center text-muted-foreground text-xl mb-16">
             No upcoming events found with valid Hebrew dates.
           </p>
         )}
+
+        {/* Recent Events Section */}
+        <div className="border-t border-border pt-12">
+          <h2 className="text-3xl font-bold mb-8 text-center">Recent Events</h2>
+          
+          {recentEvents.length > 0 ? (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {recentEvents.map((event, index) => (
+                <div key={index} className="bg-card rounded-lg overflow-hidden shadow-2xl opacity-90">
+                  <div className="aspect-video relative">
+                    <img 
+                      src={event.image || "/placeholder.svg"} 
+                      alt={event.title} 
+                      className="w-full h-full object-cover" 
+                    />
+                  </div>
+                  <div className="p-6 space-y-3">
+                    <div className="text-sm text-muted-foreground space-y-1">
+                      <div className="text-accent font-bold text-lg">{event.hebrewDate}</div>
+                      <div>{event.location}</div>
+                      <div className="text-muted-foreground font-semibold">
+                        {Math.abs(event.daysUntil)} days ago
+                      </div>
+                      {event.tachanun !== undefined && (
+                        <div className={`inline-block px-3 py-1 rounded-full text-sm font-medium mt-2 ${
+                          event.tachanun 
+                            ? "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200" 
+                            : "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200"
+                        }`}>
+                          {event.tachanun ? "Say Tachanun" : "No Tachanun"}
+                        </div>
+                      )}
+                    </div>
+                    <h2 className="text-2xl font-bold">{event.title}</h2>
+                    <p className="text-sm leading-relaxed line-clamp-3">{event.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-center text-muted-foreground text-xl">
+              No recent events found.
+            </p>
+          )}
+        </div>
       </div>
     </div>
   )
