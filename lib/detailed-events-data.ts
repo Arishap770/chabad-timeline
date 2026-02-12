@@ -290,7 +290,7 @@ sichos: [],
     ],
     media: {
       niggunim: [{ name: "Niggun of the Frierdiker Rebbe", file: "/fried-niggun.mp3" }],
-      images: ["/Event Images/fried-usa.png"],
+      images: ["/Event Images/fried-usa-nwm.png"],
       videos: [],
     },
   },

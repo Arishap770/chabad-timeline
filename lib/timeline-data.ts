@@ -329,7 +329,7 @@ export const timelineEvents: TimelineEvent[] = [
     hebrewDate: "9 Adar 5700",
     title: "Frierdiker Rebbe's Arrival In the United States",
     description: "Arrival of Rabbi Yosef Yitzchak Schneersohn, the Frierdiker Rebbe, in Brooklyn, New York, beginning a new era for Chabad in America.",
-    image: "/Event Images/fried-usa.png",
+    image: "/Event Images/fried-usa-nwm.png",
     location: "New York, USA",
     tags: ["Frierdiker Rebbe"],
     tachnun: true,
